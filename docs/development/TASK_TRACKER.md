@@ -6,8 +6,8 @@ Last updated: 2026-12-14
 | Task | Title | Status | Gate |
 |---|---|---|---|
 | T0 | Reference analysis | **Approved** | Gate 1 passed 2026-12-14 |
-| T1 | Design inspiration analysis | **Under Review** | Gate 2 — awaiting brand direction approval |
-| T2 | Project foundation | Not Started | — |
+| T1 | Design inspiration analysis | **Approved** (direction revised) | Gate 2 passed 2026-12-14 → Dark command center (D-06) |
+| T2 | Project foundation | **Completed** | — |
 | T3 | Brand identity & design system | Not Started | Gate 3 |
 | T4 | Application shell | Not Started | Gate 4 |
 | T5 | Reusable component library | Not Started | — |
@@ -59,10 +59,38 @@ Last updated: 2026-12-14
 | 1.4 | Validate chart palette (dataviz validator) | Completed | 4-slot categorical passes all checks, light + dark |
 | 1.5 | Evaluate design resources (§10) | Completed | ha11mark 404; Astryx, Hairline, 21st MCP not adopted; Unslop recommended for T7 |
 | 1.6 | Visual direction preview (throwaway, not committed) | Completed | Rendered + checked light/dark in headless browser |
-| 1.7 | Present direction, request approval | Under Review | Gate 2 |
+| 1.7 | Present direction, request approval | Completed | Quiet Instrument rejected; Dark command center chosen; libraries + Unslop approved |
 
 **Files:** `docs/references/DESIGN_INSPIRATION.md` (new), `docs/references/OPEN_QUESTIONS.md`, `docs/project/PROJECT_DECISIONS.md`.
-**Open:** approval of direction, accent colour, library set, Unslop install, official brand assets.
+**Open:** official Consltek brand assets (none provided — wordmark stays a neutral placeholder).
 
-## T2–T8
+## T2 — Project foundation
+
+**Objective:** A clean, verified Next.js + TypeScript + Tailwind foundation with tooling, structure and architecture docs.
+
+| # | Subtask | Status | Notes |
+|---|---|---|---|
+| 2.1 | Inspect environment | Completed | Node 24.11, npm 11.7; app folder had only docs/git/.claude |
+| 2.2 | Scaffold Next.js 16.5.1 (in scratchpad, merged in — nothing overwritten) | Completed | TS, Tailwind v4, ESLint, App Router, `src/`, `@/*` |
+| 2.3 | Install approved deps | Completed | radix-ui, recharts, motion, lucide-react, geist, clsx, tailwind-merge |
+| 2.4 | Resolve dependency compatibility | Completed | ESLint pinned ^9 (TD-06); `npm ls` clean |
+| 2.5 | Strict TypeScript | Completed | + noUncheckedIndexedAccess etc. (TD-04) |
+| 2.6 | Scripts | Completed | dev, build, start, lint, typecheck (with typegen, TD-05), check |
+| 2.7 | Minimal root layout, fonts (self-hosted), foundation page, `cn()` | Completed | Template SVGs/README not copied |
+| 2.8 | Prevent root AGENTS.md generation | Completed | TD-07 |
+| 2.9 | Architecture + development docs | Completed | ARCHITECTURE, FOLDER_STRUCTURE, COMPONENT_ARCHITECTURE, DATA_ARCHITECTURE, TECHNICAL_DECISIONS, SETUP_GUIDE, CODING_CONVENTIONS, DEVELOPMENT_WORKFLOW |
+| 2.10 | Verify | Completed | see below |
+
+**Verification (2026-12-14):**
+- [x] `npm run typecheck` — pass (from clean `.next`)
+- [x] `npm run lint` — pass, 0 warnings
+- [x] `npm run build` — pass, `/` prerendered static
+- [x] `npm run dev` — `GET /` 200; rendered HTML contains no external hosts (fonts self-hosted)
+- [x] `npm ls` — no invalid/unmet peers
+- [x] No AGENTS.md generated after config change
+
+**Files:** `package.json`, `package-lock.json`, `tsconfig.json`, `next.config.ts`, `eslint.config.mjs`, `.gitignore`, `.claude/settings.json`, `src/app/{layout.tsx,page.tsx,globals.css,favicon.ico}`, `src/lib/cn.ts`, `CLAUDE.md`, docs above.
+**Next:** T3 — brand identity & design system for the Dark command center direction → showcase page → Gate 3.
+
+## T3–T8
 Subtasks will be expanded when each task starts, per the master plan in `PROJECT_CONTEXT.md`.

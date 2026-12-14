@@ -37,3 +37,9 @@ Thumbs.db
 # reference material must never be committed (lives outside this repo)
 PROTOTYPE/
 INSPO/
+
+# vercel
+.vercel
+
+# certificates
+*.pem

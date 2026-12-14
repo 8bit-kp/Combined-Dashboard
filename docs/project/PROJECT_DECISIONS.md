@@ -9,3 +9,6 @@ Chronological log of decisions that affect architecture, functionality, branding
 | D-03 | 2026-12-14 | Git initialised in the app root, branch `main`, remote `origin` = `https://github.com/8bit-kp/Combined-Dashboard.git`. Commits authored by the user's own git identity, with **no AI co-author trailer**. | User | Gate/Git section of master prompt |
 | D-04 | 2026-12-14 | All remaining open-question recommendations (Q-02, Q-04–Q-10, Q-12–Q-20) accepted as defaults ("do whatever is best for now"). | User (delegated) | `docs/references/OPEN_QUESTIONS.md` |
 | D-05 | 2026-12-14 | The 4 screenshots in `INSPO/` are the Stage B set; Task 1 starts. | Claude (delegated) | Q-02 |
+| D-06 | 2026-12-14 | "Quiet Instrument" direction (neutral + cobalt) **rejected**. New theme direction: **Dark command center** — dark-first graphite, one vivid accent, technical grotesk + mono numerals, light mode secondary. Detailed in Task 3. | User | Gate 2 |
+| D-07 | 2026-12-14 | Libraries approved: Radix UI primitives, hand-built SVG charts + Recharts for axis charts, Motion, lucide-react, self-hosted fonts. | User | Gate 2 Q3 |
+| D-08 | 2026-12-14 | Unslop Claude Code plugin installed at project scope (`.claude/settings.json`) for the Task 7 visual audit. | User | Gate 2 Q4 |

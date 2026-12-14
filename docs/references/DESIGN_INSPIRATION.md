@@ -1,6 +1,8 @@
 # Design Inspiration — Stage B Analysis & Proposed Direction
 
-Analysed 2026-12-14 · Source: `Combined Dashboard/INSPO/` (4 screenshots). Status: **awaiting approval (Gate 2)**.
+Analysed 2026-12-14 · Source: `Combined Dashboard/INSPO/` (4 screenshots).
+
+> **Gate 2 outcome (2026-12-14):** the §4 "Quiet Instrument" direction was **rejected** by the user. Chosen direction: **Dark command center** (dark-first graphite, one vivid accent, technical grotesk + mono numerals; light mode secondary) — D-06. Sections 1–3 (reference analysis, patterns, anti-patterns), 4.5 signature *patterns* (target ledger, analyst notes, drill affordance, highlight-one charts, status = dot + word) and §5–6 (resources, libraries — approved) still apply. Colour, typography and identity are redefined in `docs/design/` during Task 3.
 
 None of these screens is reproduced. Each is mined for specific, purposeful patterns; the combination below is original and tuned to an executive security-reporting product.
 
@@ -67,7 +69,7 @@ Glow/neon strokes, purple gradients, glassmorphism, 3-D blobs, per-cell trend ar
 
 ---
 
-## 4. Proposed brand direction — "Quiet Instrument"
+## 4. ~~Proposed brand direction — "Quiet Instrument"~~ (rejected, kept for the record)
 
 > A calm, precise reporting instrument. The canvas is quiet and neutral so that the few things in colour — a status that needs attention, the current period, the customer's own score — are impossible to miss. It should read like a well-made annual report that happens to be live.
 

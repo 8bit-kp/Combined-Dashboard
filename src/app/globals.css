@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+/*
+ * Foundation only (Task 2). The full design-token system — colour, type scale,
+ * spacing, radius, elevation, motion, z-index — is defined in Task 3 per
+ * docs/design/DESIGN_SYSTEM.md. Do not add ad-hoc colours here.
+ */
+
+:root {
+  --background: #0b0c0e;
+  --foreground: #ededed;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
