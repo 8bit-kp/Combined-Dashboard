@@ -9,7 +9,7 @@ Last updated: 2026-12-14
 | T1 | Design inspiration analysis | **Approved** (direction revised) | Gate 2 passed 2026-12-14 → Dark command center (D-06) |
 | T2 | Project foundation | **Completed** | — |
 | T3 | Brand identity & design system | **Approved** | Gate 3 passed 2026-12-14 |
-| T4 | Application shell | Not Started | Gate 4 |
+| T4 | Application shell | **Completed** | Gate 4 (report & proceed) — shell live on all 9 routes |
 | T5 | Reusable component library | Not Started | — |
 | T6 | Dashboard implementation (9 screens) | Not Started | Gate 5 per screen |
 | T7 | Interaction & responsive polish | Not Started | — |
@@ -121,5 +121,31 @@ Last updated: 2026-12-14
 
 **Next after approval:** T4 application shell.
 
-## T4–T8
+## T4 — Application shell
+
+**Objective:** Navigation, global customer/month context and responsive layout shared by all screens.
+
+| # | Subtask | Status | Notes |
+|---|---|---|---|
+| 4.1 | Navigation config + types | Completed | `data/config/navigation.ts` (4 groups, 9 screens, 2 nested), icons via key map |
+| 4.2 | Mock customers + reporting months | Completed | 3 fictional customers (D-11); 12 months, default Nov 2026 |
+| 4.3 | Context repository + URL helpers | Completed | `lib/data/context.ts` (`getDashboardContext` with safe fallbacks), `lib/search-params.ts`, `lib/nav.ts` |
+| 4.4 | Desktop sidebar | Completed | Grouped nav, nested children, lime active rail, collapse to 64px icon rail with tooltips, persisted with no layout shift |
+| 4.5 | Mobile navigation | Completed | Left sheet (Radix Dialog), closes on navigate/Esc/overlay |
+| 4.6 | Top bar | Completed | Breadcrumbs, customer + month pickers (URL-driven, pending indicator), theme toggle; pickers in a 2-column row < md |
+| 4.7 | Page frame | Completed | `PageHeader`, `ScreenScaffold`, streamed `ReportingContext` (Suspense + skeleton), shell footer, skip link |
+| 4.8 | Routes | Completed | 9 screen routes in `(dashboard)` group (Partial Prerender), `loading.tsx`, branded `not-found.tsx` |
+| 4.9 | Verify | Completed | see below |
+| 4.10 | Gate 4 report | Completed | Report-and-proceed gate; no decision needed |
+
+**Verification (2026-12-14):**
+- [x] `npm run check` · `npm run build` pass — 9 screen routes ◐ Partial Prerender, `/design-system` static
+- [x] All routes 200; unknown route 404 (branded); invalid `?customer`/`?month` fall back to defaults
+- [x] Nav links carry only `customer` + `month` (page filters such as `device` are dropped)
+- [x] Browser interaction test (CDP, 18/18 pass): customer + month pickers update URL and streamed context; nav keeps context; active state; document title; sidebar collapse/expand persists across reload; theme persists; mobile sheet opens, navigates, closes; no horizontal overflow at 390px
+- [x] Visual check: desktop dark expanded, desktop light collapsed, 820px tablet, 390px + 360px phone
+- [x] Fixed during verification: page overflowed at 390px (pickers too wide) → 2-column stacked pickers with short names; stray breadcrumb chevron on phones
+- Note: headless Brave enforces a 500px minimum window; phone widths were tested inside 390/360px frames and with CDP device emulation.
+
+## T5–T8
 Subtasks will be expanded when each task starts, per the master plan in `PROJECT_CONTEXT.md`.

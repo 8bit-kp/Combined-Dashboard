@@ -56,6 +56,11 @@ export function formatMonthLong(month: string): string {
   return longMonth.format(new Date(`${month}-01T00:00:00Z`));
 }
 
+/** "2026-11" → "Nov 2026" */
+export function formatMonthShort(month: string): string {
+  return monthYear.format(new Date(`${month}-01T00:00:00Z`));
+}
+
 /** "2026-11" → "Nov '26" (axis labels) */
 export function formatMonthAxis(month: string): string {
   const d = new Date(`${month}-01T00:00:00Z`);

@@ -41,6 +41,16 @@ Components built in Task 3 (shown on `/design-system`). The rest of the library 
 ## Layout — `src/components/layout`
 `BrandMark` / `LogoGlyph` (logo, D-10) · `ThemeToggle` (persists choice; `useSyncExternalStore` over `data-theme`).
 
+| Shell component (Task 4) | Notes |
+|---|---|
+| `AppShell` | Sidebar + sticky top bar + `main#main` (skip link) + footer. Server component; receives nav, customers, months as props. |
+| `Sidebar` | ≥ lg. Collapse state lives on `<html data-sidebar>` (pre-paint script) so there is no layout shift. |
+| `SidebarNav` | Shared by sidebar and mobile sheet. Links keep `?customer&month`; Suspense fallback renders the same links without them. |
+| `MobileNav` | < lg left sheet (Radix Dialog). |
+| `Topbar` / `Breadcrumbs` | Breadcrumbs derived from nav config + pathname. |
+| `ContextSwitchers` | Customer + month `Select`s writing to the URL via `useSetSearchParam` (transition + pending dot). `layout="stacked"` for phones. |
+| `PageHeader` | Context line slot · title · description · actions. |
+
 ## Rules
 1. Components take typed props only — no imports from `src/data/`.
 2. Formatting via `@/lib/format`; RAG via `@/lib/status` (`deriveRag`, `ragLabel`, `deltaTone`).

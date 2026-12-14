@@ -21,6 +21,8 @@ export interface SelectProps {
   icon?: ReactNode;
   size?: "sm" | "md";
   align?: "start" | "end";
+  /** Stretch to the container width and truncate long values. */
+  fullWidth?: boolean;
   className?: string;
 }
 
@@ -34,10 +36,11 @@ export function Select({
   icon,
   size = "md",
   align = "start",
+  fullWidth = false,
   className,
 }: SelectProps) {
   return (
-    <div className={cn("inline-flex items-center gap-2", className)}>
+    <div className={cn("inline-flex min-w-0 items-center gap-2", fullWidth && "flex w-full", className)}>
       {showLabel ? <span className="text-sm text-ink-2">{label}</span> : null}
       <S.Root value={value} onValueChange={onValueChange}>
         <S.Trigger
@@ -45,12 +48,15 @@ export function Select({
           className={cn(
             "inline-flex items-center gap-2 rounded-md border border-line-strong bg-surface text-ink",
             "transition-colors duration-[var(--duration-fast)] hover:bg-surface-2 data-[state=open]:bg-surface-2",
-            "[&_svg]:size-4 [&_svg]:shrink-0",
+            "min-w-0 [&_svg]:size-4 [&_svg]:shrink-0",
+            fullWidth && "w-full justify-between",
             size === "sm" ? "h-8 px-2.5 text-sm" : "h-9 px-3 text-sm",
           )}
         >
           {icon ? <span className="text-ink-3">{icon}</span> : null}
-          <S.Value />
+          <span className="min-w-0 flex-1 truncate text-left">
+            <S.Value />
+          </span>
           <S.Icon className="text-ink-3">
             <ChevronDown />
           </S.Icon>

@@ -201,6 +201,7 @@
   --animate-fade-in: fade-in 180ms var(--ease-out);
   --animate-pop-in: pop-in 160ms var(--ease-out);
   --animate-slide-in-right: slide-in-right 240ms var(--ease-out);
+  --animate-slide-in-left: slide-in-left 240ms var(--ease-out);
   --animate-shimmer: shimmer 1.6s linear infinite;
   --animate-pulse-dot: pulse-dot 2.4s var(--ease-in-out) infinite;
   --animate-tick-in: tick-in 420ms var(--ease-out) both;
@@ -241,6 +242,10 @@
 }
 @keyframes slide-in-right {
   from { transform: translateX(100%); }
+  to { transform: none; }
+}
+@keyframes slide-in-left {
+  from { transform: translateX(-100%); }
   to { transform: none; }
 }
 @keyframes shimmer {
