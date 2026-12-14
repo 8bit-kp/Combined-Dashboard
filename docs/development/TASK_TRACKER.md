@@ -11,7 +11,7 @@ Last updated: 2026-12-14
 | T3 | Brand identity & design system | **Approved** | Gate 3 passed 2026-12-14 |
 | T4 | Application shell | **Completed** | Gate 4 (report & proceed) — shell live on all 9 routes |
 | T5 | Reusable component library | **Completed** | — |
-| T6 | Dashboard implementation (9 screens) | Not Started | Gate 5 per screen |
+| T6 | Dashboard implementation (9 screens) | **In Progress** — S01 done | Gate 5 per screen |
 | T7 | Interaction & responsive polish | Not Started | — |
 | T8 | Final QA | Not Started | Gate 6 |
 
@@ -171,5 +171,40 @@ Last updated: 2026-12-14
 - [x] Shell regression test 18/18 still passing
 - [x] Fixed during verification: table stayed on an empty page when a filter shrank rows (page now clamps); C23 target label collided with bars (moved to gutter); stacked-bar key truncated; empty risk-matrix cells looked filled
 
-## T6–T8
+## T6 — Dashboard implementation
+
+**Objective:** Build the nine screens on the T5 library with per-customer, month-aware mock data. Report after each screen (Gate 5).
+
+### 6.0 Shared data layer (built with S01, reused by every screen)
+| # | Subtask | Status | Notes |
+|---|---|---|---|
+| 6.0.1 | Metric, source and score config | Completed | `data/config/metrics.ts`, `sources.ts`, `score.ts` (pillars, weights, bands) |
+| 6.0.2 | Period and series helpers | Completed | `lib/period.ts`, `lib/series.ts` (window, quarter, apportion) |
+| 6.0.3 | Seeded series generator | Completed | `data/mock/generate.ts` — exact anchors + deterministic noise |
+| 6.0.4 | Fixtures for 3 customers | Completed | `data/mock/customers/<id>/index.ts`, shape in `data/mock/schema.ts` |
+| 6.0.5 | Derivation rules | Completed | `lib/metrics.ts` (RAG + improving), `lib/score.ts`, `lib/narrative.ts` |
+
+### S01 — Executive overview ✅
+| # | Subtask | Status | Notes |
+|---|---|---|---|
+| S01.1 | Repository getter `getExecutiveOverview(ctx)` | Completed | `lib/data/executive.ts`, VM in `types/executive.ts` |
+| S01.2 | Score hero + pillars + summary + plain-English note | Completed | Score derived from pillars (Σ weight × score) |
+| S01.3 | Nine metric cards with sparklines, sources, drill links | Completed | Grouped: protection / human / detection |
+| S01.4 | 12-month trend + phishing chart, each with table view | Completed | C02, C03 |
+| S01.5 | Risk indicators, services, vulnerabilities, compliance | Completed | Tiles link to drill-downs (Q-05) |
+| S01.6 | Decisions table, upcoming 90 days, data sources, legend | Completed | Empty states for months with none |
+| S01.7 | Export board report | Completed | Print in light theme → Save as PDF (Q-04); toast |
+| S01.8 | Loading skeleton, print styles, mobile layout | Completed | Decisions become a list on phones |
+| S01.9 | Verification | Completed | see below |
+
+**S01 verification (2026-12-14):**
+- [x] `npm run check` · `npm run build` pass
+- [x] Corvane · Nov 2026 reproduces every prototype value (score 82, history 64→82, 6/8/3, nine metric contexts, indicators, ages 16/8/2/1, decisions, upcoming)
+- [x] All 3 customers × 12 months evaluated: scores, summaries, decisions, upcoming and generated sentences checked
+- [x] Visual: dark (Corvane), light (Brightmoor), 390px phone (Brightmoor), reduced motion
+- [x] Browser test (CDP) 22/22: customer picker, month, empty decisions, overdue/soon flags, drill links keep context (metric, score, indicator), export → light theme + print + toast + theme restore, chart ↔ table, no overflow at 390px, phone decision list
+- [x] Shell regression 18/18
+- [ ] Follow-up for T7: Recharts can draw a small chart for a moment before measuring its container on slow loads
+
+## T7–T8
 Subtasks will be expanded when each task starts, per the master plan in `PROJECT_CONTEXT.md`.

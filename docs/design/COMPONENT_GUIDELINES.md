@@ -35,6 +35,7 @@ The full library (Tasks 3–5), all shown on `/design-system`. Every chart takes
 | `Funnel` | server | Stage narrowing, log scale by default, share kept per step | `stages`, `scale` |
 | `HeatTiles` | server | Coverage tiles: value, meter vs target, band word | `tiles[{id,label,value,band}]`, `target`, `columns` |
 | `RiskMatrix` | server | 3×3 likelihood × impact as a real `<table>`; empty cells neutral | `counts[likelihood][impact]` |
+| `SparkColumns` | server | Trend-only monthly event counts (incidents); latest column highlighted | `values`, `label` |
 | `Legend` / `Swatch` | server | Series key: square, line, dashed, dotted | `items[{label,tone,shape}]` |
 | `ChartCard` | client | Eyebrow + takeaway + action, chart ↔ table toggle (`aria-pressed`) | `chart`, `table`, `footer` |
 
@@ -53,6 +54,7 @@ The full library (Tasks 3–5), all shown on `/design-system`. Every chart takes
 | Component | Notes |
 |---|---|
 | `UrlSelect` / `UrlSegmented` | Page-scoped filters stored in the URL (`param`); choosing `defaultValue` removes the param. Server pages read the same param. Segmented uses Radix ToggleGroup (arrow keys). |
+| `TextLink` | "Details →" link to another screen (uses ContextLink). |
 | `ContextLink` | `next/link` that appends `?customer&month` (keeps `#hash`). `MetricCard` uses it for drill-downs. |
 
 ## Dashboard patterns — `src/components/dashboard`
@@ -62,9 +64,10 @@ The full library (Tasks 3–5), all shown on `/design-system`. Every chart takes
 | `Delta` | Signed change with arrow; colour = favourable/unfavourable given `direction`. |
 | `TargetLedger` | Dotted-leader label/value rows. |
 | `AnalystNote` | Interpretation block with status rail and mono byline. |
-| `StatTile` | Compact headline count with optional status dot (no chart). |
+| `StatTile` | Compact headline count with optional status dot; `href` makes it a drill link, `captionTone` colours a caption that states its own meaning. |
 | `SourceChip` | Provenance: generic source category + sync state word + freshness. |
 | `SectionHeader` | h2 for a group of cards, with an actions slot for filters. |
+| `MetricCard` `labelLines={2}` | Reserves two label lines so values align across a row with long labels. |
 
 ## Layout — `src/components/layout`
 `BrandMark` / `LogoGlyph` (logo, D-10) · `ThemeToggle` (persists choice; `useSyncExternalStore` over `data-theme`).

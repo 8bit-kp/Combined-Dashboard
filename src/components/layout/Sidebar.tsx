@@ -36,7 +36,7 @@ export function Sidebar({ groups }: SidebarProps) {
     <aside
       aria-label="Sidebar"
       className={cn(
-        "sticky top-0 z-[var(--z-sidebar)] hidden h-dvh shrink-0 flex-col border-r border-line bg-page lg:flex",
+        "sticky top-0 z-[var(--z-sidebar)] hidden h-dvh shrink-0 flex-col border-r border-line bg-page lg:flex print:hidden",
         "w-[var(--layout-sidebar)] transition-[width] duration-[var(--duration-slow)] ease-out",
         "[[data-sidebar=collapsed]_&]:w-[var(--layout-sidebar-collapsed)]",
       )}

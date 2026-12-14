@@ -17,17 +17,19 @@ export interface MetricCardProps {
   chart?: ReactNode;
   /** Footer slot: TargetLedger, source chips. */
   footer?: ReactNode;
+  /** Reserve two label lines so values align across a row of cards with long labels. */
+  labelLines?: 1 | 2;
   /** Drill-down target (path only). Makes the whole card a link that keeps ?customer & ?month. */
   href?: string;
   className?: string;
 }
 
 /** KPI tile: label → value → change → trend → target. */
-export function MetricCard({ label, value, unit, status, delta, chart, footer, href, className }: MetricCardProps) {
+export function MetricCard({ label, value, unit, status, delta, chart, footer, href, labelLines = 1, className }: MetricCardProps) {
   const body = (
     <>
       <div className="flex items-start justify-between gap-3">
-        <p className="text-sm text-ink-2">{label}</p>
+        <p className={cn("text-sm text-ink-2", labelLines === 2 && "min-h-10")}>{label}</p>
         {href ? (
           <span
             aria-hidden
@@ -48,7 +50,7 @@ export function MetricCard({ label, value, unit, status, delta, chart, footer, h
         </div>
       ) : null}
       {chart ? <div className="mt-4">{chart}</div> : null}
-      {footer ? <div className="mt-4 border-t border-line pt-3">{footer}</div> : null}
+      {footer ? <div className="mt-auto pt-4"><div className="border-t border-line pt-3">{footer}</div></div> : null}
     </>
   );
 

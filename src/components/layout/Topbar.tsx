@@ -13,7 +13,7 @@ export interface TopbarProps {
 /** Sticky top bar: menu (mobile) · breadcrumbs · customer + month · theme. Pickers move to a second row on small screens. */
 export function Topbar({ groups, customers, months }: TopbarProps) {
   return (
-    <header className="sticky top-0 z-[var(--z-header)] border-b border-line bg-page/90 backdrop-blur-sm">
+    <header className="print:hidden sticky top-0 z-[var(--z-header)] border-b border-line bg-page/90 backdrop-blur-sm">
       <div className="flex h-[var(--layout-topbar)] items-center gap-3 px-4 lg:px-8">
         <MobileNav groups={groups} />
         <div className="min-w-0 flex-1">

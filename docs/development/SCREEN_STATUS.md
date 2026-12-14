@@ -4,7 +4,7 @@ Last updated: 2026-12-14 · Columns: Analysed → Route → Mock data → Layout
 
 | ID | Screen | Route | Analysed | Route live | Mock data | Layout | Charts / tables | Interactions | Responsive | Verified | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| S01 | Executive Overview | `/` | ✅ | ✅ | — | — | — | — | — | — | 14 widgets, 14 charts incl. sparklines, T01 |
+| S01 | Executive Overview | `/` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | All 14 widgets, C01–C14, T01. Board report = print (Q-04). 3 customers × 12 months; narratives generated from data |
 | S02 | Consltek Security Score | `/security-score` | ✅ | ✅ | — | — | — | — | — | — | 6 widgets, C15–C17, T02 |
 | S03 | Protection Controls | `/protection-controls` | ✅ | ✅ | — | — | — | — | — | — | 5 widgets, C18–C21, T03 |
 | S04 | Patch Compliance | `/protection-controls/patch-compliance` | ✅ | ✅ | — | — | — | — | — | — | 4 widgets, C22–C23, T04, CSV export |
@@ -14,6 +14,6 @@ Last updated: 2026-12-14 · Columns: Analysed → Route → Mock data → Layout
 | S08 | Compliance & Governance | `/compliance` | ✅ | ✅ | — | — | — | — | — | — | 5 widgets, C30–C31, T08 |
 | S09 | Integrations & Data Sources | `/integrations` | ✅ | ✅ | — | — | — | — | — | — | 3 widgets + diagram, T09, Add integration |
 
-Route live = shell, nav entry, breadcrumbs and streamed customer/month context in place (Task 4); body is a placeholder until Task 6.
+Route live = shell, nav entry, breadcrumbs and streamed customer/month context in place (Task 4); body is a placeholder until its Task 6 build.
 
 Legend: ✅ done · 🟡 in progress · ⛔ blocked · — not started

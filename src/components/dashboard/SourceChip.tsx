@@ -29,7 +29,7 @@ const stateWord: Record<SyncState, string> = {
 export function SourceChip({ label, state = "healthy", detail, className }: SourceChipProps) {
   return (
     <span
-      className={cn("inline-flex h-5 items-center gap-1.5 rounded-sm border border-line px-1.5 font-mono text-micro text-ink-2", className)}
+      className={cn("inline-flex h-5 max-w-full items-center gap-1.5 whitespace-nowrap rounded-sm border border-line px-1.5 font-mono text-micro text-ink-2", className)}
       title={`${label} · ${stateWord[state]}${detail ? ` · ${detail}` : ""}`}
     >
       <span aria-hidden className={cn("size-1.5 rounded-full", dot[state])} />

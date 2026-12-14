@@ -313,3 +313,24 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Board report (Q-04): printing the Executive overview. Theme is switched to light by ExportReportButton. */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+  }
+  section,
+  article,
+  aside,
+  tr {
+    break-inside: avoid;
+  }
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

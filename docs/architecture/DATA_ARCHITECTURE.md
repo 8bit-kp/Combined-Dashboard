@@ -3,7 +3,7 @@
 ## 1. Flow
 
 ```
-src/data/mock/customers/<id>/*.ts   (raw typed fixtures, per customer)
+src/data/mock/customers/<id>/index.ts (raw typed fixtures per customer; shape in data/mock/schema.ts)
 src/data/config/*.ts                (metric definitions, targets, nav, chart & filter config)
             │
             ▼
@@ -43,4 +43,4 @@ components (props only)
 
 ## 4. Mock-data rules
 
-Written in full in `docs/data/MOCK_DATA_GUIDELINES.md` (Task 6). Summary: realistic and internally consistent (totals add up, as verified in `REFERENCE_ANALYSIS.md` §7); `[CUSTOMER NAME]` placeholders replaced with clearly fictional companies; values estimated from pixels are marked `// est.`; no real personal data.
+Written in full in `docs/data/MOCK_DATA_GUIDELINES.md`. Summary: realistic and internally consistent (totals add up, as verified in `REFERENCE_ANALYSIS.md` §7); `[CUSTOMER NAME]` placeholders replaced with clearly fictional companies; values estimated from pixels are marked `// est.`; no real personal data.
