@@ -4,8 +4,8 @@ All project documentation lives here. Start with [`project/PROJECT_CONTEXT.md`](
 
 | Folder | Contents | Status |
 |---|---|---|
-| `project/` | Context, plan, progress, decisions, known issues | PROJECT_CONTEXT ✅ |
-| `references/` | Stage A analysis, screen inventory, navigation, inspiration, open questions | REFERENCE_ANALYSIS ✅ · SCREEN_INVENTORY ✅ · NAVIGATION_MAP ✅ · OPEN_QUESTIONS ✅ · DESIGN_INSPIRATION (Task 1) |
+| `project/` | Context, plan, progress, decisions, known issues | PROJECT_CONTEXT ✅ · PROJECT_DECISIONS ✅ |
+| `references/` | Stage A analysis, screen inventory, navigation, inspiration, open questions | REFERENCE_ANALYSIS ✅ · SCREEN_INVENTORY ✅ · NAVIGATION_MAP ✅ · OPEN_QUESTIONS ✅ · DESIGN_INSPIRATION ✅ (awaiting approval) |
 | `design/` | Brand, design system, typography, colour, components, motion | Task 3 |
 | `architecture/` | Architecture, folders, components, data, technical decisions | Task 2 |
 | `data/` | Data dictionary, mock data guidelines, future integrations | DATA_DICTIONARY ✅ · FUTURE_INTEGRATIONS ✅ |

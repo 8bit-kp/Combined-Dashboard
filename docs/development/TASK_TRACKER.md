@@ -6,7 +6,7 @@ Last updated: 2026-12-14
 | Task | Title | Status | Gate |
 |---|---|---|---|
 | T0 | Reference analysis | **Approved** | Gate 1 passed 2026-12-14 |
-| T1 | Design inspiration analysis | **In Progress** | Gate 2 |
+| T1 | Design inspiration analysis | **Under Review** | Gate 2 — awaiting brand direction approval |
 | T2 | Project foundation | Not Started | — |
 | T3 | Brand identity & design system | Not Started | Gate 3 |
 | T4 | Application shell | Not Started | Gate 4 |
@@ -48,7 +48,21 @@ Last updated: 2026-12-14
 ---
 
 ## T1 — Design inspiration analysis
-Blocked on Gate 1. Subtasks to be expanded when started: analyse INSPO screenshots · extract layout/nav/type/colour/cards/tables/charts/motion · write `DESIGN_INSPIRATION.md` · propose brand direction · evaluate design resources (ha11mark, Astryx, Hairline, 21st MCP, Unslop) · request approval.
+
+**Objective:** Analyse Stage B references, propose an original brand direction, evaluate design resources, get approval.
+
+| # | Subtask | Status | Notes |
+|---|---|---|---|
+| 1.1 | Analyse 4 INSPO screenshots | Completed | Per-reference take/leave tables |
+| 1.2 | Extract cross-reference patterns + anti-patterns | Completed | |
+| 1.3 | Propose brand direction "Quiet Instrument" | Completed | Colour, type, signature elements, layout, motion, wordmark |
+| 1.4 | Validate chart palette (dataviz validator) | Completed | 4-slot categorical passes all checks, light + dark |
+| 1.5 | Evaluate design resources (§10) | Completed | ha11mark 404; Astryx, Hairline, 21st MCP not adopted; Unslop recommended for T7 |
+| 1.6 | Visual direction preview (throwaway, not committed) | Completed | Rendered + checked light/dark in headless browser |
+| 1.7 | Present direction, request approval | Under Review | Gate 2 |
+
+**Files:** `docs/references/DESIGN_INSPIRATION.md` (new), `docs/references/OPEN_QUESTIONS.md`, `docs/project/PROJECT_DECISIONS.md`.
+**Open:** approval of direction, accent colour, library set, Unslop install, official brand assets.
 
 ## T2–T8
 Subtasks will be expanded when each task starts, per the master plan in `PROJECT_CONTEXT.md`.
