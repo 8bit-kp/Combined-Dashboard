@@ -206,6 +206,7 @@
   --animate-pulse-dot: pulse-dot 2.4s var(--ease-in-out) infinite;
   --animate-tick-in: tick-in 420ms var(--ease-out) both;
   --animate-grow-x: grow-x 600ms var(--ease-out) both;
+  --animate-grow-y: grow-y 600ms var(--ease-out) both;
   --animate-toast-in: toast-in 220ms var(--ease-out);
 }
 
@@ -259,6 +260,10 @@
 @keyframes grow-x {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
+}
+@keyframes grow-y {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
 }
 @keyframes toast-in {
   from { opacity: 0; transform: translateY(8px); }

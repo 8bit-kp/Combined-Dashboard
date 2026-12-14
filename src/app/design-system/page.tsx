@@ -1,6 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BarList } from "@/components/charts/BarList";
+import { ChartCard } from "@/components/charts/ChartCard";
+import { ColumnChart } from "@/components/charts/ColumnChart";
+import { Funnel } from "@/components/charts/Funnel";
+import { GroupedBarList } from "@/components/charts/GroupedBarList";
+import { HeatTiles } from "@/components/charts/HeatTiles";
+import { Legend } from "@/components/charts/Legend";
+import { RiskMatrix } from "@/components/charts/RiskMatrix";
+import { StackedBar } from "@/components/charts/StackedBar";
+import { SectionHeader } from "@/components/dashboard/SectionHeader";
+import { SourceChip } from "@/components/dashboard/SourceChip";
+import { StatTile } from "@/components/dashboard/StatTile";
+import { SimpleTable } from "@/components/tables/SimpleTable";
 import { LineChart } from "@/components/charts/LineChart";
 import { Meter } from "@/components/charts/Meter";
 import { Sparkline } from "@/components/charts/Sparkline";
@@ -18,7 +30,20 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { ButtonsDemo, ControlsDemo, OverlaysDemo } from "@/features/design-system/components/InteractiveDemo";
+import { TableDemo } from "@/features/design-system/components/TableDemo";
 import {
+  agentHealth,
+  alertFunnel,
+  attackCoverage,
+  endpointsByOs,
+  findings,
+  groupedCompliance,
+  patchSla,
+  riskCounts,
+  scoreColumns,
+  scoreLine,
+  scoreLineConfig,
+  weeklySla,
   complianceByGroup,
   mfaSeries,
   patchCriticalSeries,
@@ -109,7 +134,7 @@ export default function DesignSystemPage() {
             <BrandMark />
           </Link>
           <nav aria-label="Showcase sections" className="hidden items-center gap-1 text-sm md:flex">
-            {["color", "type", "controls", "data", "patterns", "states"].map((s) => (
+            {["color", "type", "controls", "data", "patterns", "charts", "tables", "states"].map((s) => (
               <a key={s} href={`#${s}`} className="rounded-md px-2.5 py-1.5 capitalize text-ink-2 hover:bg-surface-2 hover:text-ink">
                 {s}
               </a>
@@ -349,8 +374,101 @@ export default function DesignSystemPage() {
           </div>
         </Section>
 
+        {/* MORE CHARTS (Task 5) */}
+        <Section id="charts" eyebrow="06 · Chart library" title="Every chart form the nine screens need">
+          <div className="grid gap-4 sm:grid-cols-3">
+            <StatTile label="At target" value="6" caption="of 9 scorecard metrics" tone="good" />
+            <StatTile label="Improving" value="8" caption="vs last month" tone="info" />
+            <StatTile label="Need attention" value="3" caption="below target, not improving" tone="critical" />
+          </div>
+          <div className="grid gap-5 lg:grid-cols-2">
+            <ChartCard
+              eyebrow="Score history · C01"
+              title="Six straight quarters of gains"
+              chart={<ColumnChart data={scoreColumns} showValues="all" height={140} label="Security score by quarter, 64 rising to 82" />}
+              table={
+                <SimpleTable
+                  caption="Security score by quarter"
+                  columns={[{ key: "q", header: "Quarter" }, { key: "s", header: "Score", align: "right" }]}
+                  rows={scoreColumns.map((d) => ({ q: d.label, s: d.value }))}
+                />
+              }
+            />
+            <ChartCard
+              eyebrow="Score vs target · C16"
+              title="Above the peer median; target is 3 points away"
+              chart={<LineChart data={scoreLine} config={scoreLineConfig} height={200} label="Score by quarter against target 85 and peer median 71" />}
+              table={
+                <SimpleTable
+                  caption="Score by quarter"
+                  columns={[{ key: "q", header: "Quarter" }, { key: "s", header: "Score", align: "right" }]}
+                  rows={scoreLine.map((d) => ({ q: d.quarter, s: d.score }))}
+                />
+              }
+            />
+            <ChartCard
+              eyebrow="Weekly critical patch SLA · C23"
+              title="Met target in 7 of the last 8 weeks"
+              chart={
+                <div className="space-y-3">
+                  <Legend items={[{ label: "Met 95%", tone: "good" }, { label: "Missed", tone: "critical" }, { label: "Target", tone: "context", shape: "dashed" }]} />
+                  <ColumnChart data={weeklySla} valueFormat="percent" domain={[80, 100]} target={{ value: 95, label: "95%" }} showValues="none" labelEvery={2} height={150} label="Weekly share of critical patches within 72 hours; weeks 1 to 5 and 7 missed 95%" />
+                </div>
+              }
+              table={
+                <SimpleTable
+                  caption="Weekly critical patch SLA"
+                  columns={[{ key: "w", header: "Week" }, { key: "v", header: "Within 72h", align: "right" }, { key: "r", header: "Result" }]}
+                  rows={weeklySla.map((d) => ({ w: d.longLabel ?? d.label, v: `${d.value}%`, r: d.note ?? "" }))}
+                />
+              }
+            />
+            <ChartCard
+              eyebrow="Compliance by device group · C22"
+              title="Legacy ERP trails on both severities"
+              chart={<GroupedBarList rows={groupedCompliance} series={[{ key: "critical", label: "Critical", tone: "focus" }, { key: "high", label: "High", tone: "context" }]} targets={{ critical: 95, high: 90 }} label="Critical and high patch compliance by device group" />}
+            />
+            <Card className="space-y-6">
+              <CardHeader eyebrow="Part of whole · C04 / C19" title="Endpoints by OS, and agent health" />
+              <StackedBar segments={endpointsByOs} unit="devices" label="412 managed endpoints: 318 Windows, 71 macOS, 23 servers" />
+              <StackedBar segments={agentHealth} label="EDR agent health: 401 healthy, 8 outdated, 3 not reporting" />
+            </Card>
+            <Card className="space-y-5">
+              <CardHeader eyebrow="Bullet bars · C21" title="High-severity patching is the one SLA below target" />
+              <BarList items={patchSla} valueFormat="percent" label="Patch SLA by severity against each target" />
+            </Card>
+            <Card className="space-y-5">
+              <CardHeader eyebrow="Alert funnel · C27" title="1.24M events narrowed to 3 confirmed incidents" />
+              <Funnel stages={alertFunnel} label="Alert funnel from events to confirmed incidents" />
+            </Card>
+            <Card className="space-y-5">
+              <CardHeader eyebrow="Risk register · C31" title="Two high-severity risks open" />
+              <RiskMatrix counts={riskCounts} label="Open risks by likelihood and impact, 16 total" />
+            </Card>
+          </div>
+          <Card className="space-y-5">
+            <CardHeader eyebrow="ATT&CK coverage · C28" title="Defense evasion and exfiltration are the gaps" />
+            <HeatTiles tiles={attackCoverage} target={85} label="Detection coverage by ATT&CK tactic" />
+          </Card>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs text-ink-3">Source chips:</span>
+            <SourceChip label="EDR / XDR" detail="12 min ago" />
+            <SourceChip label="Vuln management" state="delayed" detail="6 hrs ago" />
+            <SourceChip label="Backup" state="error" />
+            <SourceChip label="GRC" state="internal" />
+          </div>
+        </Section>
+
+        {/* TABLES (Task 5) */}
+        <Section id="tables" eyebrow="07 · Tables & filters" title="Filters in the URL, sortable tables, CSV of what you see">
+          <Card>
+            <SectionHeader title="Open patch findings" description="Try the filters (they update the address bar), click a column to sort, page through, or export." className="mb-5" />
+            <TableDemo rows={findings} />
+          </Card>
+        </Section>
+
         {/* STATES */}
-        <Section id="states" eyebrow="06 · States" title="Loading and empty are designed, not defaults">
+        <Section id="states" eyebrow="08 · States" title="Loading and empty are designed, not defaults">
           <div className="grid gap-5 md:grid-cols-2">
             <Card aria-busy="true" aria-label="Loading example">
               <CardHeader eyebrow="Loading" />

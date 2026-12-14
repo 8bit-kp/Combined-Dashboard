@@ -27,5 +27,7 @@ export function globalQuery(params: URLSearchParams | RawSearchParams): string {
 
 /** Append the global query to an internal href. */
 export function withQuery(href: string, query: string): string {
-  return query ? `${href}${query}` : href;
+  if (!query) return href;
+  const [path = "", hash] = href.split("#", 2);
+  return `${path}${query}${hash !== undefined ? `#${hash}` : ""}`;
 }

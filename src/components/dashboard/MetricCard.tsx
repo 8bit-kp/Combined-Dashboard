@@ -1,8 +1,8 @@
 import { ArrowUpRight } from "lucide-react";
-import Link from "next/link";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import type { StatusTone } from "@/types/status";
+import { ContextLink } from "../ui/ContextLink";
 import { StatusBadge } from "../ui/StatusBadge";
 
 export interface MetricCardProps {
@@ -17,7 +17,7 @@ export interface MetricCardProps {
   chart?: ReactNode;
   /** Footer slot: TargetLedger, source chips. */
   footer?: ReactNode;
-  /** Drill-down target. Makes the whole card a link. */
+  /** Drill-down target (path only). Makes the whole card a link that keeps ?customer & ?month. */
   href?: string;
   className?: string;
 }
@@ -59,9 +59,9 @@ export function MetricCard({ label, value, unit, status, delta, chart, footer, h
   );
 
   return href ? (
-    <Link href={href} className={cls}>
+    <ContextLink href={href} className={cls}>
       {body}
-    </Link>
+    </ContextLink>
   ) : (
     <article className={cls}>{body}</article>
   );

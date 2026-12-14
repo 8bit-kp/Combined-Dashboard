@@ -10,7 +10,7 @@ Last updated: 2026-12-14
 | T2 | Project foundation | **Completed** | — |
 | T3 | Brand identity & design system | **Approved** | Gate 3 passed 2026-12-14 |
 | T4 | Application shell | **Completed** | Gate 4 (report & proceed) — shell live on all 9 routes |
-| T5 | Reusable component library | Not Started | — |
+| T5 | Reusable component library | **Completed** | — |
 | T6 | Dashboard implementation (9 screens) | Not Started | Gate 5 per screen |
 | T7 | Interaction & responsive polish | Not Started | — |
 | T8 | Final QA | Not Started | Gate 6 |
@@ -147,5 +147,29 @@ Last updated: 2026-12-14
 - [x] Fixed during verification: page overflowed at 390px (pickers too wide) → 2-column stacked pickers with short names; stray breadcrumb chevron on phones
 - Note: headless Brave enforces a 500px minimum window; phone widths were tested inside 390/360px frames and with CDP device emulation.
 
-## T5–T8
+## T5 — Reusable component library
+
+**Objective:** Every chart, table and control the nine screens need, built once from the inventory (C01–C31, T01–T09).
+
+| # | Subtask | Status | Notes |
+|---|---|---|---|
+| 5.1 | Gap analysis vs SCREEN_INVENTORY | Completed | 12 gaps mapped to components |
+| 5.2 | Shared mark tones + value formatting | Completed | `charts/tones.ts`, `types/chart.ts`, `lib/format-value.ts` |
+| 5.3 | New charts | Completed | ColumnChart, StackedBar, GroupedBarList, Funnel, HeatTiles, RiskMatrix, Legend |
+| 5.4 | Extended charts | Completed | LineChart (markers, labels, dashed/dotted refs, legend), BarList (per-row target, unit) |
+| 5.5 | ChartCard with table view | Completed | Every chart can show its data as a table |
+| 5.6 | Tables | Completed | DataTable (sort, paginate, row tone, empty), Pagination, SimpleTable, ExportCsvButton + `lib/csv.ts` |
+| 5.7 | URL filters + context links | Completed | UrlSelect, UrlSegmented, ContextLink; MetricCard drill keeps context |
+| 5.8 | Dashboard bits | Completed | StatTile, SourceChip, SectionHeader |
+| 5.9 | Showcase sections | Completed | `/design-system` §06 Chart library, §07 Tables & filters |
+| 5.10 | Verify | Completed | see below |
+
+**Verification (2026-12-14):**
+- [x] `npm run check` · `npm run build` pass
+- [x] Visual check of all new charts, dark + light, reduced motion
+- [x] Browser test (CDP) 19/19: sort asc/desc + `aria-sort`, pagination, URL filters (combine; default removes param), filtered count, CSV download contents = header + filtered rows, toast, chart ↔ table toggle, keyboard-focus tooltip on columns, no horizontal overflow
+- [x] Shell regression test 18/18 still passing
+- [x] Fixed during verification: table stayed on an empty page when a filter shrank rows (page now clamps); C23 target label collided with bars (moved to gutter); stacked-bar key truncated; empty risk-matrix cells looked filled
+
+## T6–T8
 Subtasks will be expanded when each task starts, per the master plan in `PROJECT_CONTEXT.md`.

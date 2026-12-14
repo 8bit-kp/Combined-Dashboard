@@ -1,6 +1,6 @@
 # Component Guidelines
 
-Components built in Task 3 (shown on `/design-system`). The rest of the library is specified and built in Task 5.
+The full library (Tasks 3–5), all shown on `/design-system`. Every chart takes data + config as props; colours come from `components/charts/tones.ts` (`MarkTone`).
 
 ## Primitives — `src/components/ui`
 | Component | Props (key) | Variants / states | Notes |
@@ -28,7 +28,32 @@ Components built in Task 3 (shown on `/design-system`). The rest of the library 
 | `BarList` | server | Ranked/grouped horizontal bars with target marker | `items` (`tone`: focus/context/status), `max`, `valueFormat`, `target` |
 | `Meter` | server | Thin progress vs target | `value`, `max`, `target`, `tone` |
 | `Sparkline` | server | Trend shape, end point marked | `values`, `label`, `tone` |
-| `LineChart` | client (Recharts) | Axis trend with crosshair tooltip and target lines | `data`, `config` (`xKey`, `series`, `valueFormat`, `yDomain`, `yTicks`, `targets`) |
+| `LineChart` | client (Recharts) | Axis trend with crosshair tooltip; markers (`end`/`all`), value labels, dashed target + dotted benchmark lines, legend for ≥ 2 series | `data`, `config` (`xKey`, `series[{key,label,color,markers,labels}]`, `valueFormat`, `yDomain`, `yTicks`, `targets[{value,label,style}]`, `hideYAxis`) |
+| `ColumnChart` | client (no library) | Period columns; focus/current highlight, met/missed status tones, target line in a right gutter, per-bar hover + keyboard tooltip | `data[{id,label,value,tone,note,longLabel}]`, `valueFormat`, `domain`, `target`, `showValues`, `labelEvery` |
+| `StackedBar` | server | Part-of-whole row with value + share key; optional unfilled remainder (`total`) | `segments[{id,label,value,tone}]`, `total`, `unit` |
+| `GroupedBarList` | server | Two series per row with per-series dashed targets | `rows[{id,label,values}]`, `series`, `targets` |
+| `Funnel` | server | Stage narrowing, log scale by default, share kept per step | `stages`, `scale` |
+| `HeatTiles` | server | Coverage tiles: value, meter vs target, band word | `tiles[{id,label,value,band}]`, `target`, `columns` |
+| `RiskMatrix` | server | 3×3 likelihood × impact as a real `<table>`; empty cells neutral | `counts[likelihood][impact]` |
+| `Legend` / `Swatch` | server | Series key: square, line, dashed, dotted | `items[{label,tone,shape}]` |
+| `ChartCard` | client | Eyebrow + takeaway + action, chart ↔ table toggle (`aria-pressed`) | `chart`, `table`, `footer` |
+
+**Mark tones (`MarkTone`):** `focus` (the one thing) · `context` (everything else) · `series-1`/`series-2` (two-way comparison) · `good`/`warning`/`critical` (status only, always labelled) · `muted` (remainder).
+`BarList` also supports per-row `target` (bullet bars) and `unit`.
+
+## Tables — `src/components/tables`
+| Component | Notes |
+|---|---|
+| `DataTable<T>` | Client. Columns `{id, header, cell, sortValue?, align?, hideBelow?, width?}`; `aria-sort`; pagination (page clamps when filters shrink rows); `rowTone` rail for breached rows; `empty` slot. Define columns inside a feature **client** component (cell renderers are functions) and pass serialisable rows. |
+| `Pagination` | "1–5 of 8 findings" (live region) + prev/next + page numbers (≥ sm). |
+| `SimpleTable` | Server, serialisable — chart table views and small lists. First column is a row header. |
+| `ExportCsvButton` | Exports exactly the rows passed (i.e. the filtered view); UTF-8 BOM; formula-injection safe (`lib/csv.ts`); toast confirmation. |
+
+## Filters & links
+| Component | Notes |
+|---|---|
+| `UrlSelect` / `UrlSegmented` | Page-scoped filters stored in the URL (`param`); choosing `defaultValue` removes the param. Server pages read the same param. Segmented uses Radix ToggleGroup (arrow keys). |
+| `ContextLink` | `next/link` that appends `?customer&month` (keeps `#hash`). `MetricCard` uses it for drill-downs. |
 
 ## Dashboard patterns — `src/components/dashboard`
 | Component | Purpose |
@@ -37,6 +62,9 @@ Components built in Task 3 (shown on `/design-system`). The rest of the library 
 | `Delta` | Signed change with arrow; colour = favourable/unfavourable given `direction`. |
 | `TargetLedger` | Dotted-leader label/value rows. |
 | `AnalystNote` | Interpretation block with status rail and mono byline. |
+| `StatTile` | Compact headline count with optional status dot (no chart). |
+| `SourceChip` | Provenance: generic source category + sync state word + freshness. |
+| `SectionHeader` | h2 for a group of cards, with an actions slot for filters. |
 
 ## Layout — `src/components/layout`
 `BrandMark` / `LogoGlyph` (logo, D-10) · `ThemeToggle` (persists choice; `useSyncExternalStore` over `data-theme`).
