@@ -54,6 +54,8 @@ The full library (Tasks 3–5), all shown on `/design-system`. Every chart takes
 | Component | Notes |
 |---|---|
 | `UrlSelect` / `UrlSegmented` | Page-scoped filters stored in the URL (`param`); choosing `defaultValue` removes the param. Server pages read the same param. Segmented uses Radix ToggleGroup (arrow keys). |
+| `BackLink` | "← Back to overview" header action on drill-down screens (keeps context, hidden in print). |
+| `ScrollToHash` | Place inside streamed content so `#fragment` links scroll after it mounts. |
 | `TextLink` | "Details →" link to another screen (uses ContextLink). |
 | `ContextLink` | `next/link` that appends `?customer&month` (keeps `#hash`). `MetricCard` uses it for drill-downs. |
 

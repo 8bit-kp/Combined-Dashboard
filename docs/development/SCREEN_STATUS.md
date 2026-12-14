@@ -5,7 +5,7 @@ Last updated: 2026-12-14 · Columns: Analysed → Route → Mock data → Layout
 | ID | Screen | Route | Analysed | Route live | Mock data | Layout | Charts / tables | Interactions | Responsive | Verified | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | S01 | Executive Overview | `/` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | All 14 widgets, C01–C14, T01. Board report = print (Q-04). 3 customers × 12 months; narratives generated from data |
-| S02 | Consltek Security Score | `/security-score` | ✅ | ✅ | — | — | — | — | — | — | 6 widgets, C15–C17, T02 |
+| S02 | Consltek Security Score | `/security-score` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | All 6 widgets, C15–C17, T02. Quarter derived from month (Q-06); actions link to S01 decisions |
 | S03 | Protection Controls | `/protection-controls` | ✅ | ✅ | — | — | — | — | — | — | 5 widgets, C18–C21, T03 |
 | S04 | Patch Compliance | `/protection-controls/patch-compliance` | ✅ | ✅ | — | — | — | — | — | — | 4 widgets, C22–C23, T04, CSV export |
 | S05 | Human Layer | `/human-layer` | ✅ | ✅ | — | — | — | — | — | — | 5 widgets, C24–C26, T05 |

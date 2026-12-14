@@ -15,7 +15,7 @@ function DecideBy({ d }: { d: DecisionVM }) {
 export function DecisionsCard({ vm }: { vm: ExecutiveOverviewVM }) {
   const ds = vm.decisions;
   return (
-    <Card className="lg:col-span-8" flush>
+    <Card id="decisions" className="scroll-mt-20 lg:col-span-8" flush>
       <div className="p-5 pb-0">
         <CardHeader
           level={2}

@@ -15,6 +15,8 @@ export interface CustomerData {
   score: {
     target: number;
     peerMedian: number;
+    benchmark: { cohort: string; topQuartile: number; bottomQuartile: number };
+    improvementActions: readonly ImprovementAction[];
     /** Per-pillar quarterly scores from the onboarding quarter. */
     pillars: Record<PillarKey, QuarterlySeries>;
   };
@@ -70,6 +72,20 @@ export interface CustomerData {
   decisions: readonly DecisionFixture[];
   upcoming: readonly UpcomingFixture[];
   sources: readonly SourceSync[];
+}
+
+/** S02-W04 open action and its estimated score impact. */
+export interface ImprovementAction {
+  id: string;
+  /** Estimated points added to the overall score. */
+  impact: number;
+  title: string;
+  /** Linked leadership decision (S01 T01), if any. */
+  decisionId?: string;
+  /** Owner when not a leadership decision. */
+  owner?: string;
+  raised: ReportingMonth;
+  doneIn?: ReportingMonth;
 }
 
 export interface InsuranceControl {

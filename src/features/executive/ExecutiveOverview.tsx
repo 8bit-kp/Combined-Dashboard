@@ -1,3 +1,4 @@
+import { ScrollToHash } from "@/components/layout/ScrollToHash";
 import { getDashboardContext } from "@/lib/data/context";
 import { getExecutiveOverview } from "@/lib/data/executive";
 import type { RawSearchParams } from "@/lib/search-params";
@@ -43,6 +44,7 @@ export async function ExecutiveOverview({ searchParams }: { searchParams: Promis
       </div>
       <SourcesStrip vm={vm} />
       <ReportFooter vm={vm} />
+      <ScrollToHash />
     </div>
   );
 }

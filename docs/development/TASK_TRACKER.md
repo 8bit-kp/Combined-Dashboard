@@ -11,7 +11,7 @@ Last updated: 2026-12-14
 | T3 | Brand identity & design system | **Approved** | Gate 3 passed 2026-12-14 |
 | T4 | Application shell | **Completed** | Gate 4 (report & proceed) — shell live on all 9 routes |
 | T5 | Reusable component library | **Completed** | — |
-| T6 | Dashboard implementation (9 screens) | **In Progress** — S01 done | Gate 5 per screen |
+| T6 | Dashboard implementation (9 screens) | **In Progress** — S01, S02 done | Gate 5 per screen |
 | T7 | Interaction & responsive polish | Not Started | — |
 | T8 | Final QA | Not Started | Gate 6 |
 
@@ -205,6 +205,27 @@ Last updated: 2026-12-14
 - [x] Browser test (CDP) 22/22: customer picker, month, empty decisions, overdue/soon flags, drill links keep context (metric, score, indicator), export → light theme + print + toast + theme restore, chart ↔ table, no overflow at 390px, phone decision list
 - [x] Shell regression 18/18
 - [ ] Follow-up for T7: Recharts can draw a small chart for a moment before measuring its container on slow loads
+
+### S02 — Security score ✅
+| # | Subtask | Status | Notes |
+|---|---|---|---|
+| S02.1 | Shared builders | Completed | `lib/data/shared.ts`: `buildScore`, `openDecisions`, `topDepartment`, `reportDateFor` (S01 refactored onto them) |
+| S02.2 | Fixtures: improvement actions, benchmarks | Completed | Actions carry `raised` / `doneIn` and optional `decisionId` |
+| S02.3 | Getter `getSecurityScore(ctx)` | Completed | Pillar drivers generated from the month's facts; points in integer tenths |
+| S02.4 | Hero: score, band scale, points by pillar (C15) | Completed | One mark colour; pillar identity from labels |
+| S02.5 | Score history (C16) with target and peer median | Completed | Table view |
+| S02.6 | Build-up table (T02) | Completed | Stacked list below lg; pillar names link to drill-downs |
+| S02.7 | Actions (W04), benchmark (C17), methodology (W06) | Completed | "Leadership item N" → S01 `#decisions`; "Sample benchmark" footnote (Q-20) |
+| S02.8 | Back to overview, skeleton, mobile | Completed | `BackLink` reused by all drill-downs |
+
+**S02 verification (2026-12-14):**
+- [x] `npm run check` · `npm run build` pass
+- [x] Corvane · Q4 2026 matches the reference (82 Strong, +6, +18 since Q3 2025, 3 from Advanced, points 18.8/13.8/15.6/10.8/13.2/10.4 + 17.4, five actions → about 90, benchmark 86/71/58)
+- [x] Points add to exactly 100 in all 36 customer × month views
+- [x] Visual: dark (Corvane), light (Brightmoor Mar 2026), 390px phone
+- [x] Browser test (CDP) 22/22: hero text, band, drivers, actions and links, tooltip by keyboard, table view, leadership link scrolls to S01 decisions with context, back link, empty actions, first-quarter text, pillar drill, no overflow at 390px
+- [x] S01 22/22 and shell 18/18 still passing
+- [x] Fixed during verification: hash links into streamed content didn't scroll (added `ScrollToHash`); float rounding showed 10.3 instead of 10.4
 
 ## T7–T8
 Subtasks will be expanded when each task starts, per the master plan in `PROJECT_CONTEXT.md`.

@@ -12,6 +12,16 @@ export const corvane: CustomerData = {
   score: {
     target: 85,
     peerMedian: 71,
+    benchmark: { cohort: "Mid-market healthcare, 250–500 employees", topQuartile: 86, bottomQuartile: 58 },
+    improvementActions: [
+      { id: "cv-a1", impact: 4.0, title: "Enforce MFA on every account, including shared clinical logins", owner: "Consltek SOC", raised: "2025-07", doneIn: "2026-11" },
+      { id: "cv-a2", impact: 2.0, title: "Deploy EDR to the Eastside clinic devices", decisionId: "cv-d4", raised: "2026-05", doneIn: "2026-06" },
+      { id: "cv-a3", impact: 3.0, title: "Upgrade legacy ERP so high-severity patches can be applied", decisionId: "cv-d7", raised: "2026-10" },
+      { id: "cv-a4", impact: 2.0, title: "Roll out privileged access management (PAM)", decisionId: "cv-d9", raised: "2026-11" },
+      { id: "cv-a5", impact: 1.5, title: "Targeted phishing training for Finance", decisionId: "cv-d8", raised: "2026-11" },
+      { id: "cv-a6", impact: 1.5, title: "Complete BCP/DR plan review and restore test", owner: "Consltek vCISO", raised: "2026-09" },
+      { id: "cv-a7", impact: 0.5, title: "Retire SMS as an MFA method", owner: "Consltek SOC", raised: "2026-08" },
+    ],
     pillars: {
       identity: { start: "2025-Q3", values: [74, 76, 78, 79, 80, 94] },
       endpoint: { start: "2025-Q3", values: [78, 82, 85, 87, 89, 92] },

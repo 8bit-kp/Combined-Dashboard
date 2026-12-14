@@ -1,30 +1,18 @@
 import { scorecardMetrics } from "@/data/config/metrics";
-import { pillars } from "@/data/config/score";
 import { sourceLabel } from "@/data/config/sources";
 import type { CustomerData } from "@/data/mock/schema";
 import type { DashboardContext, ReportingMonth } from "@/types/customer";
-import type { DecisionVM, ExecutiveOverviewVM, IndicatorVM, MetricVM, PillarVM, SourceStatusVM } from "@/types/executive";
+import type { ExecutiveOverviewVM, IndicatorVM, MetricVM, SourceStatusVM } from "@/types/executive";
 import type { ScorecardMetricKey } from "@/types/metrics";
 import type { MonthlySeries } from "@/types/series";
 import type { SourceKey } from "@/types/sources";
 import { formatDateShort, formatDurationHours, formatNumber, formatPercent } from "../format";
 import { evaluateMetric, meetsTarget } from "../metrics";
-import { plainEnglishSummary, scoreNarrative } from "../narrative";
-import { addMonths, addQuarters, daysBetween, monthEndIso, quarterOf } from "../period";
-import { bandFor, scoreForQuarter } from "../score";
+import { plainEnglishSummary } from "../narrative";
+import { addDaysIso, addMonths } from "../period";
 import { apportion, valueAt, valueAtOrLast, windowAt } from "../series";
 import { fixtureFor } from "./fixtures";
-
-/** Reports are presented a week after month end; "soon" and "next 90 days" count from then. */
-const REPORT_LAG_DAYS = 7;
-const SOON_DAYS = 14;
-const UPCOMING_WINDOW_DAYS = 90;
-
-function addDaysIso(iso: string, days: number): string {
-  const d = new Date(`${iso}T00:00:00Z`);
-  d.setUTCDate(d.getUTCDate() + days);
-  return d.toISOString().slice(0, 10);
-}
+import { buildScore, openDecisions, reportDateFor, topDepartment } from "./shared";
 
 function plural(n: number, one: string, many = `${one}s`): string {
   return `${formatNumber(n)} ${n === 1 ? one : many}`;
@@ -95,32 +83,7 @@ export async function getExecutiveOverview(ctx: DashboardContext): Promise<Execu
   const data = fixtureFor(customer);
   const totals = incidentTotals(data);
 
-  // Score (quarterly)
-  const quarter = quarterOf(month);
-  const current = scoreForQuarter(data.score.pillars, quarter);
-  const last = scoreForQuarter(data.score.pillars, addQuarters(quarter, -1));
-  const pillarVm: PillarVM[] = pillars.map((p) => {
-    const now = current?.pillars.find((x) => x.key === p.key);
-    const before = last?.pillars.find((x) => x.key === p.key);
-    return {
-      key: p.key,
-      name: p.name,
-      weight: p.weight,
-      score: now?.score ?? 0,
-      target: p.target,
-      points: now?.points ?? 0,
-      ...(before && now ? { change: now.score - before.score } : {}),
-      href: p.href,
-    };
-  });
-  const scoreValue = current?.value ?? 0;
-  const band = bandFor(scoreValue);
-  const history = [0, 1, 2, 3, 4, 5]
-    .map((k) => addQuarters(quarter, k - 5))
-    .flatMap((q) => {
-      const s = scoreForQuarter(data.score.pillars, q);
-      return s ? [{ quarter: q, value: s.value }] : [];
-    });
+  const score = buildScore(data, month);
 
   // Board metrics
   const metrics: MetricVM[] = scorecardMetrics.map((def) => {
@@ -156,24 +119,9 @@ export async function getExecutiveOverview(ctx: DashboardContext): Promise<Execu
   const needAttention = metrics.filter((m) => m.status !== "green");
 
   // Decisions & upcoming
-  const reportDate = addDaysIso(monthEndIso(month), REPORT_LAG_DAYS);
-  const decisions: DecisionVM[] = data.decisions
-    .filter((d) => d.raised <= month && (d.closedIn === undefined || d.closedIn > month))
-    .sort((a, b) => a.decideBy.localeCompare(b.decideBy))
-    .map((d, i) => {
-      const daysLeft = daysBetween(reportDate, d.decideBy);
-      return {
-        id: d.id,
-        number: i + 1,
-        item: d.item,
-        recommendedAction: d.recommendedAction,
-        owner: d.owner,
-        decideBy: d.decideBy,
-        daysLeft,
-        urgency: daysLeft < 0 ? "overdue" : daysLeft <= SOON_DAYS ? "soon" : "normal",
-      };
-    });
-  const horizon = addDaysIso(reportDate, UPCOMING_WINDOW_DAYS);
+  const reportDate = reportDateFor(month);
+  const decisions = openDecisions(data, month);
+  const horizon = addDaysIso(reportDate, 90);
   const upcoming = data.upcoming
     .filter((u) => u.date > reportDate && u.date <= horizon)
     .sort((a, b) => a.date.localeCompare(b.date))
@@ -263,10 +211,7 @@ export async function getExecutiveOverview(ctx: DashboardContext): Promise<Execu
   const ages = apportion(crit + high, data.vulnerabilityAgeWeights);
   const ageLabels = ["Under 7 days", "7–30 days", "30–90 days", "Over 90 days"] as const;
 
-  // Phishing departments (scaled to the month's overall rate)
-  const phishNow = valueAtOrLast(data.metrics.phishClickRate, month);
-  const phishEnd = data.metrics.phishClickRate.values[data.metrics.phishClickRate.values.length - 1] ?? phishNow;
-  const top = [...data.departments].sort((a, b) => b.clickRate - a.clickRate)[0];
+  const top = topDepartment(data, month);
 
   const sv = data.services;
   const endpoints = sv.endpointsByOs.windows + sv.endpointsByOs.macos + sv.endpointsByOs.servers;
@@ -275,18 +220,7 @@ export async function getExecutiveOverview(ctx: DashboardContext): Promise<Execu
     month,
     reportDate,
     preparedBy: customer.vciso,
-    score: {
-      quarter,
-      value: scoreValue,
-      band: band.band,
-      bandLabel: band.label,
-      target: data.score.target,
-      peerMedian: data.score.peerMedian,
-      ...(last ? { lastQuarter: last.value } : {}),
-      narrative: scoreNarrative(scoreValue, last?.value, pillarVm),
-      history,
-      pillars: pillarVm,
-    },
+    score,
     summary: {
       total: metrics.length,
       atTarget,
@@ -304,7 +238,7 @@ export async function getExecutiveOverview(ctx: DashboardContext): Promise<Execu
       })),
       phishing: windowAt(data.metrics.phishClickRate, month),
       phishingTarget: 5,
-      ...(top ? { topDepartment: { name: top.name, clickRate: Math.round(((top.clickRate * phishNow) / phishEnd) * 10) / 10 } } : {}),
+      ...(top ? { topDepartment: top } : {}),
     },
     indicators,
     services: {

@@ -12,6 +12,15 @@ export const brightmoor: CustomerData = {
   score: {
     target: 75,
     peerMedian: 64,
+    benchmark: { cohort: "Mid-market manufacturing, 500–1,000 employees", topQuartile: 79, bottomQuartile: 51 },
+    improvementActions: [
+      { id: "bm-a1", impact: 2.5, title: "MFA on the supplier VPN and all remote access", decisionId: "bm-d1", raised: "2025-11", doneIn: "2026-01" },
+      { id: "bm-a2", impact: 4.0, title: "Replace unsupported OT line controllers (phase 1)", decisionId: "bm-d4", raised: "2026-09" },
+      { id: "bm-a3", impact: 2.5, title: "Extend EDR to shop-floor devices", decisionId: "bm-d5", raised: "2026-10" },
+      { id: "bm-a4", impact: 2.0, title: "Clear the critical patch backlog on production servers", owner: "Consltek SOC", raised: "2026-08" },
+      { id: "bm-a5", impact: 1.5, title: "Tie training completion to shift-lead reviews", decisionId: "bm-d6", raised: "2026-11" },
+      { id: "bm-a6", impact: 1.0, title: "Segment the plant network from the office network", owner: "Consltek vCISO", raised: "2026-06" },
+    ],
     pillars: {
       identity: { start: "2025-Q4", values: [50, 56, 60, 62, 66] },
       endpoint: { start: "2025-Q4", values: [62, 66, 70, 71, 74] },

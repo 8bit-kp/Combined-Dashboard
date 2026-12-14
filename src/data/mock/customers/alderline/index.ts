@@ -12,6 +12,13 @@ export const alderline: CustomerData = {
   score: {
     target: 90,
     peerMedian: 74,
+    benchmark: { cohort: "Law firms, 100–250 employees", topQuartile: 85, bottomQuartile: 62 },
+    improvementActions: [
+      { id: "al-a1", impact: 1.5, title: "Put admin accounts behind privileged access management", decisionId: "al-d1", raised: "2026-01", doneIn: "2026-03" },
+      { id: "al-a2", impact: 1.0, title: "Close the remaining SOC 2 control gaps", owner: "Consltek vCISO", raised: "2026-07" },
+      { id: "al-a3", impact: 0.5, title: "Plan the document management system migration", decisionId: "al-d3", raised: "2026-11" },
+      { id: "al-a4", impact: 0.5, title: "Bring training completion to 100% before audit", owner: "Consltek SOC", raised: "2026-09" },
+    ],
     pillars: {
       identity: { start: "2024-Q4", values: [88, 89, 90, 92, 93, 93, 94, 95, 96] },
       endpoint: { start: "2024-Q4", values: [89, 90, 91, 92, 93, 94, 94, 95, 95] },
