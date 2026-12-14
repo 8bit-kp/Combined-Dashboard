@@ -26,3 +26,10 @@ npm run dev          # http://localhost:3000
 - No environment variables, backend or network access needed; all data is local mock data.
 - Fonts are bundled from npm — the app works offline.
 - Reference material (`PROTOTYPE/`, `INSPO/`) lives outside the repo and is not required to run the app.
+
+## Deployment (Vercel)
+- Project `combined-dashboard` in the 8bit-krip Vercel account, connected to the GitHub repo.
+- A push to `main` builds a production deployment; other branches build previews. `vercel deploy --prod` deploys from a local checkout.
+- `vercel.json` pins the framework to Next.js (the project was created without one, so builds looked for a static `public/` folder).
+- `.vercelignore` keeps `docs/`, `CLAUDE.md`, `.claude/` and env files out of uploads.
+- No environment variables are needed. `.vercel/` and `.env.local` (Vercel's local link and token) are git-ignored.
