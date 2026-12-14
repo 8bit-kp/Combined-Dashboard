@@ -12,10 +12,10 @@ export default function HomePage() {
     <main className="mx-auto flex min-h-screen max-w-2xl flex-col justify-center gap-5 px-6">
       <BrandMark />
       <div className="space-y-2">
-        <Eyebrow>Phase 0 · Design system review</Eyebrow>
+        <Eyebrow>Phase 0 · Design system approved</Eyebrow>
         <h1 className="text-2xl font-semibold tracking-tighter">Combined Sequence Dashboard</h1>
         <p className="text-ink-2">
-          The design system is ready for approval. The application shell and the nine screens are built after Gate 3.
+          The design system is approved. The application shell and the nine screens are built next.
         </p>
       </div>
       <div>

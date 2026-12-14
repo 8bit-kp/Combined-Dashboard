@@ -8,7 +8,7 @@ Last updated: 2026-12-14
 | T0 | Reference analysis | **Approved** | Gate 1 passed 2026-12-14 |
 | T1 | Design inspiration analysis | **Approved** (direction revised) | Gate 2 passed 2026-12-14 → Dark command center (D-06) |
 | T2 | Project foundation | **Completed** | — |
-| T3 | Brand identity & design system | **Under Review** | Gate 3 — showcase at `/design-system` awaiting approval |
+| T3 | Brand identity & design system | **Approved** | Gate 3 passed 2026-12-14 |
 | T4 | Application shell | Not Started | Gate 4 |
 | T5 | Reusable component library | Not Started | — |
 | T6 | Dashboard implementation (9 screens) | Not Started | Gate 5 per screen |
@@ -62,7 +62,7 @@ Last updated: 2026-12-14
 | 1.7 | Present direction, request approval | Completed | Quiet Instrument rejected; Dark command center chosen; libraries + Unslop approved |
 
 **Files:** `docs/references/DESIGN_INSPIRATION.md` (new), `docs/references/OPEN_QUESTIONS.md`, `docs/project/PROJECT_DECISIONS.md`.
-**Open:** official Consltek brand assets (none provided — wordmark stays a neutral placeholder).
+**Open:** none — logo created in T3 (D-10).
 
 ## T2 — Project foundation
 
@@ -108,7 +108,8 @@ Last updated: 2026-12-14
 | 3.8 | Showcase page `/design-system` | Completed | Colour, type, controls, data display, patterns, states |
 | 3.9 | Design docs | Completed | BRAND_IDENTITY, DESIGN_SYSTEM, COLOR_SYSTEM, TYPOGRAPHY, COMPONENT_GUIDELINES, ANIMATION_GUIDELINES |
 | 3.10 | Verify | Completed | see below |
-| 3.11 | Gate 3 approval | **Under Review** | — |
+| 3.11 | Gate 3 approval | **Approved** | User: "cool design system" (2026-12-14) |
+| 3.12 | Logo (user request: minimal, none exists) | Completed | Open-C + signal dot; component, favicon, iOS icon (D-10) |
 
 **Verification (2026-12-14):**
 - [x] `npm run check` pass · `npm run build` pass (`/`, `/design-system` static)

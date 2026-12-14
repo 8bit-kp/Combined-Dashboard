@@ -122,7 +122,7 @@ export default function DesignSystemPage() {
       <main className="mx-auto max-w-[var(--layout-content-max)] space-y-16 px-5 py-10 lg:px-8">
         <div className="max-w-3xl space-y-4">
           <Badge tone="accent" mono>
-            Gate 3 · for approval
+            Gate 3 · approved
           </Badge>
           <h1 className="text-2xl font-semibold tracking-tighter sm:text-[2.25rem] sm:leading-[2.5rem]">
             Dark command center

@@ -39,7 +39,7 @@ Components built in Task 3 (shown on `/design-system`). The rest of the library 
 | `AnalystNote` | Interpretation block with status rail and mono byline. |
 
 ## Layout — `src/components/layout`
-`BrandMark` (placeholder mark) · `ThemeToggle` (persists choice; `useSyncExternalStore` over `data-theme`).
+`BrandMark` / `LogoGlyph` (logo, D-10) · `ThemeToggle` (persists choice; `useSyncExternalStore` over `data-theme`).
 
 ## Rules
 1. Components take typed props only — no imports from `src/data/`.

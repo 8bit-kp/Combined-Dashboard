@@ -1,6 +1,6 @@
 # Brand Identity — "Dark command center"
 
-Status: **Under Review (Gate 3)** · Decision trail: D-06 (direction), D-09 (accent + fonts).
+Status: **Approved (Gate 3, 2026-12-14)** · Decision trail: D-06 (direction), D-09 (accent + fonts), D-10 (logo).
 
 ## 1. Positioning
 A security-operations console built for executives. It should feel like a tool professionals trust at 2 a.m. — calm, exact, fast to read — not a marketing site and not a toy.
@@ -27,8 +27,22 @@ A security-operations console built for executives. It should feel like a tool p
 6. **Highlight-one charts** — one focus series, the rest in context gray.
 7. **Analyst note** — surface block with a 2px status rail and a mono byline.
 
-## 4. Logo / wordmark
-No official Consltek assets were provided. A neutral placeholder mark is used (`components/layout/BrandMark.tsx`): a lime block with a notched corner and a "cursor" bar, beside the wordmark "Consltek" and the mono descriptor "SECURITY SCORECARD". Replace with official assets when supplied.
+## 4. Logo
+Created 2026-12-14 at the user's request (no existing Consltek logo) — D-10.
+
+**Mark:** a lime rounded tile (32-unit grid, radius 8) holding an open graphite **"C"** (stroke 3.4, round caps) with a **signal dot** in its opening. The dot is the same target marker used on the score gauge — the brand and the product share one idea: *where you are against where you should be*.
+
+**Lockup:** mark + "Consltek" (Space Grotesk 600, tight tracking) + mono descriptor "SECURITY SCORECARD" (`components/layout/BrandMark.tsx`). `compact` renders the mark alone (collapsed sidebar, mobile).
+
+| Asset | File |
+|---|---|
+| React component | `src/components/layout/BrandMark.tsx` (`LogoGlyph`, `BrandMark`) — themed via tokens |
+| Favicon | `src/app/icon.svg` |
+| iOS home-screen icon | `src/app/apple-icon.png` (180×180, full-bleed; iOS applies the corner mask) |
+
+**Rules:** keep the tile lime and the glyph graphite in both themes; minimum size 16px; clear space = ¼ of the tile on every side; never recolour, outline, rotate, add effects or place the glyph without its tile.
+
+Options considered: a tick-gauge glyph (illegible at 16px), "C" with a horizontal bar (read as "E"), shield + check (generic security cliché).
 
 ## 5. Voice
 - Plain, specific, numeric: "3 short of target", not "slightly below expectations".
