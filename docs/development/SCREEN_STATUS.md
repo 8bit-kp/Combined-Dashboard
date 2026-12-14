@@ -1,0 +1,17 @@
+# Screen Status
+
+Last updated: 2026-12-14 · Columns: Analysed → Mock data → Layout → Charts/Tables → Interactions → Responsive → Verified
+
+| ID | Screen | Route (proposed) | Analysed | Mock data | Layout | Charts / tables | Interactions | Responsive | Verified | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| S01 | Executive Overview | `/` | ✅ | — | — | — | — | — | — | 14 widgets, 14 charts incl. sparklines, T01 |
+| S02 | Consltek Security Score | `/security-score` | ✅ | — | — | — | — | — | — | 6 widgets, C15–C17, T02 |
+| S03 | Protection Controls | `/protection-controls` | ✅ | — | — | — | — | — | — | 5 widgets, C18–C21, T03 |
+| S04 | Patch Compliance | `/protection-controls/patch-compliance` | ✅ | — | — | — | — | — | — | 4 widgets, C22–C23, T04, CSV export |
+| S05 | Human Layer | `/human-layer` | ✅ | — | — | — | — | — | — | 5 widgets, C24–C26, T05 |
+| S06 | Detection & Response | `/detection-response` | ✅ | — | — | — | — | — | — | 4 widgets, C27–C28, T06 |
+| S07 | Managed Services | `/managed-services` | ✅ | — | — | — | — | — | — | 7 widgets, C29, T07 |
+| S08 | Compliance & Governance | `/compliance` | ✅ | — | — | — | — | — | — | 5 widgets, C30–C31, T08 |
+| S09 | Integrations & Data Sources | `/integrations` | ✅ | — | — | — | — | — | — | 3 widgets + diagram, T09, Add integration |
+
+Legend: ✅ done · 🟡 in progress · ⛔ blocked · — not started

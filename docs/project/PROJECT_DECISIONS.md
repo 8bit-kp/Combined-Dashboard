@@ -1,0 +1,11 @@
+# Project Decisions
+
+Chronological log of decisions that affect architecture, functionality, branding, scope or process. Newest last.
+
+| # | Date | Decision | Decided by | Context / reference |
+|---|---|---|---|---|
+| D-01 | 2026-12-14 | `COMBINED DASHBOARD CODE/` is the app root; `docs/` and git live there. `PROTOTYPE/` and `INSPO/` stay outside the repo and are never committed. | User | Q-01 |
+| D-02 | 2026-12-14 | Phase 0 ships 3 mock customers (1 detailed + 2 profiles); customer switch changes all data. | User | Q-03 |
+| D-03 | 2026-12-14 | Git initialised in the app root, branch `main`, remote `origin` = `https://github.com/8bit-kp/Combined-Dashboard.git`. Commits authored by the user's own git identity, with **no AI co-author trailer**. | User | Gate/Git section of master prompt |
+| D-04 | 2026-12-14 | All remaining open-question recommendations (Q-02, Q-04–Q-10, Q-12–Q-20) accepted as defaults ("do whatever is best for now"). | User (delegated) | `docs/references/OPEN_QUESTIONS.md` |
+| D-05 | 2026-12-14 | The 4 screenshots in `INSPO/` are the Stage B set; Task 1 starts. | Claude (delegated) | Q-02 |
