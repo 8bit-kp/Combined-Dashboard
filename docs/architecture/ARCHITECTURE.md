@@ -14,7 +14,7 @@ Phase 0: a frontend-only Next.js application. All data is local, typed mock data
 | Charts | Hand-built SVG primitives + Recharts for axis charts with crosshair tooltips | Recharts 3.11 |
 | Motion | Motion (`motion/react`) | 15.x |
 | Icons | lucide-react | 1.x |
-| Fonts | `geist` package (self-hosted via next/font/local) — may change in Task 3 | 1.10 |
+| Fonts | Space Grotesk + JetBrains Mono, bundled woff2 via `next/font/local` (SIL OFL) | 5.3.1 (fontsource builds) |
 | Lint | ESLint 9 + eslint-config-next | 9.39 |
 
 ## 2. Rendering model

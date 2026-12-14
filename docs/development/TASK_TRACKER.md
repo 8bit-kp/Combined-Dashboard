@@ -8,7 +8,7 @@ Last updated: 2026-12-14
 | T0 | Reference analysis | **Approved** | Gate 1 passed 2026-12-14 |
 | T1 | Design inspiration analysis | **Approved** (direction revised) | Gate 2 passed 2026-12-14 → Dark command center (D-06) |
 | T2 | Project foundation | **Completed** | — |
-| T3 | Brand identity & design system | Not Started | Gate 3 |
+| T3 | Brand identity & design system | **Under Review** | Gate 3 — showcase at `/design-system` awaiting approval |
 | T4 | Application shell | Not Started | Gate 4 |
 | T5 | Reusable component library | Not Started | — |
 | T6 | Dashboard implementation (9 screens) | Not Started | Gate 5 per screen |
@@ -72,7 +72,7 @@ Last updated: 2026-12-14
 |---|---|---|---|
 | 2.1 | Inspect environment | Completed | Node 24.11, npm 11.7; app folder had only docs/git/.claude |
 | 2.2 | Scaffold Next.js 16.5.1 (in scratchpad, merged in — nothing overwritten) | Completed | TS, Tailwind v4, ESLint, App Router, `src/`, `@/*` |
-| 2.3 | Install approved deps | Completed | radix-ui, recharts, motion, lucide-react, geist, clsx, tailwind-merge |
+| 2.3 | Install approved deps | Completed | radix-ui, recharts, motion, lucide-react, geist (removed in T3), clsx, tailwind-merge |
 | 2.4 | Resolve dependency compatibility | Completed | ESLint pinned ^9 (TD-06); `npm ls` clean |
 | 2.5 | Strict TypeScript | Completed | + noUncheckedIndexedAccess etc. (TD-04) |
 | 2.6 | Scripts | Completed | dev, build, start, lint, typecheck (with typegen, TD-05), check |
@@ -92,5 +92,33 @@ Last updated: 2026-12-14
 **Files:** `package.json`, `package-lock.json`, `tsconfig.json`, `next.config.ts`, `eslint.config.mjs`, `.gitignore`, `.claude/settings.json`, `src/app/{layout.tsx,page.tsx,globals.css,favicon.ico}`, `src/lib/cn.ts`, `CLAUDE.md`, docs above.
 **Next:** T3 — brand identity & design system for the Dark command center direction → showcase page → Gate 3.
 
-## T3–T8
+## T3 — Brand identity & design system
+
+**Objective:** An original "Dark command center" identity with tokens, typography, core components and a showcase page, approved before the shell is built.
+
+| # | Subtask | Status | Notes |
+|---|---|---|---|
+| 3.1 | Choose accent (delegated by user: "you pick") | Completed | Electric lime `#D4FF3F` — validated vs status colours; orange and cyan rejected (D-09, COLOR_SYSTEM §2) |
+| 3.2 | Colour tokens, both themes | Completed | `globals.css`; AA text contrast verified; light focus mark = ink (TD-16) |
+| 3.3 | Typography | Completed | Space Grotesk + JetBrains Mono, self-hosted (TD-08); scale incl. `kpi`, `display`, `micro` |
+| 3.4 | Spacing, radius, elevation, motion, z-index, layout tokens | Completed | DESIGN_SYSTEM, ANIMATION_GUIDELINES |
+| 3.5 | Theme switching | Completed | No-flash init script + ThemeToggle (TD-15) |
+| 3.6 | Core components | Completed | ui: Button, IconButton, Badge, StatusBadge, Card, Eyebrow, Input/SearchInput, Select, Tabs, Tooltip, Dialog, Drawer, Toast, Skeleton, EmptyState · charts: TickGauge, BarList, Meter, Sparkline, LineChart · dashboard: MetricCard, Delta, TargetLedger, AnalystNote · layout: BrandMark, ThemeToggle |
+| 3.7 | Helpers | Completed | `lib/format.ts`, `lib/status.ts` (deriveRag), `lib/theme.ts`, `types/status.ts` |
+| 3.8 | Showcase page `/design-system` | Completed | Colour, type, controls, data display, patterns, states |
+| 3.9 | Design docs | Completed | BRAND_IDENTITY, DESIGN_SYSTEM, COLOR_SYSTEM, TYPOGRAPHY, COMPONENT_GUIDELINES, ANIMATION_GUIDELINES |
+| 3.10 | Verify | Completed | see below |
+| 3.11 | Gate 3 approval | **Under Review** | — |
+
+**Verification (2026-12-14):**
+- [x] `npm run check` pass · `npm run build` pass (`/`, `/design-system` static)
+- [x] Rendered in headless browser, dark + light, desktop 1440px; inspected every section
+- [x] Reduced motion forced: all charts render final state without animation
+- [x] No external hosts in rendered HTML (fonts bundled)
+- [x] Palette validator + WCAG contrast results recorded in COLOR_SYSTEM.md
+- [ ] Mobile layout of showcase — partially (responsive grid classes); full responsive pass is Task 7
+
+**Next after approval:** T4 application shell.
+
+## T4–T8
 Subtasks will be expanded when each task starts, per the master plan in `PROJECT_CONTEXT.md`.
