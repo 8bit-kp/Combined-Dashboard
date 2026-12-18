@@ -128,10 +128,10 @@ Summary tiles (S01-W03) are **derived**: `atTarget` (6), `improving` (8), `needA
 | `DeviceGroup` | key, label, kind (workstation / server / network / software), os bucket, devices, critical %, high % (at Nov 2026; other months keep the gap to the overall rate), open-finding weights, no-agent weight |
 | `Exception` | subject, kind (account / device), group, control (mfa / edr / patch), exception, compensatingControl, reviewBy (date), raised, closedIn. Review state derived: overdue / due within 14 days of the report date / normal |
 | `AccessReview` | quarterly review day + months → "Reviewed Nov 12" |
-| `PatchKpis` | criticalPct, highPct, patchesDeployed 2,946, failedInstalls 38, autoRetried 31, pendingReboot 19 |
+| `PatchKpis` | criticalPct, highPct, patchesDeployed 2,946, failedInstalls 38, autoRetried 31 (summed over range), pendingReboot 19 (as of month end). Split to a group by devices (apps: deploy weight) |
 | `DeviceGroupCompliance` | group, criticalPct ≈, highPct ≈ |
-| `WeeklyPatchSla` | weekStart, criticalPct ≈, metTarget (derived vs 95) |
-| `Finding` | device, group, missingUpdate, severity (`critical`/`high`/`medium`/`low`), ageDays, slaState (`breached`/`due`/`on-track`), dueInDays?, status |
+| `WeeklyPatchSla` | 13 seven-day weeks ending at month end; criticalPct (Corvane Nov pinned, est.; others generated around the monthly rate), metTarget (derived vs 95) |
+| `Finding` | device, group, missingUpdate, severity (`critical`/`high`), detected (date), ageDays (to month end), slaState (`breached` / `due` = ≤ ⅓ of the window left / `on-track`), status. Reference rows pinned, others generated (D-17) |
 | `VulnSummary` | critical 4, high 23, medium 118, low 301; ageBuckets [<7d 16, 7–30d 8, 30–90d 2, >90d 1] |
 
 Device groups (from S04): Workstations · Windows, Workstations · macOS, Servers · production, Servers · legacy ERP, Network devices, Third-party apps.

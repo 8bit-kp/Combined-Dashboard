@@ -137,6 +137,26 @@ export interface DeviceGroupFixture {
   highWeight: number;
   /** Relative share of endpoints without an EDR agent (EDR-capable groups). */
   noAgentWeight?: number;
+  /** Share of patch deployments for groups without a device count (third-party apps). */
+  deployWeight?: number;
+  /** Open leadership decision that would fix this group's backlog (S04 alert link). */
+  decisionId?: string;
+  /** Naming for generated findings: device-name prefixes, number width, and typical missing updates. */
+  naming: { prefixes: readonly string[]; digits: number; updates: readonly string[] };
+  /** Status used for most breached findings in this group, e.g. "Blocked: vendor upgrade". */
+  blockedStatus?: string;
+}
+
+/** A reference finding (S04 T04) pinned so the prototype rows appear exactly; the rest are generated. */
+export interface PinnedFinding {
+  id: string;
+  device: string;
+  group: string;
+  update: string;
+  severity: "critical" | "high";
+  /** ISO date the finding was detected. */
+  detected: string;
+  status: string;
 }
 
 export interface SecurityExceptionFixture {
@@ -176,4 +196,14 @@ export interface ProtectionFixture {
   tamperAttempts: MonthlySeries;
   deviceGroups: readonly DeviceGroupFixture[];
   exceptions: readonly SecurityExceptionFixture[];
+  /** S04 deployment facts and reference rows. */
+  patching: {
+    deployed: MonthlySeries;
+    failedInstalls: MonthlySeries;
+    autoRetried: MonthlySeries;
+    pendingReboot: MonthlySeries;
+    /** Reference weekly critical SLA values for the 13 weeks ending at `end`; other windows are generated. */
+    weeklyCritical?: { end: ReportingMonth; values: readonly number[] };
+    pinnedFindings: readonly PinnedFinding[];
+  };
 }

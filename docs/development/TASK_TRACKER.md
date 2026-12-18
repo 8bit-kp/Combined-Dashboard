@@ -11,7 +11,7 @@ Last updated: 2026-12-19
 | T3 | Brand identity & design system | **Approved** | Gate 3 passed 2026-12-14 |
 | T4 | Application shell | **Completed** | Gate 4 (report & proceed) — shell live on all 9 routes |
 | T5 | Reusable component library | **Completed** | — |
-| T6 | Dashboard implementation (9 screens) | **In Progress** — S01, S02, S03 done | Gate 5 per screen |
+| T6 | Dashboard implementation (9 screens) | **In Progress** — S01–S04 done | Gate 5 per screen |
 | T7 | Interaction & responsive polish | Not Started | — |
 | T8 | Final QA | Not Started | Gate 6 |
 
@@ -248,6 +248,27 @@ Last updated: 2026-12-19
 - [x] Visual: dark (Corvane), light (Brightmoor, OT filter, 90 days), network-device filter, 390px phone (no horizontal overflow)
 - [x] Browser test (CDP): device and range filters update URL and content; returning to "All" removes the param; table view; drill-down link keeps context; nav links drop page filters; customer switch with a stale device param falls back to all groups; invalid params fall back; S01 MFA/EDR cards open S03 at the right section; S01 and S02 still render
 - [x] Fixed during verification: provenance chip overflowed its column when a source was delayed; shares under 0.5% showed "0%" (now "<1%"); patching header squeezed on phones (link moved below the chart); "Shop-floor PCs" lowercased in a generated sentence
+
+### S04 — Patch compliance ✅
+| # | Subtask | Status | Notes |
+|---|---|---|---|
+| S04.1 | Fixtures: deployments, failed installs, auto-retries, pending reboots, reference weekly SLA, 8 pinned findings; group naming | Completed | `protection.patching`; groups carry `naming`, `blockedStatus`, `decisionId` |
+| S04.2 | Findings generator `data/mock/findings.ts` (D-17) | Completed | Per-group counts and age buckets match S01/S03; deterministic; cumulative updates named for their month |
+| S04.3 | Getter `getPatchCompliance(ctx, params)` | Completed | Reuses S03 filters and patch facts; SLA labels derived |
+| S04.4 | Formula strip (G-PROVENANCE variant) | Completed | Reusable `FormulaStrip` |
+| S04.5 | KPI tiles (W01) | Completed | Critical / high % with status and trend; deployed, failed (share recovered), pending reboot |
+| S04.6 | Compliance by device group (C22) + backlog alert | Completed | Two target markers (Q-17); selected group highlighted; "See leadership item N" → S01 decisions |
+| S04.7 | Weekly critical SLA, 13 weeks (C23) | Completed | Met = focus, missed = context, 95% line; table view |
+| S04.8 | Findings table (T04), View all drawer, CSV export | Completed | Top 8; drawer sorts + paginates (Q-10); CSV = every row in scope; phones fold severity/group into the device cell |
+| S04.9 | Skeleton, mobile layout | Completed | |
+
+**S04 verification (2026-12-19):**
+- [x] `npm run check` · `npm run build` pass
+- [x] Corvane · Nov 2026: 96% / 87% / 2,946 / 38 (31 auto-retried) / 19; groups 98/93 · 97/91 · 94/84 · 71/42 · 100/88 · 95/86; "Legacy ERP servers account for 14 of the 23 … See leadership item 1"; weeks 1–5 and 7 missed, 6 and 8–13 met; 27 findings, all 8 reference rows with exact ages, SLA labels and statuses
+- [x] Script over 3 customers × 12 months × every group × 3 ranges: findings = open critical + high; per-group counts match S03; age buckets match S01 in all 36 customer-months; unique device names; no NaN
+- [x] Visual: dark (Corvane), light (Brightmoor, OT filter), Legacy ERP filter, 390px phone (no overflow)
+- [x] Browser test (CDP): CSV export has header + 27 rows and shows a toast; drawer lists 12 per page, sorts by age, pages to 13–24 of 27, closes with Esc; device/range filters update URL and content; leadership link opens S01 decisions with context; S03 drill-down link opens S04
+- [x] Fixed during verification: weekly axis labels truncated ("Se…"); findings header and table cramped on phones; generated cumulative updates all said "(Nov)"
 
 ## T7–T8
 Subtasks will be expanded when each task starts, per the master plan in `PROJECT_CONTEXT.md`.

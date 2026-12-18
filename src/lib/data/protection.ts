@@ -29,7 +29,7 @@ export const DEFAULT_RANGE: TimeRangeKey = "30d";
 
 const osLabel = { windows: "Windows workstations", macos: "macOS workstations", servers: "Servers" } as const;
 
-function plural(n: number, one: string, many = `${one}s`): string {
+export function plural(n: number, one: string, many = `${one}s`): string {
   return `${formatNumber(n)} ${n === 1 ? one : many}`;
 }
 
@@ -39,7 +39,7 @@ function def(key: "mfaAdoption" | "edrCoverage" | "patchCritical" | "patchHigh")
   return d;
 }
 
-function targetValue(key: Parameters<typeof def>[0]): number {
+export function targetValue(key: Parameters<typeof def>[0]): number {
   const t = def(key).target;
   return "value" in t ? t.value : 0;
 }
@@ -80,7 +80,7 @@ function agentHealth(data: CustomerData, month: ReportingMonth) {
 }
 
 /** A group's patch rate keeps its DATA_END gap to the organisation's rate. */
-function groupPatchSeries(org: MonthlySeries, end: number): MonthlySeries {
+export function groupPatchSeries(org: MonthlySeries, end: number): MonthlySeries {
   const orgEnd = org.values[org.values.length - 1] ?? end;
   return { start: org.start, values: org.values.map((v) => Math.max(0, Math.min(100, Math.round(v + end - orgEnd)))) };
 }
@@ -110,8 +110,9 @@ function sumRange(s: MonthlySeries, month: ReportingMonth, months: number): numb
 
 // ── Filters ─────────────────────────────────────────────────────────────
 
-function resolveFilters(data: CustomerData, month: ReportingMonth, params: RawSearchParams): ProtectionFiltersVM {
-  const groups = filterableGroups(data);
+/** Resolve ?device and ?range. S04 also offers "software" groups (third-party apps). */
+export function resolveFilters(data: CustomerData, month: ReportingMonth, params: RawSearchParams, opts: { includeSoftware?: boolean } = {}): ProtectionFiltersVM {
+  const groups = opts.includeSoftware ? [...data.protection.deviceGroups] : filterableGroups(data);
   const rawDevice = firstValue(params[PARAM_DEVICE]);
   const group = groups.find((g) => g.key === rawDevice);
   const rawRange = firstValue(params[PARAM_RANGE]);
@@ -221,12 +222,12 @@ function endpointSection(data: CustomerData, month: ReportingMonth, f: Protectio
   };
 }
 
-interface PatchFacts {
+export interface PatchFacts {
   critical: { series: MonthlySeries; value: number; previous: number | undefined; open: number };
   high: { series: MonthlySeries; value: number; previous: number | undefined; open: number };
 }
 
-function patchFacts(data: CustomerData, month: ReportingMonth, f: ProtectionFiltersVM): PatchFacts {
+export function patchFacts(data: CustomerData, month: ReportingMonth, f: ProtectionFiltersVM): PatchFacts {
   const groups = data.protection.deviceGroups;
   const group = f.device ? groups.find((g) => g.key === f.device) : undefined;
   const openOf = (s: MonthlySeries, weights: number[]) => {
@@ -441,8 +442,9 @@ const provenance: { key: SourceKey; provides: string }[] = [
 ];
 
 /** Options for the S03 header filters (device groups vary by customer). */
-export async function getProtectionFilterOptions(ctx: DashboardContext) {
-  const groups = filterableGroups(fixtureFor(ctx.customer));
+export async function getProtectionFilterOptions(ctx: DashboardContext, opts: { includeSoftware?: boolean } = {}) {
+  const data = fixtureFor(ctx.customer);
+  const groups = opts.includeSoftware ? [...data.protection.deviceGroups] : filterableGroups(data);
   return {
     device: [{ value: ALL_DEVICES, label: "All device groups" }, ...groups.map((g) => ({ value: g.key, label: g.label }))],
     range: timeRanges.map((r) => ({ value: r.value, label: r.label })),

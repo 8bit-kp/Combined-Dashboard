@@ -15,6 +15,8 @@ export interface GroupedRow {
   label: string;
   meta?: string;
   values: Readonly<Record<string, number>>;
+  /** De-emphasise (e.g. rows outside the selected filter). */
+  dimmed?: boolean;
 }
 
 export interface GroupedBarListProps {
@@ -41,7 +43,10 @@ export function GroupedBarList({ rows, series, max = 100, valueFormat = "percent
       />
       <ul aria-label={label} className="space-y-4">
         {rows.map((row, i) => (
-          <li key={row.id} className="grid grid-cols-[minmax(0,9rem)_1fr] items-center gap-3 sm:grid-cols-[minmax(0,11rem)_1fr]">
+          <li
+            key={row.id}
+            className={cn("grid grid-cols-[minmax(0,9rem)_1fr] items-center gap-3 transition-opacity sm:grid-cols-[minmax(0,11rem)_1fr]", row.dimmed && "opacity-40")}
+          >
             <div className="min-w-0">
               <p className="truncate text-sm text-ink">{row.label}</p>
               {row.meta ? <p className="truncate text-xs text-ink-3">{row.meta}</p> : null}

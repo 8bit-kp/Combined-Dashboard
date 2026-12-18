@@ -7,7 +7,7 @@ Last updated: 2026-12-19 · Columns: Analysed → Route → Mock data → Layout
 | S01 | Executive Overview | `/` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | All 14 widgets, C01–C14, T01. Board report = print (Q-04). 3 customers × 12 months; narratives generated from data |
 | S02 | Consltek Security Score | `/security-score` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | All 6 widgets, C15–C17, T02. Quarter derived from month (Q-06); actions link to S01 decisions |
 | S03 | Protection Controls | `/protection-controls` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | All 5 widgets + provenance, C18–C21, T03. Device-group + range filters (D-14); S01 MFA/EDR cards deep-link to sections |
-| S04 | Patch Compliance | `/protection-controls/patch-compliance` | ✅ | ✅ | — | — | — | — | — | — | 4 widgets, C22–C23, T04, CSV export |
+| S04 | Patch Compliance | `/protection-controls/patch-compliance` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | All 4 widgets + formula strip, C22–C23, T04 with View all drawer and CSV export (D-16, D-17) |
 | S05 | Human Layer | `/human-layer` | ✅ | ✅ | — | — | — | — | — | — | 5 widgets, C24–C26, T05 |
 | S06 | Detection & Response | `/detection-response` | ✅ | ✅ | — | — | — | — | — | — | 4 widgets, C27–C28, T06 |
 | S07 | Managed Services | `/managed-services` | ✅ | ✅ | — | — | — | — | — | — | 7 widgets, C29, T07 |

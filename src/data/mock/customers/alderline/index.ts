@@ -109,16 +109,23 @@ export const alderline: CustomerData = {
     devicesIsolated: track("al-di", S, { "2024-12": 1, "2026-11": 0 }, { jitter: 0.6, min: 0 }),
     tamperAttempts: flat(S, 0),
     deviceGroups: [
-      { key: "windows", label: "Windows workstations", kind: "workstation", os: "windows", devices: 128, critical: 99, high: 96, criticalWeight: 0, highWeight: 2, noAgentWeight: 1 },
-      { key: "macos", label: "macOS workstations", kind: "workstation", os: "macos", devices: 37, critical: 100, high: 97, criticalWeight: 0, highWeight: 1, noAgentWeight: 1 },
-      { key: "servers", label: "Servers", kind: "server", os: "servers", devices: 6, critical: 97, high: 90, criticalWeight: 1, highWeight: 1, noAgentWeight: 1 },
-      { key: "network", label: "Network devices", kind: "network", devices: 14, critical: 100, high: 92, criticalWeight: 0, highWeight: 1 },
-      { key: "apps", label: "Third-party apps", kind: "software", critical: 98, high: 93, criticalWeight: 0, highWeight: 1 },
+      { key: "windows", label: "Windows workstations", kind: "workstation", os: "windows", devices: 128, critical: 99, high: 96, criticalWeight: 0, highWeight: 2, noAgentWeight: 1, naming: { prefixes: ["WS-LIT-", "WS-COR-", "WS-FIN-"], digits: 3, updates: ["OS cumulative update (Nov)", "Browser security update", "Office security update"] } },
+      { key: "macos", label: "macOS workstations", kind: "workstation", os: "macos", devices: 37, critical: 100, high: 97, criticalWeight: 0, highWeight: 1, noAgentWeight: 1, naming: { prefixes: ["MAC-PTR-", "MAC-LIT-"], digits: 2, updates: ["macOS security response", "Safari security update"] } },
+      { key: "servers", label: "Servers", kind: "server", os: "servers", devices: 6, critical: 97, high: 90, criticalWeight: 1, highWeight: 1, noAgentWeight: 1, naming: { prefixes: ["DMS-", "FS-", "DC-"], digits: 2, updates: ["OS cumulative update (Nov)", "Database engine security patch"] } },
+      { key: "network", label: "Network devices", kind: "network", devices: 14, critical: 100, high: 92, criticalWeight: 0, highWeight: 1, naming: { prefixes: ["FW-HQ-", "SW-HQ-"], digits: 2, updates: ["Firmware update"] } },
+      { key: "apps", label: "Third-party apps", kind: "software", critical: 98, high: 93, criticalWeight: 0, highWeight: 1, deployWeight: 30, naming: { prefixes: ["WS-LIT-", "WS-COR-"], digits: 3, updates: ["PDF reader update", "Video meeting client update"] } },
     ],
     exceptions: [
       { id: "al-x1", subject: "svc-backup", kind: "account", control: "mfa", exception: "No MFA (service account)", compensatingControl: "Vaulted password, single-host logon", reviewBy: "2027-06-30", raised: "2025-02" },
       { id: "al-x2", subject: "DMS-01", kind: "device", group: "servers", control: "patch", exception: "Patch deferred (vendor certification)", compensatingControl: "Extra monitoring, restricted access", reviewBy: "2025-07-31", raised: "2025-05", closedIn: "2025-07" },
     ],
+    patching: {
+      deployed: track("al-pd", S, { "2024-12": 1180, "2026-11": 1104 }, { jitter: 60 }),
+      failedInstalls: track("al-pf", S, { "2024-12": 14, "2026-11": 6 }, { jitter: 2, min: 0 }),
+      autoRetried: track("al-pr", S, { "2024-12": 10, "2026-11": 5 }, { jitter: 1.5, min: 0 }),
+      pendingReboot: track("al-pb", S, { "2024-12": 9, "2026-11": 4 }, { jitter: 1.5, min: 0 }),
+      pinnedFindings: [],
+    },
   },
   departments: [
     { name: "Partners", clickRate: 3.9 },

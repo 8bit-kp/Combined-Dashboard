@@ -113,12 +113,12 @@ export const corvane: CustomerData = {
     devicesIsolated: track("cv-di", S, { "2025-07": 3, "2026-11": 1 }, { jitter: 1, min: 0 }),
     tamperAttempts: track("cv-ta", S, { "2025-07": 2, "2026-11": 0 }, { jitter: 0.8, min: 0 }),
     deviceGroups: [
-      { key: "windows", label: "Windows workstations", kind: "workstation", os: "windows", devices: 318, critical: 98, high: 93, criticalWeight: 1, highWeight: 3, noAgentWeight: 6 },
-      { key: "macos", label: "macOS workstations", kind: "workstation", os: "macos", devices: 71, critical: 97, high: 91, criticalWeight: 0, highWeight: 1, noAgentWeight: 1 },
-      { key: "servers", label: "Production servers", kind: "server", os: "servers", devices: 17, critical: 94, high: 84, criticalWeight: 1, highWeight: 2, noAgentWeight: 1 },
-      { key: "legacy-erp", label: "Legacy ERP servers", kind: "server", os: "servers", devices: 6, critical: 71, high: 42, criticalWeight: 2, highWeight: 14, noAgentWeight: 0 },
-      { key: "network", label: "Network devices", kind: "network", devices: 38, critical: 100, high: 88, criticalWeight: 0, highWeight: 2 },
-      { key: "apps", label: "Third-party apps", kind: "software", critical: 95, high: 86, criticalWeight: 0, highWeight: 1 },
+      { key: "windows", label: "Windows workstations", kind: "workstation", os: "windows", devices: 318, critical: 98, high: 93, criticalWeight: 1, highWeight: 3, noAgentWeight: 6, naming: { prefixes: ["WS-FIN-", "WS-OPS-", "WS-CLN-", "WS-HR-", "WS-ADM-"], digits: 3, updates: ["OS cumulative update (Nov)", "Browser security update", "Office security update", ".NET runtime update"] } },
+      { key: "macos", label: "macOS workstations", kind: "workstation", os: "macos", devices: 71, critical: 97, high: 91, criticalWeight: 0, highWeight: 1, noAgentWeight: 1, naming: { prefixes: ["MAC-ENG-", "MAC-MKT-", "MAC-EXE-"], digits: 2, updates: ["macOS security response", "Safari security update", "macOS point release"] } },
+      { key: "servers", label: "Production servers", kind: "server", os: "servers", devices: 17, critical: 94, high: 84, criticalWeight: 1, highWeight: 2, noAgentWeight: 1, naming: { prefixes: ["FS-", "APP-", "SQL-", "DC-"], digits: 2, updates: ["OS cumulative update (Nov)", "Database engine security patch", "Hypervisor tools update"] } },
+      { key: "legacy-erp", label: "Legacy ERP servers", kind: "server", os: "servers", devices: 6, critical: 71, high: 42, criticalWeight: 2, highWeight: 14, noAgentWeight: 0, decisionId: "cv-d7", blockedStatus: "Blocked: vendor upgrade", naming: { prefixes: ["ERP-APP-", "ERP-DB-", "ERP-RPT-"], digits: 2, updates: ["Runtime framework update", "OS cumulative update (Nov)", "Database engine security patch"] } },
+      { key: "network", label: "Network devices", kind: "network", devices: 38, critical: 100, high: 88, criticalWeight: 0, highWeight: 2, naming: { prefixes: ["FW-EDGE-", "SW-CORE-", "AP-CLN-"], digits: 2, updates: ["Firmware update", "SSL VPN security patch"] } },
+      { key: "apps", label: "Third-party apps", kind: "software", critical: 95, high: 86, criticalWeight: 0, highWeight: 1, deployWeight: 60, naming: { prefixes: ["WS-OPS-", "WS-FIN-", "WS-CLN-"], digits: 3, updates: ["PDF reader update", "Java runtime update", "Video meeting client update", "Compression tool update"] } },
     ],
     exceptions: [
       { id: "cv-x1", subject: "svc-scanner", kind: "account", control: "mfa", exception: "No MFA (service account)", compensatingControl: "Network-segmented, read-only", reviewBy: "2027-03-31", raised: "2025-07" },
@@ -127,6 +127,24 @@ export const corvane: CustomerData = {
       { id: "cv-x4", subject: "Eastside clinic devices", kind: "device", group: "windows", control: "edr", exception: "No EDR agent (licences short)", compensatingControl: "Isolated network until licensed", reviewBy: "2026-06-30", raised: "2026-05", closedIn: "2026-06" },
       { id: "cv-x5", subject: "ERP-APP-01", kind: "device", group: "legacy-erp", control: "patch", exception: "Patch deferred", compensatingControl: "Isolated VLAN, extra monitoring", reviewBy: "2026-12-18", raised: "2026-09" },
     ],
+    patching: {
+      deployed: track("cv-pd", S, { "2025-07": 3410, "2026-11": 2946 }, { jitter: 140 }),
+      failedInstalls: track("cv-pf", S, { "2025-07": 96, "2026-11": 38 }, { jitter: 6, min: 0 }),
+      autoRetried: track("cv-pr", S, { "2025-07": 58, "2026-11": 31 }, { jitter: 4, min: 0 }),
+      pendingReboot: track("cv-pb", S, { "2025-07": 44, "2026-11": 19 }, { jitter: 4, min: 0 }),
+      // Reference: weeks 1–5 and 7 missed 95%, 6 and 8–13 met (values est., REFERENCE_ANALYSIS §8).
+      weeklyCritical: { end: "2026-11", values: [91, 93, 92, 94, 93, 96, 94, 95, 97, 96, 95, 97, 98] },
+      pinnedFindings: [
+        { id: "cv-f1", device: "ERP-APP-01", group: "legacy-erp", update: "OS cumulative update (Nov)", severity: "critical", detected: "2026-08-18", status: "Blocked: vendor upgrade" },
+        { id: "cv-f2", device: "ERP-DB-02", group: "legacy-erp", update: "Database engine security patch", severity: "critical", detected: "2026-11-26", status: "Compensating control applied" },
+        { id: "cv-f3", device: "FS-03", group: "servers", update: "OS cumulative update (Nov)", severity: "critical", detected: "2026-11-28", status: "Scheduled Sat 2:00 AM" },
+        { id: "cv-f4", device: "WS-FIN-117", group: "windows", update: "Browser security update", severity: "critical", detected: "2026-11-29", status: "Pending reboot" },
+        { id: "cv-f5", device: "ERP-APP-02", group: "legacy-erp", update: "Runtime framework update", severity: "high", detected: "2026-10-15", status: "Blocked: vendor upgrade" },
+        { id: "cv-f6", device: "MAC-ENG-22", group: "macos", update: "macOS security response", severity: "high", detected: "2026-11-21", status: "Device offline 8 days" },
+        { id: "cv-f7", device: "FW-EDGE-01", group: "network", update: "Firmware update", severity: "high", detected: "2026-11-25", status: "Change window approved" },
+        { id: "cv-f8", device: "WS-OPS-044", group: "apps", update: "PDF reader update", severity: "high", detected: "2026-11-27", status: "Deploying via RMM" },
+      ],
+    },
   },
   departments: [
     { name: "Finance", clickRate: 11.0 },

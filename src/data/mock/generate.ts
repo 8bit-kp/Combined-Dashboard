@@ -73,3 +73,8 @@ export function series(start: ReportingMonth, values: readonly number[]): Monthl
   }
   return { start, values };
 }
+
+/** Deterministic random source for generated mock rows (findings, weekly values). */
+export function seededRandom(seed: string): () => number {
+  return rng(seed);
+}

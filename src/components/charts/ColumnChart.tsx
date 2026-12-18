@@ -116,7 +116,14 @@ export function ColumnChart({
       </T.Provider>
       <div aria-hidden className={cn("mt-2 flex gap-[max(2px,1.2%)]", target && "mr-10")}>
         {data.map((d, i) => (
-          <span key={d.id} className="min-w-0 flex-1 truncate text-center font-mono text-micro text-ink-3">
+          <span
+            key={d.id}
+            className={cn(
+              "min-w-0 flex-1 text-center font-mono text-micro text-ink-3",
+              // Sparse labels may spill over neighbouring (empty) slots instead of truncating.
+              labelEvery > 1 ? "overflow-visible whitespace-nowrap" : "truncate",
+            )}
+          >
             {i % labelEvery === 0 || i === data.length - 1 ? d.label : ""}
           </span>
         ))}
