@@ -10,7 +10,7 @@ Last updated: 2026-12-19 · Columns: Analysed → Route → Mock data → Layout
 | S04 | Patch Compliance | `/protection-controls/patch-compliance` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | All 4 widgets + formula strip, C22–C23, T04 with View all drawer and CSV export (D-16, D-17) |
 | S05 | Human Layer | `/human-layer` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | All 5 widgets + provenance, C24–C26, T05; department and range filters (D-18, D-19) |
 | S06 | Detection & Response | `/detection-response` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | All 4 widgets + provenance, C27–C28, T06 with CSV export; range filter (D-20, D-21) |
-| S07 | Managed Services | `/managed-services` | ✅ | ✅ | — | — | — | — | — | — | 7 widgets, C29, T07 |
+| S07 | Managed Services | `/managed-services` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | All 7 widgets + provenance, C29, T07; range filter (D-22, D-23) |
 | S08 | Compliance & Governance | `/compliance` | ✅ | ✅ | — | — | — | — | — | — | 5 widgets, C30–C31, T08 |
 | S09 | Integrations & Data Sources | `/integrations` | ✅ | ✅ | — | — | — | — | — | — | 3 widgets + diagram, T09, Add integration |
 

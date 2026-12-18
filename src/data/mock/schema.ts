@@ -75,6 +75,8 @@ export interface CustomerData {
   human: HumanFixture;
   /** S06 detection & response facts beyond the board metrics. */
   detection: DetectionFixture;
+  /** S07 managed-services facts beyond the S01 service summary. */
+  managed: ManagedFixture;
   decisions: readonly DecisionFixture[];
   upcoming: readonly UpcomingFixture[];
   sources: readonly SourceSync[];
@@ -272,4 +274,51 @@ export interface DetectionFixture {
   investigated: MonthlySeries;
   tactics: readonly AttackTacticFixture[];
   pinnedIncidents: readonly PinnedIncident[];
+}
+
+export type PriorityKey = "p1" | "p2" | "p3" | "p4";
+
+export interface ManagedProjectFixture {
+  id: string;
+  name: string;
+  /** First month the project appears on the roadmap. */
+  from: ReportingMonth;
+  /** % complete per month (absent for count-based projects). */
+  progress?: MonthlySeries;
+  /** Waiting on this leadership decision: shows "Awaiting approval" until it closes. */
+  decisionId?: string;
+  /** Months the project is flagged at risk. */
+  atRisk?: readonly ReportingMonth[];
+  /** Quarterly activity counted as "N of 4 done" in the calendar year. */
+  quarterly?: boolean;
+}
+
+export interface ManagedFixture {
+  /** Satisfaction survey responses per month. */
+  surveyResponses: MonthlySeries;
+  /** Open tickets at month end. */
+  backlog: MonthlySeries;
+  /** Ticket categories; each month's tickets opened are split by these weights. */
+  ticketCategories: readonly { key: string; label: string; weight: number }[];
+  /** Per-priority SLA met = overall SLA met + offset (capped at 100); average response per month, minutes. */
+  priorities: Record<PriorityKey, { metOffset: number; avgResponseMinutes: MonthlySeries }>;
+  /** Critical systems; each system's uptime = overall critical uptime + offset (capped at 100). */
+  systems: readonly { key: string; name: string; offset: number }[];
+  backup: {
+    protectedSystems: MonthlySeries;
+    /** Recovery time objective, hours. */
+    rtoHours: number;
+    /** Hours the last restore test took (restore tests run monthly, see indicators.restoreTestDay). */
+    lastRestoreHours: MonthlySeries;
+    /** Notable job issue per month, ISO date + text. */
+    notes: readonly { month: ReportingMonth; text: string }[];
+  };
+  projects: readonly ManagedProjectFixture[];
+  lifecycle: {
+    pastWarranty: MonthlySeries;
+    osNearEndOfSupport: MonthlySeries;
+    /** Devices due for refresh in the next calendar year. */
+    refreshNextYear: MonthlySeries;
+    avgAgeYears: MonthlySeries;
+  };
 }

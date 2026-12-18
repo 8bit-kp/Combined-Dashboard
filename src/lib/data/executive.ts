@@ -141,7 +141,7 @@ export async function getExecutiveOverview(ctx: DashboardContext): Promise<Execu
           ? `Last restore test passed ${formatDateShort(`${restoreMonth}-${String(ind.restoreTestDay).padStart(2, "0")}`)}`
           : `Below 98% · ${formatPercent(100 - backup, 1)} of jobs failed`,
       tone: backup >= 98 ? "neutral" : "warning",
-      href: "/managed-services",
+      href: "/managed-services#backup",
     },
     {
       id: "darkWebExposures",

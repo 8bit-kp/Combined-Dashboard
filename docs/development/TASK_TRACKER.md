@@ -11,7 +11,7 @@ Last updated: 2026-12-19
 | T3 | Brand identity & design system | **Approved** | Gate 3 passed 2026-12-14 |
 | T4 | Application shell | **Completed** | Gate 4 (report & proceed) — shell live on all 9 routes |
 | T5 | Reusable component library | **Completed** | — |
-| T6 | Dashboard implementation (9 screens) | **In Progress** — S01–S06 done | Gate 5 per screen |
+| T6 | Dashboard implementation (9 screens) | **In Progress** — S01–S07 done | Gate 5 per screen |
 | T7 | Interaction & responsive polish | Not Started | — |
 | T8 | Final QA | Not Started | Gate 6 |
 
@@ -310,6 +310,26 @@ Last updated: 2026-12-19
 - [x] Visual: dark (Corvane), light (Brightmoor July, breach month), Alderline 12 months, 390px phone (no overflow), design-system HeatTiles
 - [x] Browser test (CDP): pagination 1–10 → 11–20 of 185 (Brightmoor 12 months); CSV export; S01 incidents link opens `#incidents` and scrolls; invalid range falls back; S01–S05 still render
 - [x] Fixed during verification: ATT&CK badges clipped in narrow tiles; tiles stacked 8 high on phones; incident table clipped on phones; duplicate log-scale note
+
+### S07 — Managed services ✅
+| # | Subtask | Status | Notes |
+|---|---|---|---|
+| S07.1 | Fixtures `managed`: surveys, backlog, ticket categories, priority offsets and response times, systems, backup, projects, lifecycle | Completed | Corvane Nov = reference; Brightmoor weak; Alderline strong |
+| S07.2 | Getter `getManagedServices(ctx, params)`; targets in `config/services.ts` | Completed | D-22, D-23 |
+| S07.3 | Provenance strip, 6 KPI tiles (W01) | Completed | `KpiTile` gained `unit` |
+| S07.4 | Tickets by category (C29) | Completed | Sums to S01 tickets opened |
+| S07.5 | SLA by priority (T07) | Completed | Slow responses in red; phones fold targets under the response |
+| S07.6 | Critical system uptime (W04), backup & recovery (W05), device lifecycle (W07) | Completed | S01 backup indicator links to `#backup` |
+| S07.7 | Projects & roadmap (W06) | Completed | Derived status |
+| S07.8 | Skeleton, mobile layout | Completed | |
+
+**S07 verification (2026-12-19):**
+- [x] `npm run check` · `npm run build` pass
+- [x] Corvane · Nov 2026: 97.8% / 11 min / 3.6 hrs (down from 4.1) / 4.8 of 5 (142 responses) / 186 / 179 (backlog 22) / 99.97%; categories 48 · 42 · 31 · 24 · 22 · 19; T07 matches the reference; systems 99.95 · 100 · 99.98 · 99.99 · 99.97; backup 99.2% · 41 · Oct 28 with the reference note; projects 72% · 40% · Awaiting approval · 3 of 4 done; lifecycle 23 · 6 · 58 · 3.4 yrs
+- [x] Script over 3 customers × 12 months × 3 ranges: no NaN; categories sum to tickets opened; tickets opened and restore date match S01 every month; progress within 0–100
+- [x] Visual: dark (Corvane), light (Brightmoor), Alderline 12 months, 390px phone (no overflow)
+- [x] Browser test (CDP): S01 Details and backup links keep context and open S07 / `#backup`; S01–S06 still render
+- [x] Fixed during verification: priority table clipped on phones; category labels truncated on phones; project list too wide on desktop
 
 ## T7–T8
 Subtasks will be expanded when each task starts, per the master plan in `PROJECT_CONTEXT.md`.

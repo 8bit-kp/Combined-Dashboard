@@ -51,6 +51,50 @@ export const corvane: CustomerData = {
       { date: "2026-11-21", type: "policy-violation", summary: "Company files uploaded to an unapproved file-sharing site; access revoked", severity: "low", containMinutes: 114 },
     ],
   },
+  managed: {
+    surveyResponses: track("cv-sv", S, { "2025-07": 96, "2026-11": 142 }, { jitter: 9 }),
+    backlog: track("cv-bl", S, { "2025-07": 41, "2026-05": 30, "2026-11": 22 }, { jitter: 3, min: 5 }),
+    ticketCategories: [
+      { key: "access", label: "User access & accounts", weight: 48 },
+      { key: "software", label: "Software & apps", weight: 42 },
+      { key: "hardware", label: "Hardware", weight: 31 },
+      { key: "joiners", label: "Onboarding & offboarding", weight: 24 },
+      { key: "security", label: "Security requests", weight: 22 },
+      { key: "network", label: "Network & connectivity", weight: 19 },
+    ],
+    priorities: {
+      p1: { metOffset: 2.2, avgResponseMinutes: track("cv-p1", S, { "2025-07": 14, "2026-11": 9 }, { jitter: 1, min: 4 }) },
+      p2: { metOffset: 0.2, avgResponseMinutes: track("cv-p2", S, { "2025-07": 41, "2026-11": 24 }, { jitter: 3 }) },
+      p3: { metOffset: -0.8, avgResponseMinutes: track("cv-p3", S, { "2025-07": 150, "2026-11": 96 }, { jitter: 8 }) },
+      p4: { metOffset: -0.8, avgResponseMinutes: track("cv-p4", S, { "2025-07": 410, "2026-11": 300 }, { jitter: 20 }) },
+    },
+    systems: [
+      { key: "erp", name: "ERP", offset: -0.02 },
+      { key: "email", name: "Email & collaboration", offset: 0.05 },
+      { key: "files", name: "File server", offset: 0.01 },
+      { key: "remote", name: "Remote access / SASE", offset: 0.02 },
+      { key: "web", name: "Website", offset: 0 },
+    ],
+    backup: {
+      protectedSystems: track("cv-ps", S, { "2025-07": 34, "2026-06": 39, "2026-11": 41 }),
+      rtoHours: 4,
+      lastRestoreHours: track("cv-rt", S, { "2025-07": 3.8, "2026-11": 2.1 }, { jitter: 0.2, decimals: 1, min: 1 }),
+      notes: [{ month: "2026-11", text: "1 job delayed 6 hrs on Nov 29 (file server); re-ran successfully." }],
+    },
+    projects: [
+      { id: "cv-pr1", name: "Windows 11 migration", from: "2026-03", progress: track("cv-w11", "2026-03", { "2026-03": 4, "2026-11": 72 }, { jitter: 1 }) },
+      { id: "cv-pr2", name: "SASE rollout", from: "2026-07", progress: track("cv-sase", "2026-07", { "2026-07": 6, "2026-11": 40 }, { jitter: 1 }) },
+      { id: "cv-pr3", name: "PAM rollout", from: "2026-11", decisionId: "cv-d9" },
+      { id: "cv-pr4", name: "Backup restore testing (quarterly)", from: "2025-07", quarterly: true },
+      { id: "cv-pr5", name: "Eastside clinic onboarding", from: "2026-05", progress: series("2026-05", [20, 70, 100, 100, 100, 100, 100]) },
+    ],
+    lifecycle: {
+      pastWarranty: track("cv-pw", S, { "2025-07": 41, "2026-11": 23 }, { jitter: 1.5 }),
+      osNearEndOfSupport: track("cv-eos", S, { "2025-07": 88, "2026-03": 60, "2026-11": 6 }, { jitter: 2, min: 0 }),
+      refreshNextYear: track("cv-rf", S, { "2025-07": 71, "2026-11": 58 }, { jitter: 2 }),
+      avgAgeYears: track("cv-age", S, { "2025-07": 3.9, "2026-11": 3.4 }, { jitter: 0.05, decimals: 1 }),
+    },
+  },
   metrics: {
     //                         Jul Aug Sep Oct Nov | Dec  Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov
     mfaAdoption: series(S, [70, 72, 73, 75, 76, 78, 81, 84, 86, 88, 90, 92, 93, 95, 96, 97, 100]), // est. Dec–Oct

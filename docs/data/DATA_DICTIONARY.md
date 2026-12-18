@@ -161,11 +161,11 @@ Departments (from S05): Finance, Sales, Operations, Executive team, Engineering,
 | Entity | Fields |
 |---|---|
 | `ServiceKpis` | slaMetPct 97.8 (target 95), firstResponseMin 11, avgResolutionHrs 3.6 (prev 4.1), satisfaction 4.8, surveyResponses 142, opened 186, resolved 179, backlog 22, uptimePct 99.97 (target 99.9) |
-| `TicketCategory` | category, count |
-| `PrioritySla` | priority (P1–P4), label, responseTarget, avgResponse, resolutionTarget, metPct |
-| `SystemUptime` | system, uptimePct, target 99.9, met (derived) |
+| `TicketCategory` | category, count (tickets opened × fixed weight, summed over range) |
+| `PrioritySla` | priority (P1–P4), label, responseTarget, avgResponse (monthly series), resolutionTarget (targets in config), metPct (overall SLA met + priority offset, ≤ 100) |
+| `SystemUptime` | system, uptimePct (overall critical uptime + system offset, ≤ 100), target 99.9, met (derived) |
 | `BackupSummary` | jobSuccessPct 99.2, protectedSystems 41, lastRestoreTest Oct 28, note, rtoHrs 4, lastRestoreHrs 2.1 |
-| `Project` | name, progressPct, status (`on-track`/`awaiting-approval`/`at-risk`), progressLabel ("3 of 4 done") |
+| `Project` | name, from, progress series or quarterly flag or decisionId, atRisk months; status derived (`On track` / `At risk` / `Awaiting approval` / `Complete`), progressLabel ("3 of 4 done") |
 | `DeviceLifecycle` | pastWarranty 23, osNearEos 6, refresh2027 58, avgAgeYrs 3.4 |
 | `ManagedEndpoints` | total 412, onlinePct 98.6, byOs {windows 318, macos 71, servers 23} |
 

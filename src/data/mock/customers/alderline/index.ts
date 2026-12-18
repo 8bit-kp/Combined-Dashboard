@@ -44,6 +44,47 @@ export const alderline: CustomerData = {
     ],
     pinnedIncidents: [],
   },
+  managed: {
+    surveyResponses: track("al-sv", S, { "2024-12": 38, "2026-11": 51 }, { jitter: 4 }),
+    backlog: track("al-bl", S, { "2024-12": 9, "2026-11": 4 }, { jitter: 1.5, min: 1 }),
+    ticketCategories: [
+      { key: "software", label: "Software & apps", weight: 21 },
+      { key: "access", label: "User access & accounts", weight: 17 },
+      { key: "hardware", label: "Hardware", weight: 10 },
+      { key: "joiners", label: "Onboarding & offboarding", weight: 7 },
+      { key: "security", label: "Security requests", weight: 6 },
+      { key: "network", label: "Network & connectivity", weight: 3 },
+    ],
+    priorities: {
+      p1: { metOffset: 1.1, avgResponseMinutes: track("al-p1", S, { "2024-12": 10, "2026-11": 6 }, { jitter: 1, min: 3 }) },
+      p2: { metOffset: 0.6, avgResponseMinutes: track("al-p2", S, { "2024-12": 26, "2026-11": 18 }, { jitter: 2 }) },
+      p3: { metOffset: -0.2, avgResponseMinutes: track("al-p3", S, { "2024-12": 80, "2026-11": 62 }, { jitter: 5 }) },
+      p4: { metOffset: -0.9, avgResponseMinutes: track("al-p4", S, { "2024-12": 260, "2026-11": 210 }, { jitter: 12 }) },
+    },
+    systems: [
+      { key: "dms", name: "Document management", offset: 0 },
+      { key: "email", name: "Email & collaboration", offset: 0.01 },
+      { key: "billing", name: "Time & billing", offset: -0.02 },
+      { key: "remote", name: "Remote access", offset: 0.01 },
+    ],
+    backup: {
+      protectedSystems: track("al-ps", S, { "2024-12": 14, "2026-11": 16 }),
+      rtoHours: 2,
+      lastRestoreHours: track("al-rt", S, { "2024-12": 1.6, "2026-11": 0.9 }, { jitter: 0.1, decimals: 1, min: 0.5 }),
+      notes: [],
+    },
+    projects: [
+      { id: "al-pr1", name: "Client portal hardening", from: "2026-06", progress: track("al-cp", "2026-06", { "2026-06": 10, "2026-11": 85 }, { jitter: 1 }) },
+      { id: "al-pr2", name: "Backup restore testing (quarterly)", from: "2024-12", quarterly: true },
+      { id: "al-pr3", name: "Laptop refresh (partners)", from: "2026-09", progress: track("al-lr", "2026-09", { "2026-09": 10, "2026-11": 64 }, { jitter: 1 }) },
+    ],
+    lifecycle: {
+      pastWarranty: track("al-pw", S, { "2024-12": 9, "2026-11": 3 }, { jitter: 1, min: 0 }),
+      osNearEndOfSupport: track("al-eos", S, { "2024-12": 22, "2026-03": 4, "2026-11": 0 }, { jitter: 1, min: 0 }),
+      refreshNextYear: track("al-rf", S, { "2024-12": 30, "2026-11": 24 }, { jitter: 1 }),
+      avgAgeYears: track("al-age", S, { "2024-12": 2.8, "2026-11": 2.3 }, { jitter: 0.05, decimals: 1 }),
+    },
+  },
   metrics: {
     mfaAdoption: track("al-mfa", S, { "2024-12": 98, "2025-03": 100, "2026-11": 100 }, { max: 100 }),
     patchCritical: track("al-pc", S, { "2024-12": 94, "2025-09": 97, "2026-10": 98, "2026-11": 99 }, { jitter: 0.8, max: 100 }),

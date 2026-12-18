@@ -6,6 +6,8 @@ export interface KpiTileData {
   label: string;
   /** Pre-formatted; a trailing "%" is split off as the unit. */
   value: string;
+  /** Explicit unit, e.g. "/ 5" (overrides the "%" split). */
+  unit?: string;
   status?: { tone: StatusTone; label: string };
   /** "Target 95%+", "Higher is better". */
   target?: string;
@@ -16,12 +18,13 @@ export interface KpiTileData {
 
 /** Drill-down KPI: value, status, 12-month trend, then target · context. Shared by S03–S08. */
 export function KpiTile({ k }: { k: KpiTileData }) {
-  const pct = k.value.endsWith("%");
+  const pct = !k.unit && k.value.endsWith("%");
+  const unit = k.unit ?? (pct ? "%" : undefined);
   return (
     <MetricCard
       label={k.label}
       value={pct ? k.value.slice(0, -1) : k.value}
-      {...(pct ? { unit: "%" } : {})}
+      {...(unit ? { unit } : {})}
       {...(k.status ? { status: k.status } : {})}
       chart={
         k.history && k.history.length > 1 ? (
