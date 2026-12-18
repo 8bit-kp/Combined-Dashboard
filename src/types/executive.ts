@@ -2,14 +2,14 @@ import type { ScoreBand } from "@/data/config/score";
 import type { ReportingMonth } from "./customer";
 import type { MetricGroup, MetricUnit, ScorecardMetricKey } from "./metrics";
 import type { MonthPoint, QuarterKey } from "./series";
-import type { SourceKey, SyncStatus } from "./sources";
+import type { SourceKey, SourceState } from "./sources";
 import type { RagStatus } from "./status";
 import type { MetricDirection } from "@/lib/status";
 
 export interface SourceStatusVM {
   key: SourceKey;
   label: string;
-  status: SyncStatus;
+  status: SourceState;
   lastSyncMinutes: number;
 }
 

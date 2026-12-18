@@ -23,7 +23,8 @@ export function dueState(month: ReportingMonth, iso: string): { daysLeft: number
 export function sourceStatuses(data: CustomerData, keys: readonly SourceKey[]): SourceStatusVM[] {
   return keys.map((key) => {
     const s = data.sources.find((x) => x.key === key);
-    return { key, label: sourceLabel[key], status: s?.status ?? "healthy", lastSyncMinutes: s?.lastSyncMinutes ?? 0 };
+    // A category with no connected tool is a Consltek-run input (GRC as a Service): nothing to sync.
+    return { key, label: sourceLabel[key], status: s?.status ?? "internal", lastSyncMinutes: s?.lastSyncMinutes ?? 0 };
   });
 }
 

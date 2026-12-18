@@ -30,7 +30,7 @@ export function ProvenanceStrip({ items, note, className }: ProvenanceStripProps
           <li key={i.key} className="min-w-0 space-y-1">
             <SourceChip label={i.label} state={i.state} />
             <p className="text-sm text-ink-2">{i.provides}</p>
-            {i.state !== "healthy" && i.lastSyncMinutes !== undefined ? (
+            {(i.state === "delayed" || i.state === "error") && i.lastSyncMinutes !== undefined ? (
               <p className={cn("text-xs", i.state === "error" ? "text-critical-text" : "text-warning-text")}>Last synced {formatRelativeMinutes(i.lastSyncMinutes)}</p>
             ) : null}
           </li>

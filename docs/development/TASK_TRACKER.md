@@ -11,7 +11,7 @@ Last updated: 2026-12-19
 | T3 | Brand identity & design system | **Approved** | Gate 3 passed 2026-12-14 |
 | T4 | Application shell | **Completed** | Gate 4 (report & proceed) — shell live on all 9 routes |
 | T5 | Reusable component library | **Completed** | — |
-| T6 | Dashboard implementation (9 screens) | **In Progress** — S01–S08 done | Gate 5 per screen |
+| T6 | Dashboard implementation (9 screens) | **Completed** — S01–S09 done | Gate 5 per screen |
 | T7 | Interaction & responsive polish | Not Started | — |
 | T8 | Final QA | Not Started | Gate 6 |
 
@@ -351,6 +351,25 @@ Last updated: 2026-12-19
 - [x] Visual: dark (Corvane), light (Brightmoor, CIS), 390px phone (no overflow)
 - [x] Browser test (CDP): framework select updates URL and chart; policy View all lists 22; invalid framework falls back; S01–S07 still render
 - [x] Fixed during verification: CIS area labels truncated; insurance control names lower-cased acronyms ("edr") on S01 and S08
+
+### S09 — Integrations & data sources ✅
+| # | Subtask | Status | Notes |
+|---|---|---|---|
+| S09.1 | Source fixtures: tool, records 24h, issue, ticket | Completed | D-26 |
+| S09.2 | Config `config/integrations.ts` (categories, feeds, method, flow stages, available integrations); getter `getIntegrations` | Completed | |
+| S09.3 | Data-flow diagram (W01) | Completed | Two tiers; stacks on phones |
+| S09.4 | KPI tiles (W02) | Completed | |
+| S09.5 | Connected tools table (T09) with issue notes, status filter, Add integration dialog | Completed | D-27 |
+| S09.6 | GRC shown as a Consltek-run input (S08 provenance chip grey "internal") | Completed | Resolves S08's missing GRC source |
+| S09.7 | Skeleton, mobile layout | Completed | |
+
+**S09 verification (2026-12-19):**
+- [x] `npm run check` · `npm run build` pass
+- [x] Corvane: 10 connected (All authorized, 9 categories) / 9 healthy (synced in the last hour) / 1 needs attention (backup sync delayed, ticket open) / 1.31M records; T09 rows, methods and sync times match the reference
+- [x] Script over 3 customers × 4 filter values: no NaN; Brightmoor 2 need attention (awareness failing, vuln delayed); Alderline all clear with empty state; invalid filter falls back
+- [x] Visual: dark (Corvane), light (Brightmoor), 390px phone (no overflow); Add integration dialog and toast
+- [x] S01 "Manage integrations" link opens S09; S01–S08 still render
+- [x] Fixed during verification: flow tiles overflowed with source chips; tall empty stage cards (now a two-tier diagram); phone tile labels truncated
 
 ## T7–T8
 Subtasks will be expanded when each task starts, per the master plan in `PROJECT_CONTEXT.md`.

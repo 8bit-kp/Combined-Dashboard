@@ -182,8 +182,8 @@ Departments (from S05): Finance, Sales, Operations, Executive team, Engineering,
 ### Integrations (S09)
 | Entity | Fields |
 |---|---|
-| `Integration` | category, toolName, feeds[] (metric keys), method (`API` / `API + log stream`), lastSyncAt, status (`healthy`/`delayed`/`error`) |
-| `IntegrationSummary` | connected 10, categories 9, healthy 9, needsAttention 1, recordsProcessed24h 1,310,000, refreshIntervalMin 15, retentionMonths 24 |
+| `SourceSync` (fixture) | key, tool, status (`healthy`/`delayed`/`error`), lastSyncMinutes, records24h, issue?, ticket?; category, feeds text and method come from `config/integrations.ts` |
+| `IntegrationSummary` | derived: connected 10, categories 9 (email + awareness share one), healthy 9, needsAttention 1, records 24h 1,306,000 (shown 1.31M); refresh 15 min, retention 24 months (config) |
 
 ---
 
