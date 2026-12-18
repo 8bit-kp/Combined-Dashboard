@@ -120,12 +120,14 @@ Summary tiles (S01-W03) are **derived**: `atTarget` (6), `improving` (8), `needA
 ### Protection (S03, S04)
 | Entity | Fields |
 |---|---|
-| `SignInMethod` | method, pct, phishable (bool) |
-| `IdentityStats` | conditionalAccessPolicies 12, riskySignInsBlocked 37, mfaExceptions 2 |
-| `AgentHealth` | healthy 405, outdated 5, notReporting 2 |
-| `EndpointByType` | type (Windows workstations / macOS workstations / Servers), count |
-| `EndpointThreatStats` | threatsBlocked 14, devicesIsolated 1, tamperAttempts 0 |
-| `Exception` | accountOrDevice, exception, compensatingControl, reviewBy (date) |
+| `SignInMethod` | method (app / passkey / SMS / phone / password only), pct of in-scope accounts, risk. Fixture holds passkey % and phishable %; app = MFA − passkey − phishable; password only = 100 − MFA |
+| `IdentityStats` | conditionalAccessPolicies 12 (as of month end), riskySignInsBlocked 37 (summed over range), mfaExceptions 2 (active MFA exceptions) |
+| `AgentHealth` | healthy 405, outdated 5, notReporting 2, noAgent 0 (= endpoints − EDR-enrolled). Split across device groups; parts always sum to devices |
+| `EndpointByType` | type (Windows workstations / macOS workstations / Servers), count (= `endpointsByOs`) |
+| `EndpointThreatStats` | threatsBlocked 14, devicesIsolated 1, tamperAttempts 0 (summed over range; split by enrolled devices when filtered) |
+| `DeviceGroup` | key, label, kind (workstation / server / network / software), os bucket, devices, critical %, high % (at Nov 2026; other months keep the gap to the overall rate), open-finding weights, no-agent weight |
+| `Exception` | subject, kind (account / device), group, control (mfa / edr / patch), exception, compensatingControl, reviewBy (date), raised, closedIn. Review state derived: overdue / due within 14 days of the report date / normal |
+| `AccessReview` | quarterly review day + months → "Reviewed Nov 12" |
 | `PatchKpis` | criticalPct, highPct, patchesDeployed 2,946, failedInstalls 38, autoRetried 31, pendingReboot 19 |
 | `DeviceGroupCompliance` | group, criticalPct ≈, highPct ≈ |
 | `WeeklyPatchSla` | weekStart, criticalPct ≈, metTarget (derived vs 95) |

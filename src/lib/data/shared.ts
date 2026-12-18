@@ -1,7 +1,9 @@
 import { pillars } from "@/data/config/score";
+import { sourceLabel } from "@/data/config/sources";
 import type { CustomerData } from "@/data/mock/schema";
 import type { ReportingMonth } from "@/types/customer";
-import type { DecisionVM, PillarVM, ScoreVM } from "@/types/executive";
+import type { DecisionVM, PillarVM, ScoreVM, SourceStatusVM } from "@/types/executive";
+import type { SourceKey } from "@/types/sources";
 import { scoreNarrative } from "../narrative";
 import { addDaysIso, addQuarters, daysBetween, monthEndIso, quarterOf } from "../period";
 import { bandFor, scoreForQuarter } from "../score";
@@ -10,6 +12,20 @@ import { valueAtOrLast } from "../series";
 /** Reports are presented a week after month end; "soon" and "next 90 days" count from then. */
 const REPORT_LAG_DAYS = 7;
 const SOON_DAYS = 14;
+
+/** Days from the report date to `iso` and how urgent that is (overdue / due within 14 days). */
+export function dueState(month: ReportingMonth, iso: string): { daysLeft: number; urgency: "overdue" | "soon" | "normal" } {
+  const daysLeft = daysBetween(reportDateFor(month), iso);
+  return { daysLeft, urgency: daysLeft < 0 ? "overdue" : daysLeft <= SOON_DAYS ? "soon" : "normal" };
+}
+
+/** Live sync status for the given source categories. */
+export function sourceStatuses(data: CustomerData, keys: readonly SourceKey[]): SourceStatusVM[] {
+  return keys.map((key) => {
+    const s = data.sources.find((x) => x.key === key);
+    return { key, label: sourceLabel[key], status: s?.status ?? "healthy", lastSyncMinutes: s?.lastSyncMinutes ?? 0 };
+  });
+}
 
 export function reportDateFor(month: ReportingMonth): string {
   return addDaysIso(monthEndIso(month), REPORT_LAG_DAYS);
@@ -58,12 +74,11 @@ export function buildScore(data: CustomerData, month: ReportingMonth): ScoreVM {
 
 /** Decisions open at the report for `month`, numbered by due date (S01 T01 numbering). */
 export function openDecisions(data: CustomerData, month: ReportingMonth): DecisionVM[] {
-  const reportDate = reportDateFor(month);
   return data.decisions
     .filter((d) => d.raised <= month && (d.closedIn === undefined || d.closedIn > month))
     .sort((a, b) => a.decideBy.localeCompare(b.decideBy))
     .map((d, i) => {
-      const daysLeft = daysBetween(reportDate, d.decideBy);
+      const { daysLeft, urgency } = dueState(month, d.decideBy);
       return {
         id: d.id,
         number: i + 1,
@@ -72,7 +87,7 @@ export function openDecisions(data: CustomerData, month: ReportingMonth): Decisi
         owner: d.owner,
         decideBy: d.decideBy,
         daysLeft,
-        urgency: daysLeft < 0 ? "overdue" : daysLeft <= SOON_DAYS ? "soon" : "normal",
+        urgency,
       };
     });
 }

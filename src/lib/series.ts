@@ -53,3 +53,38 @@ export function apportion(total: number, weights: readonly number[]): number[] {
   }
   return out;
 }
+
+/**
+ * Like apportion, but no part exceeds its cap; overflow moves to parts with room.
+ * Total is clipped to the sum of caps.
+ */
+export function apportionCapped(total: number, weights: readonly number[], caps: readonly number[]): number[] {
+  const out = weights.map(() => 0);
+  let left = Math.min(total, caps.reduce((a, b) => a + b, 0));
+  // Each pass either places everything or fills at least one part, so n + 1 passes suffice.
+  for (let pass = 0; left > 0 && pass <= weights.length; pass += 1) {
+    const open = caps.flatMap((c, i) => ((out[i] ?? 0) < c ? [i] : []));
+    const w = open.map((i) => weights[i] ?? 0);
+    const parts = apportion(left, w.some((x) => x > 0) ? w : open.map(() => 1));
+    open.forEach((i, k) => {
+      const add = Math.min((caps[i] ?? 0) - (out[i] ?? 0), parts[k] ?? 0);
+      out[i] = (out[i] ?? 0) + add;
+      left -= add;
+    });
+  }
+  return out;
+}
+
+/** Points in the `months`-long window ending at `month` (shorter before onboarding). */
+export function rangeAt(series: MonthlySeries, month: ReportingMonth, months: number): MonthPoint[] {
+  return windowAt(series, month, months);
+}
+
+export function sumAt(series: MonthlySeries, month: ReportingMonth, months: number): number {
+  return rangeAt(series, month, months).reduce((a, p) => a + p.value, 0);
+}
+
+export function meanAt(series: MonthlySeries, month: ReportingMonth, months: number): number {
+  const pts = rangeAt(series, month, months);
+  return pts.length === 0 ? valueAtOrLast(series, month) : pts.reduce((a, p) => a + p.value, 0) / pts.length;
+}

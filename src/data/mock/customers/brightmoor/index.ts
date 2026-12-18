@@ -98,6 +98,38 @@ export const brightmoor: CustomerData = {
     policiesReviewed: series(S, [3, 4, 5, 0, 1, 1, 2, 3, 4, 5, 6, 7, 8, 9]), // resets each January
     policiesTotal: 22,
   },
+  protection: {
+    signIn: {
+      passkey: track("bm-pk", S, { "2025-10": 0, "2026-06": 1, "2026-11": 3 }, { jitter: 0.4, min: 0 }),
+      phishable: track("bm-sms", S, { "2025-10": 41, "2026-11": 29 }, { jitter: 1 }),
+      phoneShare: 0.3,
+    },
+    conditionalAccessPolicies: track("bm-ca", S, { "2025-10": 2, "2026-11": 7 }),
+    riskySignInsBlocked: track("bm-rs", S, { "2025-10": 210, "2026-11": 118 }, { jitter: 15, min: 0 }),
+    accessReview: { day: 20, months: [3, 6, 9, 12] },
+    agentOutdated: track("bm-ao", S, { "2025-10": 64, "2026-11": 29 }, { jitter: 4, min: 0 }),
+    agentNotReporting: track("bm-anr", S, { "2025-10": 31, "2026-11": 12 }, { jitter: 2.5, min: 0 }),
+    threatsBlocked: track("bm-tb", S, { "2025-10": 96, "2026-11": 52 }, { jitter: 9, min: 0 }),
+    devicesIsolated: track("bm-di", S, { "2025-10": 9, "2026-07": 7, "2026-11": 4 }, { jitter: 1.5, min: 0 }),
+    tamperAttempts: track("bm-ta", S, { "2025-10": 6, "2026-11": 2 }, { jitter: 1, min: 0 }),
+    deviceGroups: [
+      { key: "office", label: "Office workstations", kind: "workstation", os: "windows", devices: 446, critical: 84, high: 72, criticalWeight: 6, highWeight: 28, noAgentWeight: 2 },
+      { key: "shop-floor", label: "Shop-floor PCs", kind: "workstation", os: "windows", devices: 142, critical: 61, high: 38, criticalWeight: 9, highWeight: 34, noAgentWeight: 10 },
+      { key: "macos", label: "macOS workstations", kind: "workstation", os: "macos", devices: 18, critical: 90, high: 81, criticalWeight: 0, highWeight: 2, noAgentWeight: 0 },
+      { key: "servers", label: "Production servers", kind: "server", os: "servers", devices: 78, critical: 76, high: 62, criticalWeight: 7, highWeight: 22, noAgentWeight: 1 },
+      { key: "ot", label: "OT line controllers", kind: "server", os: "servers", devices: 24, critical: 41, high: 22, criticalWeight: 6, highWeight: 31, noAgentWeight: 6 },
+      { key: "network", label: "Network devices", kind: "network", devices: 64, critical: 88, high: 70, criticalWeight: 2, highWeight: 13 },
+      { key: "apps", label: "Third-party apps", kind: "software", critical: 72, high: 55, criticalWeight: 1, highWeight: 12 },
+    ],
+    exceptions: [
+      { id: "bm-x1", subject: "Supplier VPN accounts", kind: "account", control: "mfa", exception: "No MFA on supplier VPN", compensatingControl: "Time-boxed access, sessions logged", reviewBy: "2026-01-31", raised: "2025-10", closedIn: "2026-01" },
+      { id: "bm-x2", subject: "svc-mes-bridge", kind: "account", control: "mfa", exception: "No MFA (service account)", compensatingControl: "IP-restricted, vaulted password", reviewBy: "2026-12-01", raised: "2025-11" },
+      { id: "bm-x3", subject: "OT-HMI-07", kind: "device", group: "ot", control: "edr", exception: "No EDR agent (unsupported OS)", compensatingControl: "Application allow-listing, USB blocked", reviewBy: "2027-01-31", raised: "2026-01" },
+      { id: "bm-x4", subject: "Shop-floor kiosks", kind: "account", control: "mfa", exception: "No MFA (shared kiosk logins)", compensatingControl: "Plant VLAN only, MES app only", reviewBy: "2027-02-26", raised: "2026-02" },
+      { id: "bm-x5", subject: "OT-LINE-03", kind: "device", group: "ot", control: "patch", exception: "Patch deferred (vendor-certified builds only)", compensatingControl: "Plant VLAN, no internet route", reviewBy: "2026-12-12", raised: "2026-06" },
+      { id: "bm-x6", subject: "PRD-SQL-04", kind: "device", group: "servers", control: "patch", exception: "Patch deferred until plant shutdown", compensatingControl: "Change freeze, extra monitoring", reviewBy: "2027-01-15", raised: "2026-10" },
+    ],
+  },
   departments: [
     { name: "Production floor", clickRate: 21.4 },
     { name: "Sales", clickRate: 18.2 },
@@ -111,7 +143,7 @@ export const brightmoor: CustomerData = {
     { id: "bm-d2", item: "Backups are not isolated from the production network", recommendedAction: "Approve immutable backup storage", owner: "CFO", raised: "2026-01", decideBy: "2026-02-27", closedIn: "2026-02" },
     { id: "bm-d3", item: "Containment after the July breach exposed gaps in the response plan", recommendedAction: "Approve a 24/7 incident response retainer", owner: "CEO", raised: "2026-07", decideBy: "2026-08-21", closedIn: "2026-08" },
     { id: "bm-d4", item: "Line controllers run Windows Server 2012, which no longer gets patches", recommendedAction: "Approve phase 1 of the OT controller replacement, $212,000", owner: "COO", raised: "2026-09", decideBy: "2026-11-20" },
-    { id: "bm-d5", item: "106 endpoints still lack EDR, mostly shop-floor PCs", recommendedAction: "Approve EDR rollout to shop-floor devices", owner: "IT Director", raised: "2026-10", decideBy: "2026-12-12" },
+    { id: "bm-d5", item: "57 endpoints still lack EDR, mostly shop-floor PCs", recommendedAction: "Approve EDR rollout to shop-floor devices", owner: "IT Director", raised: "2026-10", decideBy: "2026-12-12" },
     { id: "bm-d6", item: "Training completion has stalled at 82% for three months", recommendedAction: "Make training completion part of shift-lead reviews", owner: "HR Director", raised: "2026-11", decideBy: "2027-01-16" },
   ],
   upcoming: [

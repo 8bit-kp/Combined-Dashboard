@@ -94,6 +94,32 @@ export const alderline: CustomerData = {
     policiesReviewed: track("al-pol", S, { "2024-12": 22, "2025-01": 2, "2025-12": 22, "2026-01": 2, "2026-11": 21 }, { jitter: 0.5 }), // resets each January
     policiesTotal: 22,
   },
+  protection: {
+    signIn: {
+      passkey: track("al-pk", S, { "2024-12": 12, "2026-11": 46 }, { jitter: 1, min: 0 }),
+      phishable: track("al-sms", S, { "2024-12": 8, "2025-09": 2, "2026-03": 0, "2026-11": 0 }, { jitter: 0.4, min: 0 }),
+      phoneShare: 0.25,
+    },
+    conditionalAccessPolicies: track("al-ca", S, { "2024-12": 10, "2026-11": 16 }),
+    riskySignInsBlocked: track("al-rs", S, { "2024-12": 22, "2026-11": 9 }, { jitter: 3, min: 0 }),
+    accessReview: { day: 8, months: [1, 4, 7, 10] },
+    agentOutdated: track("al-ao", S, { "2024-12": 4, "2026-11": 1 }, { jitter: 1, min: 0 }),
+    agentNotReporting: track("al-anr", S, { "2024-12": 2, "2026-11": 0 }, { jitter: 0.6, min: 0 }),
+    threatsBlocked: track("al-tb", S, { "2024-12": 6, "2026-11": 3 }, { jitter: 1.5, min: 0 }),
+    devicesIsolated: track("al-di", S, { "2024-12": 1, "2026-11": 0 }, { jitter: 0.6, min: 0 }),
+    tamperAttempts: flat(S, 0),
+    deviceGroups: [
+      { key: "windows", label: "Windows workstations", kind: "workstation", os: "windows", devices: 128, critical: 99, high: 96, criticalWeight: 0, highWeight: 2, noAgentWeight: 1 },
+      { key: "macos", label: "macOS workstations", kind: "workstation", os: "macos", devices: 37, critical: 100, high: 97, criticalWeight: 0, highWeight: 1, noAgentWeight: 1 },
+      { key: "servers", label: "Servers", kind: "server", os: "servers", devices: 6, critical: 97, high: 90, criticalWeight: 1, highWeight: 1, noAgentWeight: 1 },
+      { key: "network", label: "Network devices", kind: "network", devices: 14, critical: 100, high: 92, criticalWeight: 0, highWeight: 1 },
+      { key: "apps", label: "Third-party apps", kind: "software", critical: 98, high: 93, criticalWeight: 0, highWeight: 1 },
+    ],
+    exceptions: [
+      { id: "al-x1", subject: "svc-backup", kind: "account", control: "mfa", exception: "No MFA (service account)", compensatingControl: "Vaulted password, single-host logon", reviewBy: "2027-06-30", raised: "2025-02" },
+      { id: "al-x2", subject: "DMS-01", kind: "device", group: "servers", control: "patch", exception: "Patch deferred (vendor certification)", compensatingControl: "Extra monitoring, restricted access", reviewBy: "2025-07-31", raised: "2025-05", closedIn: "2025-07" },
+    ],
+  },
   departments: [
     { name: "Partners", clickRate: 3.9 },
     { name: "Litigation", clickRate: 3.4 },

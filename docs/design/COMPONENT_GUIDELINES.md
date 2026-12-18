@@ -37,7 +37,7 @@ The full library (Tasks 3–5), all shown on `/design-system`. Every chart takes
 | `RiskMatrix` | server | 3×3 likelihood × impact as a real `<table>`; empty cells neutral | `counts[likelihood][impact]` |
 | `SparkColumns` | server | Trend-only monthly event counts (incidents); latest column highlighted | `values`, `label` |
 | `Legend` / `Swatch` | server | Series key: square, line, dashed, dotted | `items[{label,tone,shape}]` |
-| `ChartCard` | client | Eyebrow + takeaway + action, chart ↔ table toggle (`aria-pressed`) | `chart`, `table`, `footer` |
+| `ChartCard` | client | Eyebrow + takeaway + action, chart ↔ table toggle (`aria-pressed`) | `chart`, `table`, `after` (always shown: alerts, sub-stats), `footer`, `id` (drill anchor) |
 
 **Mark tones (`MarkTone`):** `focus` (the one thing) · `context` (everything else) · `series-1`/`series-2` (two-way comparison) · `good`/`warning`/`critical` (status only, always labelled) · `muted` (remainder).
 `BarList` also supports per-row `target` (bullet bars) and `unit`.
@@ -68,6 +68,8 @@ The full library (Tasks 3–5), all shown on `/design-system`. Every chart takes
 | `AnalystNote` | Interpretation block with status rail and mono byline. |
 | `StatTile` | Compact headline count with optional status dot; `href` makes it a drill link, `captionTone` colours a caption that states its own meaning. |
 | `SourceChip` | Provenance: generic source category + sync state word + freshness. |
+| `ProvenanceStrip` | "How these metrics are built" (G-PROVENANCE): source categories, what each provides, live sync state, plus a scope note (period, as-of). Used by S03, S05–S08. |
+| `MiniStats` | Row of three small supporting counts under a chart (sub-stats), each with an optional period caption. |
 | `SectionHeader` | h2 for a group of cards, with an actions slot for filters. |
 | `MetricCard` `labelLines={2}` | Reserves two label lines so values align across a row with long labels. |
 

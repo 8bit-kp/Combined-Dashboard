@@ -14,7 +14,7 @@ export const scorecardMetrics = [
     target: { kind: "atLeast", value: 100 },
     targetLabel: "100%",
     sources: ["idp"],
-    href: "/protection-controls",
+    href: "/protection-controls#identity",
   },
   {
     key: "patchCritical",
@@ -47,7 +47,7 @@ export const scorecardMetrics = [
     target: { kind: "atLeast", value: 100 },
     targetLabel: "100%",
     sources: ["edr", "rmm"],
-    href: "/protection-controls",
+    href: "/protection-controls#endpoint",
   },
   {
     key: "phishClickRate",

@@ -1,28 +1,19 @@
 import { scorecardMetrics } from "@/data/config/metrics";
-import { sourceLabel } from "@/data/config/sources";
 import type { CustomerData } from "@/data/mock/schema";
 import type { DashboardContext, ReportingMonth } from "@/types/customer";
-import type { ExecutiveOverviewVM, IndicatorVM, MetricVM, SourceStatusVM } from "@/types/executive";
+import type { ExecutiveOverviewVM, IndicatorVM, MetricVM } from "@/types/executive";
 import type { ScorecardMetricKey } from "@/types/metrics";
 import type { MonthlySeries } from "@/types/series";
-import type { SourceKey } from "@/types/sources";
 import { formatDateShort, formatDurationHours, formatNumber, formatPercent } from "../format";
 import { evaluateMetric, meetsTarget } from "../metrics";
 import { plainEnglishSummary } from "../narrative";
 import { addDaysIso, addMonths } from "../period";
 import { apportion, valueAt, valueAtOrLast, windowAt } from "../series";
 import { fixtureFor } from "./fixtures";
-import { buildScore, openDecisions, reportDateFor, topDepartment } from "./shared";
+import { buildScore, openDecisions, reportDateFor, sourceStatuses, topDepartment } from "./shared";
 
 function plural(n: number, one: string, many = `${one}s`): string {
   return `${formatNumber(n)} ${n === 1 ? one : many}`;
-}
-
-function sourceStatuses(data: CustomerData, keys: readonly SourceKey[]): SourceStatusVM[] {
-  return keys.map((key) => {
-    const s = data.sources.find((x) => x.key === key);
-    return { key, label: sourceLabel[key], status: s?.status ?? "healthy", lastSyncMinutes: s?.lastSyncMinutes ?? 0 };
-  });
 }
 
 function incidentTotals(data: CustomerData): MonthlySeries {

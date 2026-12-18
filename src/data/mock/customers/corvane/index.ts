@@ -98,6 +98,36 @@ export const corvane: CustomerData = {
     policiesReviewed: series(S, [11, 12, 12, 13, 14, 15, 1, 3, 5, 6, 8, 9, 11, 12, 14, 16, 18]), // resets each January
     policiesTotal: 22,
   },
+  protection: {
+    signIn: {
+      passkey: track("cv-pk", S, { "2025-07": 0, "2026-04": 2, "2026-11": 18 }, { jitter: 0.6, min: 0 }), // hardware keys approved Apr 2026 (cv-d3)
+      phishable: track("cv-sms", S, { "2025-07": 34, "2026-08": 14, "2026-11": 11 }, { jitter: 1 }),
+      phoneShare: 2 / 11,
+    },
+    conditionalAccessPolicies: track("cv-ca", S, { "2025-07": 4, "2026-03": 9, "2026-11": 12 }),
+    riskySignInsBlocked: track("cv-rs", S, { "2025-07": 58, "2026-11": 37 }, { jitter: 7, min: 0 }),
+    accessReview: { day: 12, months: [2, 5, 8, 11] },
+    agentOutdated: track("cv-ao", S, { "2025-07": 22, "2026-06": 9, "2026-11": 5 }, { jitter: 2, min: 0 }),
+    agentNotReporting: track("cv-anr", S, { "2025-07": 9, "2026-11": 2 }, { jitter: 1.2, min: 0 }),
+    threatsBlocked: track("cv-tb", S, { "2025-07": 31, "2026-11": 14 }, { jitter: 4, min: 0 }),
+    devicesIsolated: track("cv-di", S, { "2025-07": 3, "2026-11": 1 }, { jitter: 1, min: 0 }),
+    tamperAttempts: track("cv-ta", S, { "2025-07": 2, "2026-11": 0 }, { jitter: 0.8, min: 0 }),
+    deviceGroups: [
+      { key: "windows", label: "Windows workstations", kind: "workstation", os: "windows", devices: 318, critical: 98, high: 93, criticalWeight: 1, highWeight: 3, noAgentWeight: 6 },
+      { key: "macos", label: "macOS workstations", kind: "workstation", os: "macos", devices: 71, critical: 97, high: 91, criticalWeight: 0, highWeight: 1, noAgentWeight: 1 },
+      { key: "servers", label: "Production servers", kind: "server", os: "servers", devices: 17, critical: 94, high: 84, criticalWeight: 1, highWeight: 2, noAgentWeight: 1 },
+      { key: "legacy-erp", label: "Legacy ERP servers", kind: "server", os: "servers", devices: 6, critical: 71, high: 42, criticalWeight: 2, highWeight: 14, noAgentWeight: 0 },
+      { key: "network", label: "Network devices", kind: "network", devices: 38, critical: 100, high: 88, criticalWeight: 0, highWeight: 2 },
+      { key: "apps", label: "Third-party apps", kind: "software", critical: 95, high: 86, criticalWeight: 0, highWeight: 1 },
+    ],
+    exceptions: [
+      { id: "cv-x1", subject: "svc-scanner", kind: "account", control: "mfa", exception: "No MFA (service account)", compensatingControl: "Network-segmented, read-only", reviewBy: "2027-03-31", raised: "2025-07" },
+      { id: "cv-x2", subject: "svc-erp-sync", kind: "account", control: "mfa", exception: "No MFA (service account)", compensatingControl: "IP-restricted, vaulted password", reviewBy: "2027-03-31", raised: "2025-09" },
+      { id: "cv-x3", subject: "Shared clinical logins", kind: "account", control: "mfa", exception: "Phone MFA not possible on shared stations", compensatingControl: "Badge tap, clinical apps only", reviewBy: "2026-05-29", raised: "2026-03", closedIn: "2026-05" },
+      { id: "cv-x4", subject: "Eastside clinic devices", kind: "device", group: "windows", control: "edr", exception: "No EDR agent (licences short)", compensatingControl: "Isolated network until licensed", reviewBy: "2026-06-30", raised: "2026-05", closedIn: "2026-06" },
+      { id: "cv-x5", subject: "ERP-APP-01", kind: "device", group: "legacy-erp", control: "patch", exception: "Patch deferred", compensatingControl: "Isolated VLAN, extra monitoring", reviewBy: "2026-12-18", raised: "2026-09" },
+    ],
+  },
   departments: [
     { name: "Finance", clickRate: 11.0 },
     { name: "Sales", clickRate: 8.4 },

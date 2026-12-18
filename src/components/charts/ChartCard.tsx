@@ -16,18 +16,23 @@ export interface ChartCardProps {
   chart: ReactNode;
   /** Same data as a table (accessibility + exact values). Enables the chart/table toggle. */
   table?: ReactNode;
+  /** Always shown after the chart/table (alerts, sub-stats); not swapped by the view toggle. */
+  after?: ReactNode;
   /** Below the body: notes, sources. */
   footer?: ReactNode;
+  /** Element id (anchor for drill-down links). */
+  id?: string;
   emphasis?: boolean;
   className?: string;
 }
 
 /** Card for a single chart, with a chart ↔ table view switch (dataviz rule: every chart has a table view). */
-export function ChartCard({ eyebrow, title, action, chart, table, footer, emphasis = false, className }: ChartCardProps) {
+export function ChartCard({ eyebrow, title, action, chart, table, after, footer, emphasis = false, id, className }: ChartCardProps) {
   const [view, setView] = useState<"chart" | "table">("chart");
   const headingId = useId();
   return (
     <section
+      id={id}
       aria-labelledby={headingId}
       className={cn(
         "flex flex-col rounded-lg border border-line bg-surface p-5 shadow-card",
@@ -53,6 +58,7 @@ export function ChartCard({ eyebrow, title, action, chart, table, footer, emphas
         </div>
       </header>
       <div className="mt-5 min-w-0 flex-1">{view === "chart" || !table ? chart : <div className="animate-fade-in">{table}</div>}</div>
+      {after ? <div className="mt-5 space-y-4">{after}</div> : null}
       {footer ? <div className="mt-4 border-t border-line pt-3 text-xs text-ink-3">{footer}</div> : null}
     </section>
   );

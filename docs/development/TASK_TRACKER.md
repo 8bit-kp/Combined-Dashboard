@@ -1,7 +1,7 @@
 # Task Tracker
 
 Statuses: Not Started · In Progress · Blocked · Under Review · Completed · Approved
-Last updated: 2026-12-14
+Last updated: 2026-12-19
 
 | Task | Title | Status | Gate |
 |---|---|---|---|
@@ -11,7 +11,7 @@ Last updated: 2026-12-14
 | T3 | Brand identity & design system | **Approved** | Gate 3 passed 2026-12-14 |
 | T4 | Application shell | **Completed** | Gate 4 (report & proceed) — shell live on all 9 routes |
 | T5 | Reusable component library | **Completed** | — |
-| T6 | Dashboard implementation (9 screens) | **In Progress** — S01, S02 done | Gate 5 per screen |
+| T6 | Dashboard implementation (9 screens) | **In Progress** — S01, S02, S03 done | Gate 5 per screen |
 | T7 | Interaction & responsive polish | Not Started | — |
 | T8 | Final QA | Not Started | Gate 6 |
 
@@ -226,6 +226,28 @@ Last updated: 2026-12-14
 - [x] Browser test (CDP) 22/22: hero text, band, drivers, actions and links, tooltip by keyboard, table view, leadership link scrolls to S01 decisions with context, back link, empty actions, first-quarter text, pillar drill, no overflow at 390px
 - [x] S01 22/22 and shell 18/18 still passing
 - [x] Fixed during verification: hash links into streamed content didn't scroll (added `ScrollToHash`); float rounding showed 10.3 instead of 10.4
+
+### S03 — Protection controls ✅
+| # | Subtask | Status | Notes |
+|---|---|---|---|
+| S03.1 | Fixtures: sign-in methods, identity, agent health, endpoint events, device groups, exceptions | Completed | `protection` in `CustomerData`, all 3 customers |
+| S03.2 | Shared helpers | Completed | `apportionCapped`, `meanAt`, `sumAt` (series); `dueState`, `sourceStatuses` moved to `lib/data/shared.ts` |
+| S03.3 | Page filters (D-14) | Completed | `?device` (per-customer groups) and `?range` (30d/90d/12m); unknown values fall back to defaults |
+| S03.4 | Getter `getProtectionControls(ctx, params)` | Completed | Agent-health parts and sign-in shares always add up; group patch rates keep their gap to the overall rate |
+| S03.5 | Provenance strip (G-PROVENANCE) | Completed | Reusable `ProvenanceStrip`; scope note states period, as-of date and filter scope |
+| S03.6 | KPI tiles (W01) | Completed | Six tiles with status, sparkline, target and context |
+| S03.7 | Identity (W02, C18), endpoint (W03, C19, C20), patching (W04, C21) | Completed | Table views; generated alerts and notes; `MiniStats`; network devices show an EDR "not applicable" state |
+| S03.8 | Exceptions (T03) | Completed | Review-by badge: overdue / due within 14 days / month; phone list; empty state; hidden-by-filter note |
+| S03.9 | S01 drill links | Completed | MFA → `#identity`, EDR → `#endpoint` (context kept, scrolls into view) |
+| S03.10 | Skeleton, mobile layout | Completed | |
+
+**S03 verification (2026-12-19):**
+- [x] `npm run check` · `npm run build` pass
+- [x] Corvane · Nov 2026 reproduces the reference: KPIs 100% / 100% / 96% / 87% / 14 (reviewed Nov 12, down 3) / 7 (2 under review); sign-in 71 / 18 / 9 / 2; 12 · 37 · 2; agent health 405 / 5 / 2 of 412; 318 / 71 / 23; 14 · 1 · 0; patch 96 vs 95, 87 vs 90; "Legacy ERP servers hold 14 of the 23 open high-severity findings"; exceptions svc-erp-sync, svc-scanner (Mar 2027), ERP-APP-01 (due Dec 18)
+- [x] Script over 3 customers × 12 months × every device group × 3 ranges: sign-in shares sum to 100, agent-health parts sum to the device total, no negative or NaN values
+- [x] Visual: dark (Corvane), light (Brightmoor, OT filter, 90 days), network-device filter, 390px phone (no horizontal overflow)
+- [x] Browser test (CDP): device and range filters update URL and content; returning to "All" removes the param; table view; drill-down link keeps context; nav links drop page filters; customer switch with a stale device param falls back to all groups; invalid params fall back; S01 MFA/EDR cards open S03 at the right section; S01 and S02 still render
+- [x] Fixed during verification: provenance chip overflowed its column when a source was delayed; shares under 0.5% showed "0%" (now "<1%"); patching header squeezed on phones (link moved below the chart); "Shop-floor PCs" lowercased in a generated sentence
 
 ## T7–T8
 Subtasks will be expanded when each task starts, per the master plan in `PROJECT_CONTEXT.md`.

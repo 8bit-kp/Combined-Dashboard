@@ -67,6 +67,8 @@ export interface CustomerData {
     policiesReviewed: MonthlySeries;
     policiesTotal: number;
   };
+  /** S03 identity, endpoint and exception facts; S04 reuses the device groups. */
+  protection: ProtectionFixture;
   /** Click rate per department at DATA_END; other months scale with the overall rate. */
   departments: readonly { name: string; clickRate: number }[];
   decisions: readonly DecisionFixture[];
@@ -113,4 +115,65 @@ export interface UpcomingFixture {
   date: string;
   title: string;
   action: string;
+}
+
+/** Device groups used by the protection screens' "device group" filter (S03, S04). */
+export type DeviceGroupKind = "workstation" | "server" | "network" | "software";
+
+export interface DeviceGroupFixture {
+  /** URL value for ?device=. */
+  key: string;
+  label: string;
+  kind: DeviceGroupKind;
+  /** Which endpointsByOs bucket the group's devices belong to (EDR-capable groups only). */
+  os?: "windows" | "macos" | "servers";
+  /** Device count (constant). Absent for "software" groups, which are patch categories, not devices. */
+  devices?: number;
+  /** Patch compliance at DATA_END; other months keep the same gap to the overall rate. */
+  critical: number;
+  high: number;
+  /** Relative share of the organisation's open critical / high findings. */
+  criticalWeight: number;
+  highWeight: number;
+  /** Relative share of endpoints without an EDR agent (EDR-capable groups). */
+  noAgentWeight?: number;
+}
+
+export interface SecurityExceptionFixture {
+  id: string;
+  /** Account or device name. */
+  subject: string;
+  kind: "account" | "device";
+  /** Device group key, for device exceptions. */
+  group?: string;
+  /** Which control the exception waives (MFA exceptions feed the S03 sub-stat). */
+  control: "mfa" | "edr" | "patch";
+  exception: string;
+  compensatingControl: string;
+  /** ISO date the exception must be reviewed by. */
+  reviewBy: string;
+  raised: ReportingMonth;
+  closedIn?: ReportingMonth;
+}
+
+export interface ProtectionFixture {
+  signIn: {
+    /** % of in-scope accounts signing in with a passkey / FIDO2 key. */
+    passkey: MonthlySeries;
+    /** % of in-scope accounts using a phishable method (SMS code or phone call). */
+    phishable: MonthlySeries;
+    /** Share of the phishable group using phone call rather than SMS. */
+    phoneShare: number;
+  };
+  conditionalAccessPolicies: MonthlySeries;
+  riskySignInsBlocked: MonthlySeries;
+  /** Quarterly privileged-access review: day of month and the months it runs in (1–12). */
+  accessReview: { day: number; months: readonly number[] };
+  agentOutdated: MonthlySeries;
+  agentNotReporting: MonthlySeries;
+  threatsBlocked: MonthlySeries;
+  devicesIsolated: MonthlySeries;
+  tamperAttempts: MonthlySeries;
+  deviceGroups: readonly DeviceGroupFixture[];
+  exceptions: readonly SecurityExceptionFixture[];
 }

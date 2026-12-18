@@ -23,7 +23,8 @@ Components never import fixtures or config with business values; they receive vi
 5. **Scores come from pillars.** Each pillar has quarterly scores; overall = Σ weight × pillar score, floored (82.55 → 82).
 6. **Dates are real.** Decisions have `raised`, `decideBy` and `closedIn`; a decision shows while open. Upcoming items show within 90 days of the report date (month end + 7 days). Months with none show an empty state.
 7. **Trend targets use a baseline.** "Increasing" compares with the trailing 3-month average, so one flat month doesn't flip status.
-8. **Fictional only.** Company and person names are invented (D-11). Generic source categories on most screens; vendor names only on Integrations.
+8. **Page filters re-slice, never re-source (D-14).** A time range sums event counts and averages rates over the window; coverage and inventory stay as of month end. Device-group figures are split from organisation totals with `apportion` / `apportionCapped`, so groups always add back up to the whole.
+9. **Fictional only.** Company and person names are invented (D-11). Generic source categories on most screens; vendor names only on Integrations.
 
 ## 3. Customer profiles
 

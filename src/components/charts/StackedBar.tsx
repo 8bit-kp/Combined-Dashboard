@@ -54,7 +54,9 @@ export function StackedBar({ segments, total, valueFormat = "number", unit, show
               {formatValue(s.value, valueFormat)}
               {unit ? <span className="text-ink-3"> {unit}</span> : null}
             </span>
-            {showShare ? <span className="font-mono text-xs tabular text-ink-3">{formatPercent(share(s.value), 0)}</span> : null}
+            {showShare ? (
+              <span className="font-mono text-xs tabular text-ink-3">{s.value > 0 && share(s.value) < 1 ? "<1%" : formatPercent(share(s.value), 0)}</span>
+            ) : null}
           </li>
         ))}
       </ul>
