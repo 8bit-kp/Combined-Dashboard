@@ -128,13 +128,22 @@ export const alderline: CustomerData = {
     },
   },
   departments: [
-    { name: "Partners", clickRate: 3.9 },
-    { name: "Litigation", clickRate: 3.4 },
-    { name: "Corporate", clickRate: 2.9 },
-    { name: "Finance", clickRate: 2.6 },
-    { name: "HR", clickRate: 1.8 },
-    { name: "IT", clickRate: 1.2 },
+    { key: "partners", name: "Partners", clickRate: 3.9, reportRate: 58, headcount: 22, overdueWeight: 3 },
+    { key: "litigation", name: "Litigation", clickRate: 3.4, reportRate: 62, headcount: 46, overdueWeight: 2 },
+    { key: "corporate", name: "Corporate", clickRate: 2.9, reportRate: 65, headcount: 38, overdueWeight: 1 },
+    { key: "finance", name: "Finance", clickRate: 2.6, reportRate: 66, headcount: 12, overdueWeight: 0 },
+    { key: "hr", name: "HR", clickRate: 1.8, reportRate: 70, headcount: 8, overdueWeight: 0 },
+    { key: "it", name: "IT", clickRate: 1.2, reportRate: 78, headcount: 22, overdueWeight: 0 },
   ],
+  human: {
+    reportRate: track("al-rr", S, { "2024-12": 41, "2025-12": 55, "2026-11": 64 }, { jitter: 1 }),
+    repeatClickers: track("al-rc", S, { "2024-12": 3, "2026-11": 1 }, { jitter: 0.6, min: 0 }),
+    simulationRecipients: track("al-sim", S, { "2024-12": 152, "2026-11": 160 }, { jitter: 1 }),
+    modules: [
+      { name: "New-hire onboarding module", completion: flat(S, 100) },
+      { name: "Client data handling", completion: track("al-cd", "2025-09", { "2025-09": 40, "2026-01": 94, "2026-11": 98 }, { jitter: 1, max: 100 }) },
+    ],
+  },
   decisions: [
     { id: "al-d1", item: "Privileged access is managed by hand across 11 admin accounts", recommendedAction: "Approve a PAM tool for admin accounts", owner: "Managing Partner", raised: "2026-01", decideBy: "2026-02-13", closedIn: "2026-02" },
     { id: "al-d2", item: "Clients now ask for SOC 2 evidence in RFPs", recommendedAction: "Approve a SOC 2 Type I audit in Q1 2027", owner: "COO", raised: "2026-06", decideBy: "2026-07-31", closedIn: "2026-07" },

@@ -3,58 +3,25 @@ import { BarList } from "@/components/charts/BarList";
 import { ChartCard } from "@/components/charts/ChartCard";
 import { StackedBar, type StackedSegment } from "@/components/charts/StackedBar";
 import { AnalystNote } from "@/components/dashboard/AnalystNote";
-import { MetricCard } from "@/components/dashboard/MetricCard";
+import { KpiTile } from "@/components/dashboard/KpiTile";
 import { MiniStats } from "@/components/dashboard/MiniStats";
-import { Sparkline } from "@/components/charts/Sparkline";
 import { SimpleTable } from "@/components/tables/SimpleTable";
 import { Card, CardHeader } from "@/components/ui/Card";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { TextLink } from "@/components/ui/TextLink";
 import { formatDateShort, formatMonthYear, formatNumber, formatPercent } from "@/lib/format";
-import type { ExceptionVM, ProtectionControlsVM, ProtectionKpiVM, SignInMethodVM } from "@/types/protection";
+import type { ExceptionVM, ProtectionControlsVM, SignInMethodVM } from "@/types/protection";
 import type { MarkTone } from "@/types/chart";
 import type { StatusTone } from "@/types/status";
 
 // ── KPI tiles (S03-W01) ─────────────────────────────────────────────────
 
-function splitUnit(value: string): { value: string; unit?: string } {
-  return value.endsWith("%") ? { value: value.slice(0, -1), unit: "%" } : { value };
-}
-
-function Kpi({ k }: { k: ProtectionKpiVM }) {
-  const v = splitUnit(k.value);
-  return (
-    <MetricCard
-      label={k.label}
-      value={v.value}
-      {...(v.unit ? { unit: v.unit } : {})}
-      status={k.status}
-      chart={
-        k.history && k.history.length > 1 ? (
-          <Sparkline values={k.history} label={k.historyLabel ?? k.label} tone={k.status.tone === "good" || k.status.tone === "neutral" ? "context" : "focus"} />
-        ) : undefined
-      }
-      footer={
-        <p className="text-xs text-ink-2">
-          {k.target ? (
-            <>
-              <span className="font-mono text-ink">{k.target}</span>
-              <span className="text-ink-3"> · </span>
-            </>
-          ) : null}
-          {k.context}
-        </p>
-      }
-    />
-  );
-}
-
 export function KpiRow({ vm }: { vm: ProtectionControlsVM }) {
   return (
     <section aria-label="Key protection controls" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6">
       {vm.kpis.map((k) => (
-        <Kpi key={k.id} k={k} />
+        <KpiTile key={k.id} k={k} />
       ))}
     </section>
   );

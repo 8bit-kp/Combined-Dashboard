@@ -138,13 +138,22 @@ export const brightmoor: CustomerData = {
     },
   },
   departments: [
-    { name: "Production floor", clickRate: 21.4 },
-    { name: "Sales", clickRate: 18.2 },
-    { name: "Finance", clickRate: 16.0 },
-    { name: "Engineering", clickRate: 12.3 },
-    { name: "Executive team", clickRate: 10.1 },
-    { name: "HR", clickRate: 8.0 },
+    { key: "production", name: "Production floor", clickRate: 21.4, reportRate: 11, headcount: 380, overdueWeight: 9 },
+    { key: "sales", name: "Sales", clickRate: 18.2, reportRate: 15, headcount: 64, overdueWeight: 2 },
+    { key: "finance", name: "Finance", clickRate: 16.0, reportRate: 19, headcount: 28, overdueWeight: 1 },
+    { key: "engineering", name: "Engineering", clickRate: 12.3, reportRate: 26, headcount: 96, overdueWeight: 1 },
+    { key: "executive", name: "Executive team", clickRate: 10.1, reportRate: 22, headcount: 14, overdueWeight: 0 },
+    { key: "hr", name: "HR", clickRate: 8.0, reportRate: 24, headcount: 58, overdueWeight: 1 },
   ],
+  human: {
+    reportRate: track("bm-rr", S, { "2025-10": 6, "2026-06": 12, "2026-11": 17 }, { jitter: 1 }),
+    repeatClickers: track("bm-rc", S, { "2025-10": 64, "2026-11": 31 }, { jitter: 3, min: 0 }),
+    simulationRecipients: track("bm-sim", S, { "2025-10": 610, "2026-11": 655 }, { jitter: 3 }),
+    modules: [
+      { name: "New-hire onboarding module", completion: track("bm-nh", S, { "2025-10": 70, "2026-11": 88 }, { jitter: 2, max: 100 }) },
+      { name: "Shop floor: USB and removable media", department: "production", completion: track("bm-usb", "2026-06", { "2026-06": 22, "2026-11": 71 }, { jitter: 2 }) },
+    ],
+  },
   decisions: [
     { id: "bm-d1", item: "No MFA on the remote access VPN used by suppliers", recommendedAction: "Approve MFA for all external VPN accounts", owner: "COO", raised: "2025-11", decideBy: "2025-12-19", closedIn: "2026-01" },
     { id: "bm-d2", item: "Backups are not isolated from the production network", recommendedAction: "Approve immutable backup storage", owner: "CFO", raised: "2026-01", decideBy: "2026-02-27", closedIn: "2026-02" },

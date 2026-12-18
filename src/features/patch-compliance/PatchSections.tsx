@@ -2,49 +2,16 @@ import { ChartCard } from "@/components/charts/ChartCard";
 import { ColumnChart } from "@/components/charts/ColumnChart";
 import { GroupedBarList } from "@/components/charts/GroupedBarList";
 import { AnalystNote } from "@/components/dashboard/AnalystNote";
-import { MetricCard } from "@/components/dashboard/MetricCard";
-import { Sparkline } from "@/components/charts/Sparkline";
+import { KpiTile } from "@/components/dashboard/KpiTile";
 import { SimpleTable } from "@/components/tables/SimpleTable";
 import { ContextLink } from "@/components/ui/ContextLink";
-import type { PatchComplianceVM, PatchKpiVM } from "@/types/patch-compliance";
-
-function splitUnit(value: string): { value: string; unit?: string } {
-  return value.endsWith("%") ? { value: value.slice(0, -1), unit: "%" } : { value };
-}
-
-function Kpi({ k }: { k: PatchKpiVM }) {
-  const v = splitUnit(k.value);
-  return (
-    <MetricCard
-      label={k.label}
-      value={v.value}
-      {...(v.unit ? { unit: v.unit } : {})}
-      {...(k.status ? { status: k.status } : {})}
-      chart={
-        k.history && k.history.length > 1 ? (
-          <Sparkline values={k.history} label={k.historyLabel ?? k.label} tone={k.status?.tone === "good" ? "context" : "focus"} />
-        ) : undefined
-      }
-      footer={
-        <p className="text-xs text-ink-2">
-          {k.target ? (
-            <>
-              <span className="font-mono text-ink">{k.target}</span>
-              <span className="text-ink-3"> · </span>
-            </>
-          ) : null}
-          {k.context}
-        </p>
-      }
-    />
-  );
-}
+import type { PatchComplianceVM } from "@/types/patch-compliance";
 
 export function PatchKpis({ vm }: { vm: PatchComplianceVM }) {
   return (
     <section aria-label="Patch compliance summary" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
       {vm.kpis.map((k) => (
-        <Kpi key={k.id} k={k} />
+        <KpiTile key={k.id} k={k} />
       ))}
     </section>
   );

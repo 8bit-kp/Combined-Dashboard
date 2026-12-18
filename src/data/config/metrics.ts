@@ -69,7 +69,7 @@ export const scorecardMetrics = [
     target: { kind: "atLeast", value: 100 },
     targetLabel: "100%",
     sources: ["awareness"],
-    href: "/human-layer",
+    href: "/human-layer#training",
   },
   {
     key: "suspiciousReports",

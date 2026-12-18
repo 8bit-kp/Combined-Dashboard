@@ -69,6 +69,7 @@ The full library (Tasks 3–5), all shown on `/design-system`. Every chart takes
 | `StatTile` | Compact headline count with optional status dot; `href` makes it a drill link, `captionTone` colours a caption that states its own meaning. |
 | `SourceChip` | Provenance: generic source category + sync state word + freshness. |
 | `ProvenanceStrip` | "How these metrics are built" (G-PROVENANCE): source categories, what each provides, live sync state, plus a scope note (period, as-of). Used by S03, S05–S08. |
+| `KpiTile` | Drill-down KPI (value, status, 12-month sparkline, target · context). Shared by S03–S05; use it for every drill-down KPI row. |
 | `FormulaStrip` | Provenance as a formula (source + source = metric), S04 variant of G-PROVENANCE. |
 | `MiniStats` | Row of three small supporting counts under a chart (sub-stats), each with an optional period caption. |
 | `SectionHeader` | h2 for a group of cards, with an actions slot for filters. |
@@ -93,3 +94,5 @@ The full library (Tasks 3–5), all shown on `/design-system`. Every chart takes
 3. Every interactive element has hover, focus-visible and disabled styles.
 4. Every chart has an accessible summary (`label`).
 5. New variants are added as typed unions — no free-form colour props.
+
+**ColumnChart `shortLabel`** (S05): optional narrow-screen axis label (e.g. "N" for "Nov"), shown below `sm` so 12 month labels fit on phones without truncating.

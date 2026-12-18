@@ -17,6 +17,8 @@ export interface ColumnDatum {
   note?: string;
   /** Full label for tooltip/table, e.g. "Week of Nov 24". */
   longLabel?: string;
+  /** Narrow-screen axis label, e.g. "N" for "Nov" (shown below the sm breakpoint). */
+  shortLabel?: string;
 }
 
 export interface ColumnChartProps {
@@ -124,7 +126,18 @@ export function ColumnChart({
               labelEvery > 1 ? "overflow-visible whitespace-nowrap" : "truncate",
             )}
           >
-            {i % labelEvery === 0 || i === data.length - 1 ? d.label : ""}
+            {i % labelEvery === 0 || i === data.length - 1 ? (
+              d.shortLabel ? (
+                <>
+                  <span className="sm:hidden">{d.shortLabel}</span>
+                  <span className="hidden sm:inline">{d.label}</span>
+                </>
+              ) : (
+                d.label
+              )
+            ) : (
+              ""
+            )}
           </span>
         ))}
       </div>

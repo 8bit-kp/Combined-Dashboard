@@ -11,7 +11,7 @@ Last updated: 2026-12-19
 | T3 | Brand identity & design system | **Approved** | Gate 3 passed 2026-12-14 |
 | T4 | Application shell | **Completed** | Gate 4 (report & proceed) — shell live on all 9 routes |
 | T5 | Reusable component library | **Completed** | — |
-| T6 | Dashboard implementation (9 screens) | **In Progress** — S01–S04 done | Gate 5 per screen |
+| T6 | Dashboard implementation (9 screens) | **In Progress** — S01–S05 done | Gate 5 per screen |
 | T7 | Interaction & responsive polish | Not Started | — |
 | T8 | Final QA | Not Started | Gate 6 |
 
@@ -269,6 +269,27 @@ Last updated: 2026-12-19
 - [x] Visual: dark (Corvane), light (Brightmoor, OT filter), Legacy ERP filter, 390px phone (no overflow)
 - [x] Browser test (CDP): CSV export has header + 27 rows and shows a toast; drawer lists 12 per page, sorts by age, pages to 13–24 of 27, closes with Esc; device/range filters update URL and content; leadership link opens S01 decisions with context; S03 drill-down link opens S04
 - [x] Fixed during verification: weekly axis labels truncated ("Se…"); findings header and table cramped on phones; generated cumulative updates all said "(Nov)"
+
+### S05 — Human layer ✅
+| # | Subtask | Status | Notes |
+|---|---|---|---|
+| S05.1 | Fixtures: departments (key, report rate, headcount, overdue weight), report-rate series, repeat clickers, simulation recipients, training modules | Completed | Corvane report rate = C25 labels; Brightmoor weak, Alderline strong |
+| S05.2 | Shared filter parsing `lib/data/filters.ts`; `DEFAULT_RANGE`, `PARAM_DEPARTMENT` in config | Completed | S03/S04 now use it too (D-18) |
+| S05.3 | Getter `getHumanLayer(ctx, params)` | Completed | Overdue counts sum to S01's "N employees overdue" in every month |
+| S05.4 | Provenance strip, KPI tiles (W01) | Completed | Shared `KpiTile` replaces the S03/S04 copies |
+| S05.5 | Click rate by department (C24) | Completed | Red > 2× target, amber > target, grey within; 5% marker |
+| S05.6 | Report rate, 12 months (C25) | Completed | Current month highlighted; single-letter months on phones |
+| S05.7 | Phishing simulations table (T05) | Completed | Last 4 campaigns; result derived vs 5% (D-19) |
+| S05.8 | Training status (C26 + modules) | Completed | Overdue by department, reminder note, module meters; S01 training card links to `#training` |
+| S05.9 | Skeleton, mobile layout | Completed | |
+
+**S05 verification (2026-12-19):**
+- [x] `npm run check` · `npm run build` pass
+- [x] Corvane · Nov 2026: 6.2% (was 18% a year ago) / 38% (up from 21%) / 97% (11 overdue) / 41 (up from 29) / 4; Finance 11 · Sales 8.4 · Operations 6.1 · Executive 4 · Engineering 3.2 · HR 2.5; report rate 21 → 38; campaigns Overdue invoice / Shared document / Payroll update / Package delivery, sent 412/410/408/405; overdue Finance 4 · Sales 4 · Operations 3; modules 97 / 100 / 62
+- [x] Script over 3 customers × 12 months × every department × 3 ranges: no NaN; overdue total matches S01 in every month; department headcounts sum to employees
+- [x] Visual: dark (Corvane), light (Brightmoor, Production floor), Alderline 12 months, 390px phone (no overflow)
+- [x] Browser test (CDP): department select updates URL (`?department=sales`); S01 training link opens `#training` and scrolls; invalid department falls back to All; S01–S04 still render
+- [x] Fixed during verification: lower cards overflowed on phones (grid cells need `min-w-0`); month labels truncated to "D…" on phones; dimmed bars invisible in light theme (now labelled instead)
 
 ## T7–T8
 Subtasks will be expanded when each task starts, per the master plan in `PROJECT_CONTEXT.md`.

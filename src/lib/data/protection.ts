@@ -1,5 +1,5 @@
 import { scorecardMetrics } from "@/data/config/metrics";
-import { PARAM_DEVICE, PARAM_RANGE, timeRanges, type TimeRangeKey } from "@/data/config/ranges";
+import { ALL as ALL_DEVICES, PARAM_DEVICE, timeRanges } from "@/data/config/ranges";
 import type { CustomerData, DeviceGroupFixture } from "@/data/mock/schema";
 import type { DashboardContext, ReportingMonth } from "@/types/customer";
 import type {
@@ -15,17 +15,17 @@ import type {
 import type { MonthlySeries } from "@/types/series";
 import type { SourceKey } from "@/types/sources";
 import { ragToTone } from "@/types/status";
-import { formatDateShort, formatMonthShort, formatNumber, formatPercent } from "../format";
+import { formatDateShort, formatNumber, formatPercent } from "../format";
 import { evaluateMetric } from "../metrics";
-import { addMonths, monthsBetween } from "../period";
-import { firstValue, type RawSearchParams } from "../search-params";
+import { addMonths } from "../period";
+import type { RawSearchParams } from "../search-params";
 import { ragLabel } from "../status";
 import { apportion, apportionCapped, meanAt, valueAt, valueAtOrLast, windowAt } from "../series";
+import { resolveKey, resolveRange } from "./filters";
 import { fixtureFor } from "./fixtures";
 import { dueState, sourceStatuses } from "./shared";
 
-export const ALL_DEVICES = "all";
-export const DEFAULT_RANGE: TimeRangeKey = "30d";
+export { ALL as ALL_DEVICES, DEFAULT_RANGE } from "@/data/config/ranges";
 
 const osLabel = { windows: "Windows workstations", macos: "macOS workstations", servers: "Servers" } as const;
 
@@ -113,22 +113,12 @@ function sumRange(s: MonthlySeries, month: ReportingMonth, months: number): numb
 /** Resolve ?device and ?range. S04 also offers "software" groups (third-party apps). */
 export function resolveFilters(data: CustomerData, month: ReportingMonth, params: RawSearchParams, opts: { includeSoftware?: boolean } = {}): ProtectionFiltersVM {
   const groups = opts.includeSoftware ? [...data.protection.deviceGroups] : filterableGroups(data);
-  const rawDevice = firstValue(params[PARAM_DEVICE]);
-  const group = groups.find((g) => g.key === rawDevice);
-  const rawRange = firstValue(params[PARAM_RANGE]);
-  const range = timeRanges.find((r) => r.value === rawRange) ?? timeRanges.find((r) => r.value === DEFAULT_RANGE) ?? timeRanges[0];
-  const available = monthsBetween(data.dataStart, month) + 1;
-  const months = Math.max(1, Math.min(range.months, available));
-  const first = addMonths(month, -(months - 1));
+  const group = resolveKey(groups, params, PARAM_DEVICE);
   return {
     device: group?.key ?? null,
     deviceLabel: group?.label ?? "All device groups",
     deviceOptions: [{ value: ALL_DEVICES, label: "All device groups" }, ...groups.map((g) => ({ value: g.key, label: g.label }))],
-    range: range.value,
-    rangeLabel: range.label,
-    rangeMonths: months,
-    periodLabel: months === 1 ? formatMonthShort(month) : `${formatMonthShort(first)} – ${formatMonthShort(month)}`,
-    truncated: months < range.months,
+    ...resolveRange(data.dataStart, month, params),
   };
 }
 

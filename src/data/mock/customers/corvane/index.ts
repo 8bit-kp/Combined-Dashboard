@@ -147,13 +147,23 @@ export const corvane: CustomerData = {
     },
   },
   departments: [
-    { name: "Finance", clickRate: 11.0 },
-    { name: "Sales", clickRate: 8.4 },
-    { name: "Operations", clickRate: 6.1 },
-    { name: "Executive team", clickRate: 4.0 },
-    { name: "Engineering", clickRate: 3.2 },
-    { name: "HR", clickRate: 2.5 },
+    { key: "finance", name: "Finance", clickRate: 11.0, reportRate: 29, headcount: 42, overdueWeight: 4 },
+    { key: "sales", name: "Sales", clickRate: 8.4, reportRate: 33, headcount: 58, overdueWeight: 4 },
+    { key: "operations", name: "Operations", clickRate: 6.1, reportRate: 37, headcount: 222, overdueWeight: 3 },
+    { key: "executive", name: "Executive team", clickRate: 4.0, reportRate: 52, headcount: 12, overdueWeight: 0 },
+    { key: "engineering", name: "Engineering", clickRate: 3.2, reportRate: 55, headcount: 34, overdueWeight: 0 },
+    { key: "hr", name: "HR", clickRate: 2.5, reportRate: 47, headcount: 18, overdueWeight: 0 },
   ],
+  human: {
+    //                      Jul Aug Sep Oct Nov | Dec Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov
+    reportRate: series(S, [12, 14, 15, 17, 19, 21, 22, 24, 25, 27, 28, 30, 31, 33, 35, 36, 38]), // Dec–Nov from C25 labels
+    repeatClickers: track("cv-rc", S, { "2025-07": 19, "2026-05": 9, "2026-11": 4 }, { jitter: 1.2, min: 0 }),
+    simulationRecipients: track("cv-sim", S, { "2025-07": 380, "2026-08": 405, "2026-09": 408, "2026-10": 410, "2026-11": 412 }, { jitter: 1 }),
+    modules: [
+      { name: "New-hire onboarding module", completion: track("cv-nh", S, { "2025-07": 91, "2026-02": 100, "2026-11": 100 }, { jitter: 1, max: 100 }) },
+      { name: "Finance: payment fraud module", department: "finance", completion: track("cv-pf", "2026-10", { "2026-10": 18, "2026-11": 62 }) },
+    ],
+  },
   decisions: [
     { id: "cv-d1", item: "Third-party vendors have no security review before contract", recommendedAction: "Approve a vendor risk review step in procurement", owner: "COO", raised: "2025-12", decideBy: "2026-01-22", closedIn: "2026-01" },
     { id: "cv-d2", item: "Backup retention is 3 years; HIPAA records need 6", recommendedAction: "Approve extended retention storage", owner: "CFO", raised: "2026-01", decideBy: "2026-02-20", closedIn: "2026-02" },

@@ -69,8 +69,10 @@ export interface CustomerData {
   };
   /** S03 identity, endpoint and exception facts; S04 reuses the device groups. */
   protection: ProtectionFixture;
-  /** Click rate per department at DATA_END; other months scale with the overall rate. */
-  departments: readonly { name: string; clickRate: number }[];
+  /** Departments at DATA_END. Click and report rates in other months keep the same relation to the overall rate. */
+  departments: readonly DepartmentFixture[];
+  /** S05 human-layer facts beyond the board metrics. */
+  human: HumanFixture;
   decisions: readonly DecisionFixture[];
   upcoming: readonly UpcomingFixture[];
   sources: readonly SourceSync[];
@@ -206,4 +208,36 @@ export interface ProtectionFixture {
     weeklyCritical?: { end: ReportingMonth; values: readonly number[] };
     pinnedFindings: readonly PinnedFinding[];
   };
+}
+
+export interface DepartmentFixture {
+  /** URL value for ?department=. */
+  key: string;
+  name: string;
+  /** Simulation click rate at DATA_END (scales with the overall rate in other months). */
+  clickRate: number;
+  /** Simulation report rate at DATA_END (keeps its gap to the overall rate in other months). */
+  reportRate: number;
+  /** Employees; departments sum to the customer's employee count. */
+  headcount: number;
+  /** Relative share of employees overdue on training. */
+  overdueWeight: number;
+}
+
+export interface TrainingModuleFixture {
+  name: string;
+  completion: MonthlySeries;
+  /** Department the module is assigned to; absent = everyone. */
+  department?: string;
+}
+
+export interface HumanFixture {
+  /** % of recipients who reported the monthly simulated phish. */
+  reportRate: MonthlySeries;
+  /** Users who clicked 2+ of the last 3 simulations. */
+  repeatClickers: MonthlySeries;
+  /** Mailboxes the monthly simulation was sent to. */
+  simulationRecipients: MonthlySeries;
+  /** Modules besides the annual course (which is the trainingCompletion metric). */
+  modules: readonly TrainingModuleFixture[];
 }

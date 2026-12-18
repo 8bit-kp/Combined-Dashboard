@@ -140,11 +140,12 @@ Device groups (from S04): Workstations · Windows, Workstations · macOS, Server
 | Entity | Fields |
 |---|---|
 | `HumanKpis` | clickRate 6.2, clickRateYearAgo 18, reportRate 38, reportRatePrev 21, training 97, overdue 11, suspiciousReports 41, prev 29, repeatClickers 4 |
-| `DepartmentClickRate` | department, clickRatePct |
+| `Department` | key (URL value), name, clickRate and reportRate at the latest month, headcount (sums to employees), overdueWeight. Other months follow the organisation's trend (D-18) |
+| `DepartmentClickRate` | department, clickRatePct (range average) |
 | `MonthlyRate` | month, value (click-rate history ≈, report-rate history) |
-| `PhishingCampaign` | month, theme, sent, clickedPct, reportedPct, result (derived vs 5%) |
-| `TrainingOverdue` | department, count |
-| `TrainingModule` | name, completionPct |
+| `PhishingCampaign` | month, theme (by calendar month), sent (simulation recipients), clickedPct (= click-rate metric), reportedPct (= report rate), result (derived vs 5%) |
+| `TrainingOverdue` | department, count. Total = floor((1 − completion) × employees), split by overdue weight, capped by headcount |
+| `TrainingModule` | name, completionPct, department? (assigned module). Annual course = the training-completion metric |
 
 Departments (from S05): Finance, Sales, Operations, Executive team, Engineering, HR.
 

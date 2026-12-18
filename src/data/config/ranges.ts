@@ -11,6 +11,11 @@ export const timeRanges = [
 
 export type TimeRangeKey = (typeof timeRanges)[number]["value"];
 
+/** Every drill-down opens on the selected month (D-16), so S01 and its drill-downs agree. */
+export const DEFAULT_RANGE: TimeRangeKey = "30d";
+
 /** URL parameter names for page-scoped filters (not carried between pages). */
 export const PARAM_RANGE = "range";
 export const PARAM_DEVICE = "device";
+export const PARAM_DEPARTMENT = "department";
+export const ALL = "all";
