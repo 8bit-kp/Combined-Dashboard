@@ -30,6 +30,24 @@ export const brightmoor: CustomerData = {
       governance: { start: "2025-Q4", values: [38, 40, 42, 43, 47] },
     },
   },
+  detection: {
+    events: track("bm-ev", S, { "2025-10": 1_420_000, "2026-11": 1_910_000 }, { jitter: 45_000 }),
+    alerts: track("bm-al", S, { "2025-10": 1_180, "2026-11": 806 }, { jitter: 40 }),
+    investigated: track("bm-inv", S, { "2025-10": 96, "2026-11": 61 }, { jitter: 5 }),
+    tactics: [
+      { key: "initial-access", label: "Initial access", coverage: track("bm-t0", S, { "2026-11": 84, [S]: 70 }, { jitter: 0.6, max: 100 }) },
+      { key: "execution", label: "Execution", coverage: track("bm-t1", S, { "2026-11": 79, [S]: 62 }, { jitter: 0.6, max: 100 }) },
+      { key: "persistence", label: "Persistence", coverage: track("bm-t2", S, { "2026-11": 72, [S]: 51 }, { jitter: 0.6, max: 100 }) },
+      { key: "privilege-escalation", label: "Privilege escalation", coverage: track("bm-t3", S, { "2026-11": 66, [S]: 48 }, { jitter: 0.6, max: 100 }) },
+      { key: "defense-evasion", label: "Defense evasion", coverage: track("bm-t4", S, { "2026-11": 58, [S]: 40 }, { jitter: 0.6, max: 100 }) },
+      { key: "credential-access", label: "Credential access", coverage: track("bm-t5", S, { "2026-11": 74, [S]: 55 }, { jitter: 0.6, max: 100 }) },
+      { key: "lateral-movement", label: "Lateral movement", coverage: track("bm-t6", S, { "2026-11": 63, [S]: 44 }, { jitter: 0.6, max: 100 }) },
+      { key: "exfiltration", label: "Exfiltration", coverage: track("bm-t7", S, { "2026-11": 61, [S]: 46 }, { jitter: 0.6, max: 100 }) },
+    ],
+    pinnedIncidents: [
+      { date: "2026-07-17", type: "breach", summary: "Supplier's compromised account used to reach a shared drive; access cut, files reviewed, insurer notified", severity: "high", containMinutes: 395 },
+    ],
+  },
   metrics: {
     mfaAdoption: track("bm-mfa", S, { "2025-10": 58, "2026-06": 72, "2026-10": 79, "2026-11": 81 }, { jitter: 1 }),
     patchCritical: track("bm-pc", S, { "2025-10": 61, "2026-07": 82, "2026-10": 80, "2026-11": 78 }, { jitter: 1.5 }),

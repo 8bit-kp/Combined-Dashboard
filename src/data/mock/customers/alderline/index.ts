@@ -28,6 +28,22 @@ export const alderline: CustomerData = {
       governance: { start: "2024-Q4", values: [70, 72, 73, 75, 76, 77, 78, 79, 80] },
     },
   },
+  detection: {
+    events: track("al-ev", S, { "2024-12": 380_000, "2026-11": 446_000 }, { jitter: 12_000 }),
+    alerts: track("al-al", S, { "2024-12": 140, "2026-11": 96 }, { jitter: 7 }),
+    investigated: track("al-inv", S, { "2024-12": 9, "2026-11": 5 }, { jitter: 1.2, min: 1 }),
+    tactics: [
+      { key: "initial-access", label: "Initial access", coverage: track("al-t0", S, { "2026-11": 97, [S]: 86 }, { jitter: 0.6, max: 100 }) },
+      { key: "execution", label: "Execution", coverage: track("al-t1", S, { "2026-11": 95, [S]: 84 }, { jitter: 0.6, max: 100 }) },
+      { key: "persistence", label: "Persistence", coverage: track("al-t2", S, { "2026-11": 91, [S]: 79 }, { jitter: 0.6, max: 100 }) },
+      { key: "privilege-escalation", label: "Privilege escalation", coverage: track("al-t3", S, { "2026-11": 90, [S]: 76 }, { jitter: 0.6, max: 100 }) },
+      { key: "defense-evasion", label: "Defense evasion", coverage: track("al-t4", S, { "2026-11": 86, [S]: 72 }, { jitter: 0.6, max: 100 }) },
+      { key: "credential-access", label: "Credential access", coverage: track("al-t5", S, { "2026-11": 94, [S]: 82 }, { jitter: 0.6, max: 100 }) },
+      { key: "lateral-movement", label: "Lateral movement", coverage: track("al-t6", S, { "2026-11": 92, [S]: 77 }, { jitter: 0.6, max: 100 }) },
+      { key: "exfiltration", label: "Exfiltration", coverage: track("al-t7", S, { "2026-11": 89, [S]: 78 }, { jitter: 0.6, max: 100 }) },
+    ],
+    pinnedIncidents: [],
+  },
   metrics: {
     mfaAdoption: track("al-mfa", S, { "2024-12": 98, "2025-03": 100, "2026-11": 100 }, { max: 100 }),
     patchCritical: track("al-pc", S, { "2024-12": 94, "2025-09": 97, "2026-10": 98, "2026-11": 99 }, { jitter: 0.8, max: 100 }),

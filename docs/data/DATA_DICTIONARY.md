@@ -153,9 +153,9 @@ Departments (from S05): Finance, Sales, Operations, Executive team, Engineering,
 | Entity | Fields |
 |---|---|
 | `DetectionKpis` | mttdHrs 3.2, mttdPrev 9.6, mttrHrs 1.4, mttrTarget 4, breaches12m 0, incidentsMonth 3, darkWeb 2, resetHrs 4 |
-| `AlertFunnelStage` | stage, count (1,240,000 → 312 → 18 → 3), autoResolvedPct 94 |
-| `AttackCoverage` | tactic, pct, band (derived: ≥85 / 75–84 / <75) |
-| `Incident` | date, type (`policy-violation`/`near-miss`/`breach`/`suspected`), description, severity, timeToContainMin, status |
+| `AlertFunnelStage` | stage, count (1,240,000 → 312 → 18 → 3; events, alerts, investigated stored per month, incidents = incident log), autoResolvedPct 94 (derived) |
+| `AttackCoverage` | tactic key, label, pct (monthly series), band (derived: ≥85 / 75–84 / <75) |
+| `Incident` | date, type (`policy-violation`/`near-miss`/`breach`), summary, severity (`low`/`medium`/`high`), containMinutes, status. Pinned reference rows; the rest generated per month (D-20) |
 
 ### Managed services (S07)
 | Entity | Fields |

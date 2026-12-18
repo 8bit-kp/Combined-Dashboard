@@ -11,7 +11,7 @@ Last updated: 2026-12-19
 | T3 | Brand identity & design system | **Approved** | Gate 3 passed 2026-12-14 |
 | T4 | Application shell | **Completed** | Gate 4 (report & proceed) — shell live on all 9 routes |
 | T5 | Reusable component library | **Completed** | — |
-| T6 | Dashboard implementation (9 screens) | **In Progress** — S01–S05 done | Gate 5 per screen |
+| T6 | Dashboard implementation (9 screens) | **In Progress** — S01–S06 done | Gate 5 per screen |
 | T7 | Interaction & responsive polish | Not Started | — |
 | T8 | Final QA | Not Started | Gate 6 |
 
@@ -290,6 +290,26 @@ Last updated: 2026-12-19
 - [x] Visual: dark (Corvane), light (Brightmoor, Production floor), Alderline 12 months, 390px phone (no overflow)
 - [x] Browser test (CDP): department select updates URL (`?department=sales`); S01 training link opens `#training` and scrolls; invalid department falls back to All; S01–S04 still render
 - [x] Fixed during verification: lower cards overflowed on phones (grid cells need `min-w-0`); month labels truncated to "D…" on phones; dimmed bars invisible in light theme (now labelled instead)
+
+### S06 — Detection & response ✅
+| # | Subtask | Status | Notes |
+|---|---|---|---|
+| S06.1 | Fixtures: events, alerts, investigated; 8 ATT&CK tactic coverage series; pinned incidents | Completed | Corvane Nov = reference; Brightmoor weak with a July 2026 breach; Alderline strong |
+| S06.2 | Incident generator `data/mock/incidents.ts` (D-20) | Completed | Row count = S01 incidents every month; deterministic |
+| S06.3 | Getter `getDetectionResponse(ctx, params)`; thresholds in `config/detection.ts` (D-21) | Completed | |
+| S06.4 | Provenance strip (4 sources), KPI tiles (W01) | Completed | |
+| S06.5 | Alert funnel (C27) | Completed | Log scale, share kept per step, auto-resolved note |
+| S06.6 | ATT&CK coverage (C28) + weakest-area note | Completed | HeatTiles layout fixed for narrow tiles |
+| S06.7 | Incident log (T06) with sort, pagination, CSV export | Completed | S01 incidents card links to `#incidents` |
+| S06.8 | Skeleton, mobile layout | Completed | `RangeFilter` shared with S05 |
+
+**S06 verification (2026-12-19):**
+- [x] `npm run check` · `npm run build` pass
+- [x] Corvane · Nov 2026: 3.2 hrs (down from 9.6) / 1.4 hrs / 0 breaches / 3 incidents (2 policy violations, 1 near-miss) / 2 exposures (reset in 4 hrs); funnel 1.24M → 312 → 18 → 3, 94% auto-resolved; ATT&CK 92 · 88 · 81 · 76 · 70 · 84 · 79 · 73, "Defense evasion is the weakest area. Recommend enabling script-block logging on servers."; incident log matches T06 exactly
+- [x] Script over 3 customers × 12 months × 3 ranges: funnel narrows at every step; incident rows = S01 incidents; no NaN, duplicate or unfilled write-ups
+- [x] Visual: dark (Corvane), light (Brightmoor July, breach month), Alderline 12 months, 390px phone (no overflow), design-system HeatTiles
+- [x] Browser test (CDP): pagination 1–10 → 11–20 of 185 (Brightmoor 12 months); CSV export; S01 incidents link opens `#incidents` and scrolls; invalid range falls back; S01–S05 still render
+- [x] Fixed during verification: ATT&CK badges clipped in narrow tiles; tiles stacked 8 high on phones; incident table clipped on phones; duplicate log-scale note
 
 ## T7–T8
 Subtasks will be expanded when each task starts, per the master plan in `PROJECT_CONTEXT.md`.

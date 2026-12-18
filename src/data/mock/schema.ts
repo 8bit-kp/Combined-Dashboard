@@ -73,6 +73,8 @@ export interface CustomerData {
   departments: readonly DepartmentFixture[];
   /** S05 human-layer facts beyond the board metrics. */
   human: HumanFixture;
+  /** S06 detection & response facts beyond the board metrics. */
+  detection: DetectionFixture;
   decisions: readonly DecisionFixture[];
   upcoming: readonly UpcomingFixture[];
   sources: readonly SourceSync[];
@@ -240,4 +242,34 @@ export interface HumanFixture {
   simulationRecipients: MonthlySeries;
   /** Modules besides the annual course (which is the trainingCompletion metric). */
   modules: readonly TrainingModuleFixture[];
+}
+
+export type IncidentType = "policy-violation" | "near-miss" | "breach";
+export type IncidentSeverity = "low" | "medium" | "high";
+
+/** A reference incident pinned to a date; the rest of each month's incidents are generated (data/mock/incidents.ts). */
+export interface PinnedIncident {
+  date: string;
+  type: IncidentType;
+  summary: string;
+  severity: IncidentSeverity;
+  containMinutes: number;
+}
+
+export interface AttackTacticFixture {
+  key: string;
+  label: string;
+  /** % of the tactic's techniques with a working detection. */
+  coverage: MonthlySeries;
+}
+
+export interface DetectionFixture {
+  /** Security events collected by the SIEM per month. */
+  events: MonthlySeries;
+  /** Alerts raised from those events. */
+  alerts: MonthlySeries;
+  /** Alerts escalated to a SOC investigation. */
+  investigated: MonthlySeries;
+  tactics: readonly AttackTacticFixture[];
+  pinnedIncidents: readonly PinnedIncident[];
 }

@@ -24,7 +24,7 @@ export interface HeatTilesProps {
   className?: string;
 }
 
-const cols = { 2: "sm:grid-cols-2", 3: "sm:grid-cols-3", 4: "sm:grid-cols-2 lg:grid-cols-4" } as const;
+const cols = { 2: "sm:grid-cols-2", 3: "sm:grid-cols-3", 4: "grid-cols-2 lg:grid-cols-4" } as const;
 
 /**
  * Tile grid for coverage by category (e.g. ATT&CK tactics). Each tile: name, value, meter vs target, band word.
@@ -32,14 +32,15 @@ const cols = { 2: "sm:grid-cols-2", 3: "sm:grid-cols-3", 4: "sm:grid-cols-2 lg:g
  */
 export function HeatTiles({ tiles, valueFormat = "percent", max = 100, target, columns = 4, label, className }: HeatTilesProps) {
   return (
-    <ul aria-label={label} className={cn("grid grid-cols-1 gap-2", cols[columns], className)}>
+    <ul aria-label={label} className={cn("grid gap-2", columns === 4 ? "" : "grid-cols-1", cols[columns], className)}>
       {tiles.map((t) => (
         <li key={t.id} className="space-y-3 rounded-md border border-line bg-surface-2 p-3">
-          <div className="flex items-start justify-between gap-2">
-            <p className="text-sm text-ink-2">{t.label}</p>
+          <p className="text-sm text-ink-2">{t.label}</p>
+          {/* Value and band share a row so narrow tiles (4 across in a half-width card, 2 across on phones) never clip the badge. */}
+          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+            <p className="font-mono text-xl font-medium tabular tracking-tighter text-ink">{formatValue(t.value, valueFormat)}</p>
             {t.band ? <StatusBadge size="sm" tone={t.band.tone} label={t.band.label} /> : null}
           </div>
-          <p className="font-mono text-xl font-medium tabular tracking-tighter text-ink">{formatValue(t.value, valueFormat)}</p>
           <Meter
             value={t.value}
             max={max}

@@ -24,7 +24,7 @@ Components never import fixtures or config with business values; they receive vi
 6. **Dates are real.** Decisions have `raised`, `decideBy` and `closedIn`; a decision shows while open. Upcoming items show within 90 days of the report date (month end + 7 days). Months with none show an empty state.
 7. **Trend targets use a baseline.** "Increasing" compares with the trailing 3-month average, so one flat month doesn't flip status.
 8. **Page filters re-slice, never re-source (D-14).** A time range sums event counts and averages rates over the window; coverage and inventory stay as of month end. Device-group figures are split from organisation totals with `apportion` / `apportionCapped`, so groups always add back up to the whole.
-9. **Generated rows add up.** S04 findings come from `data/mock/findings.ts`: one row per open critical/high finding, split by group with the same weights as S03 and aged with S01's buckets. Reference rows are pinned by detection date.
+9. **Generated rows add up.** S06 incidents come from `data/mock/incidents.ts`, one per incident counted on S01. S04 findings come from `data/mock/findings.ts`: one row per open critical/high finding, split by group with the same weights as S03 and aged with S01's buckets. Reference rows are pinned by detection date.
 10. **Sub-group series follow the parent.** Department rates are stored once (latest month) and scaled along the organisation's series, so a department view never contradicts the organisation's trend; department counts are apportioned shares that sum to the organisation's total.
 11. **Fictional only.** Company and person names are invented (D-11). Generic source categories on most screens; vendor names only on Integrations.
 

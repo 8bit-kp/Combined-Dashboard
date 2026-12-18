@@ -102,7 +102,7 @@ export const scorecardMetrics = [
     target: { kind: "zero" },
     targetLabel: "0 breaches",
     sources: ["siem", "psa"],
-    href: "/detection-response",
+    href: "/detection-response#incidents",
   },
 ] as const satisfies readonly MetricDefinition[];
 

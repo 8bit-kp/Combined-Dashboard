@@ -31,6 +31,26 @@ export const corvane: CustomerData = {
       governance: { start: "2025-Q3", values: [54, 59, 62, 66, 68, 69] },
     },
   },
+  detection: {
+    events: track("cv-ev", S, { "2025-07": 1_060_000, "2026-11": 1_240_000 }, { jitter: 30_000 }),
+    alerts: track("cv-al", S, { "2025-07": 520, "2026-04": 390, "2026-11": 312 }, { jitter: 18 }),
+    investigated: track("cv-inv", S, { "2025-07": 41, "2026-04": 26, "2026-11": 18 }, { jitter: 2 }),
+    tactics: [
+      { key: "initial-access", label: "Initial access", coverage: track("cv-t0", S, { "2026-11": 92, [S]: 80 }, { jitter: 0.6, max: 100 }) },
+      { key: "execution", label: "Execution", coverage: track("cv-t1", S, { "2026-11": 88, [S]: 74 }, { jitter: 0.6, max: 100 }) },
+      { key: "persistence", label: "Persistence", coverage: track("cv-t2", S, { "2026-11": 81, [S]: 66 }, { jitter: 0.6, max: 100 }) },
+      { key: "privilege-escalation", label: "Privilege escalation", coverage: track("cv-t3", S, { "2026-11": 76, [S]: 60 }, { jitter: 0.6, max: 100 }) },
+      { key: "defense-evasion", label: "Defense evasion", coverage: track("cv-t4", S, { "2026-11": 70, [S]: 52 }, { jitter: 0.6, max: 100 }) },
+      { key: "credential-access", label: "Credential access", coverage: track("cv-t5", S, { "2026-11": 84, [S]: 70 }, { jitter: 0.6, max: 100 }) },
+      { key: "lateral-movement", label: "Lateral movement", coverage: track("cv-t6", S, { "2026-11": 79, [S]: 61 }, { jitter: 0.6, max: 100 }) },
+      { key: "exfiltration", label: "Exfiltration", coverage: track("cv-t7", S, { "2026-11": 73, [S]: 55 }, { jitter: 0.6, max: 100 }) },
+    ],
+    pinnedIncidents: [
+      { date: "2026-11-06", type: "policy-violation", summary: "USB storage device used on a Finance workstation; blocked by device control", severity: "low", containMinutes: 22 },
+      { date: "2026-11-14", type: "near-miss", summary: "Credential-phishing email clicked; sign-in stopped by MFA, password reset", severity: "medium", containMinutes: 48 },
+      { date: "2026-11-21", type: "policy-violation", summary: "Company files uploaded to an unapproved file-sharing site; access revoked", severity: "low", containMinutes: 114 },
+    ],
+  },
   metrics: {
     //                         Jul Aug Sep Oct Nov | Dec  Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov
     mfaAdoption: series(S, [70, 72, 73, 75, 76, 78, 81, 84, 86, 88, 90, 92, 93, 95, 96, 97, 100]), // est. Dec–Oct

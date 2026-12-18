@@ -33,7 +33,7 @@ The full library (Tasks 3–5), all shown on `/design-system`. Every chart takes
 | `StackedBar` | server | Part-of-whole row with value + share key; optional unfilled remainder (`total`) | `segments[{id,label,value,tone}]`, `total`, `unit` |
 | `GroupedBarList` | server | Two series per row with per-series dashed targets | `rows[{id,label,values}]`, `series`, `targets` |
 | `Funnel` | server | Stage narrowing, log scale by default, share kept per step | `stages`, `scale` |
-| `HeatTiles` | server | Coverage tiles: value, meter vs target, band word | `tiles[{id,label,value,band}]`, `target`, `columns` |
+| `HeatTiles` | server | Coverage tiles: label, then value with band word on one row, meter vs target. `columns={4}` = 2 across on phones, 4 from `lg` | `tiles[{id,label,value,band}]`, `target`, `columns` |
 | `RiskMatrix` | server | 3×3 likelihood × impact as a real `<table>`; empty cells neutral | `counts[likelihood][impact]` |
 | `SparkColumns` | server | Trend-only monthly event counts (incidents); latest column highlighted | `values`, `label` |
 | `Legend` / `Swatch` | server | Series key: square, line, dashed, dotted | `items[{label,tone,shape}]` |
@@ -69,6 +69,7 @@ The full library (Tasks 3–5), all shown on `/design-system`. Every chart takes
 | `StatTile` | Compact headline count with optional status dot; `href` makes it a drill link, `captionTone` colours a caption that states its own meaning. |
 | `SourceChip` | Provenance: generic source category + sync state word + freshness. |
 | `ProvenanceStrip` | "How these metrics are built" (G-PROVENANCE): source categories, what each provides, live sync state, plus a scope note (period, as-of). Used by S03, S05–S08. |
+| `RangeFilter` (features/shell) | Page-scoped time-range select (D-14); wrap in `Suspense`. Used by S05, S06. |
 | `KpiTile` | Drill-down KPI (value, status, 12-month sparkline, target · context). Shared by S03–S05; use it for every drill-down KPI row. |
 | `FormulaStrip` | Provenance as a formula (source + source = metric), S04 variant of G-PROVENANCE. |
 | `MiniStats` | Row of three small supporting counts under a chart (sub-stats), each with an optional period caption. |
