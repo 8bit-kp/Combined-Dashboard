@@ -85,3 +85,8 @@ export function formatSigned(value: number, fractionDigits = 0): string {
   if (value < 0) return `−${abs}`;
   return abs;
 }
+
+/** Lower-case a sentence's first letter for use mid-sentence, leaving acronyms ("EDR on all endpoints") intact. */
+export function lowerFirst(text: string): string {
+  return /^[A-Z][a-z]/.test(text) ? text.charAt(0).toLowerCase() + text.slice(1) : text;
+}

@@ -11,7 +11,7 @@ Last updated: 2026-12-19
 | T3 | Brand identity & design system | **Approved** | Gate 3 passed 2026-12-14 |
 | T4 | Application shell | **Completed** | Gate 4 (report & proceed) — shell live on all 9 routes |
 | T5 | Reusable component library | **Completed** | — |
-| T6 | Dashboard implementation (9 screens) | **In Progress** — S01–S07 done | Gate 5 per screen |
+| T6 | Dashboard implementation (9 screens) | **In Progress** — S01–S08 done | Gate 5 per screen |
 | T7 | Interaction & responsive polish | Not Started | — |
 | T8 | Final QA | Not Started | Gate 6 |
 
@@ -330,6 +330,27 @@ Last updated: 2026-12-19
 - [x] Visual: dark (Corvane), light (Brightmoor), Alderline 12 months, 390px phone (no overflow)
 - [x] Browser test (CDP): S01 Details and backup links keep context and open S07 / `#backup`; S01–S06 still render
 - [x] Fixed during verification: priority table clipped on phones; category labels truncated on phones; project list too wide on desktop
+
+### S08 — Compliance & governance ✅
+| # | Subtask | Status | Notes |
+|---|---|---|---|
+| S08.1 | Policy library fixtures (review months, cycle) replacing the S01 "reviewed" series; helpers `policyStates`, `policiesReviewedThisYear` | Completed | D-24; S01/S02 now derive from it |
+| S08.2 | Governance fixtures: framework targets, breakdown offsets, risk register, vendor series | Completed | Corvane = reference; Brightmoor weak; Alderline strong |
+| S08.3 | Getter `getCompliance(ctx, params)`; framework config `config/governance.ts`; `lib/risk.ts` | Completed | D-25 |
+| S08.4 | Provenance strip, KPI tiles (W01) | Completed | Insurance matches S01's indicator |
+| S08.5 | Framework breakdown (C30) with framework filter | Completed | |
+| S08.6 | Risk heatmap (C31) + register drawer | Completed | |
+| S08.7 | Policy library (T08), View all, CSV | Completed | Phones fold owner and review date under the name |
+| S08.8 | Third-party risk (W05) | Completed | |
+| S08.9 | Skeleton, mobile layout | Completed | |
+
+**S08 verification (2026-12-19):**
+- [x] `npm run check` · `npm run build` pass
+- [x] Corvane · Nov 2026: 74% (target 85% by Q3 2027) / 81% / 62% (214 of 345, audit window Q4 2027) / 18 of 22 (4 due or overdue, 1 overdue) / 11 of 12 (missing PAM, renewal Feb 12); NIST 68 · 76 · 82 · 79 · 74 · 65 "Recover and Govern are the gaps"; risks [5,4,–] [2,3,1] [–,–,1], top risk legacy ERP; T08 rows match the reference; vendors 38 · 7/9 · 7/12 · 32/38, 2 without SOC 2
+- [x] Script over 3 customers × 12 months × 4 framework options: no NaN; risk cells sum to the total; insurance equals S01's indicator; S01 reviewed-this-year Nov values unchanged (18 / 9 / 21)
+- [x] Visual: dark (Corvane), light (Brightmoor, CIS), 390px phone (no overflow)
+- [x] Browser test (CDP): framework select updates URL and chart; policy View all lists 22; invalid framework falls back; S01–S07 still render
+- [x] Fixed during verification: CIS area labels truncated; insurance control names lower-cased acronyms ("edr") on S01 and S08
 
 ## T7–T8
 Subtasks will be expanded when each task starts, per the master plan in `PROJECT_CONTEXT.md`.

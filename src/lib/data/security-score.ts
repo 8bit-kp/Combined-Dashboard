@@ -9,7 +9,7 @@ import { addMonths, quarterOf } from "../period";
 import { bandFor, scoreForQuarter } from "../score";
 import { valueAtOrLast, windowAt } from "../series";
 import { fixtureFor } from "./fixtures";
-import { buildScore, openDecisions, topDepartment } from "./shared";
+import { buildScore, openDecisions, policiesReviewedThisYear, topDepartment } from "./shared";
 
 function plural(n: number, one: string, many = `${one}s`): string {
   return `${formatNumber(n)} ${n === 1 ? one : many}`;
@@ -38,7 +38,7 @@ function driverFor(key: PillarKey, data: CustomerData, month: ReportingMonth, en
       return `MTTD ${formatDurationHours(v(data.metrics.mttd))}; ${breaches === 0 ? "no breaches in 12 months" : `${plural(breaches, "breach", "breaches")} in 12 months`}`;
     }
     case "governance":
-      return `${v(data.compliance.policiesReviewed)} of ${data.compliance.policiesTotal} policies reviewed; backup success ${formatPercent(v(data.indicators.backupSuccess), 1)}`;
+      return `${policiesReviewedThisYear(data, month).reviewed} of ${data.compliance.policies.length} policies reviewed; backup success ${formatPercent(v(data.indicators.backupSuccess), 1)}`;
   }
 }
 

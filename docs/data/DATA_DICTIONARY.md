@@ -172,12 +172,12 @@ Departments (from S05): Finance, Sales, Operations, Executive team, Engineering,
 ### Compliance (S08)
 | Entity | Fields |
 |---|---|
-| `FrameworkScore` | framework (NIST CSF 2.0 / CIS v8 IG2 / SOC 2), pct, detail ("107 of 130 safeguards"), target?, targetDate?, auditWindow? |
-| `NistFunction` | function (Govern/Identify/Protect/Detect/Respond/Recover), pct; target 85 |
-| `RiskCell` | likelihood, impact, count; topRisk text |
-| `Policy` | name, owner, lastReviewed (month), status (`overdue`/`due`/`current`), dueDate? |
-| `VendorRisk` | totalVendors 38, criticalAssessed 7/9, highAssessed 7/12, contractsWithTerms 32/38, note |
-| `InsuranceControls` | met 11, total 12, missing ["PAM"], renewalDate Feb 12 |
+| `FrameworkScore` | framework (NIST CSF 2.0 / CIS v8 IG2 / SOC 2), pct (monthly series), detail (derived: pct × 130 safeguards / 345 evidence items), NIST target + date, SOC 2 audit window |
+| `FrameworkArea` | framework, area (NIST functions / CIS control areas / SOC 2 criteria), pct = framework pct + area offset; target |
+| `Risk` | title, likelihood, impact (0–2), opened, closedIn?; heatmap cells and top risk derived |
+| `Policy` | name, owner, cycleMonths (12/24), reviews (months), key?; lastReviewed, nextDue and status (`overdue`/`due`/`current`) derived (D-24) |
+| `VendorRisk` | monthly series: total 38, critical 9 / assessed 7, high 12 / assessed 7, contractsWithTerms 32, criticalWithoutSoc2 2 |
+| `InsuranceControls` | shared with S01 (`indicators.insuranceControls`); renewal date from upcoming activities |
 
 ### Integrations (S09)
 | Entity | Fields |

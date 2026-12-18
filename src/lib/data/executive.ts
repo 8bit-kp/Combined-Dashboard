@@ -4,13 +4,13 @@ import type { DashboardContext, ReportingMonth } from "@/types/customer";
 import type { ExecutiveOverviewVM, IndicatorVM, MetricVM } from "@/types/executive";
 import type { ScorecardMetricKey } from "@/types/metrics";
 import type { MonthlySeries } from "@/types/series";
-import { formatDateShort, formatDurationHours, formatNumber, formatPercent } from "../format";
+import { formatDateShort, formatDurationHours, formatNumber, formatPercent, lowerFirst } from "../format";
 import { evaluateMetric, meetsTarget } from "../metrics";
 import { plainEnglishSummary } from "../narrative";
 import { addDaysIso, addMonths } from "../period";
 import { apportion, valueAt, valueAtOrLast, windowAt } from "../series";
 import { fixtureFor } from "./fixtures";
-import { buildScore, openDecisions, reportDateFor, sourceStatuses, topDepartment } from "./shared";
+import { buildScore, openDecisions, policiesReviewedThisYear, reportDateFor, sourceStatuses, topDepartment } from "./shared";
 
 function plural(n: number, one: string, many = `${one}s`): string {
   return `${formatNumber(n)} ${n === 1 ? one : many}`;
@@ -126,7 +126,7 @@ export async function getExecutiveOverview(ctx: DashboardContext): Promise<Execu
   const unmanaged = valueAtOrLast(ind.unmanagedDevices, month);
   const underReview = Math.min(unmanaged, valueAtOrLast(ind.unmanagedUnderReview, month));
   const controlsMet = ind.insuranceControls.filter((c) => c.metFrom !== null && c.metFrom <= month);
-  const missing = ind.insuranceControls.filter((c) => !controlsMet.includes(c)).map((c) => c.name.toLowerCase());
+  const missing = ind.insuranceControls.filter((c) => !controlsMet.includes(c)).map((c) => lowerFirst(c.name));
   const backup = valueAtOrLast(ind.backupSuccess, month);
   const darkWeb = valueAtOrLast(ind.darkWebExposures, month);
   const restoreMonth = addMonths(month, -1);
@@ -257,8 +257,8 @@ export async function getExecutiveOverview(ctx: DashboardContext): Promise<Execu
         { id: "cis", label: "CIS Controls v8 · IG2", value: valueAtOrLast(data.compliance.cis, month) },
         { id: "soc2", label: "SOC 2 readiness", value: valueAtOrLast(data.compliance.soc2, month) },
       ],
-      policiesReviewed: valueAtOrLast(data.compliance.policiesReviewed, month),
-      policiesTotal: data.compliance.policiesTotal,
+      policiesReviewed: policiesReviewedThisYear(data, month).reviewed,
+      policiesTotal: policiesReviewedThisYear(data, month).total,
     },
     decisions,
     upcoming,

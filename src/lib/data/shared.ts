@@ -5,7 +5,7 @@ import type { ReportingMonth } from "@/types/customer";
 import type { DecisionVM, PillarVM, ScoreVM, SourceStatusVM } from "@/types/executive";
 import type { SourceKey } from "@/types/sources";
 import { scoreNarrative } from "../narrative";
-import { addDaysIso, addQuarters, daysBetween, monthEndIso, quarterOf } from "../period";
+import { addDaysIso, addMonths, addQuarters, daysBetween, monthEndIso, quarterOf } from "../period";
 import { bandFor, scoreForQuarter } from "../score";
 import { valueAtOrLast } from "../series";
 
@@ -98,4 +98,37 @@ export function topDepartment(data: CustomerData, month: ReportingMonth): { name
   const end = data.metrics.phishClickRate.values[data.metrics.phishClickRate.values.length - 1] ?? now;
   const top = [...data.departments].sort((a, b) => b.clickRate - a.clickRate)[0];
   return top ? { name: top.name, clickRate: Math.round(((top.clickRate * now) / end) * 10) / 10 } : undefined;
+}
+
+// ── Policies (S01 compliance card, S02 governance pillar, S08 policy library) ──
+
+export type PolicyStatus = "overdue" | "due" | "current";
+
+/** Months ahead a review counts as "due" (S08: "Due Jan 2027" three months out). */
+export const POLICY_DUE_WINDOW_MONTHS = 3;
+
+export interface PolicyState {
+  name: string;
+  owner: string;
+  lastReviewed: ReportingMonth | null;
+  nextDue: ReportingMonth | null;
+  status: PolicyStatus;
+  key: boolean;
+}
+
+/** Status of every policy at `month`: overdue when the next review month has passed, due within the window, else current. */
+export function policyStates(data: CustomerData, month: ReportingMonth): PolicyState[] {
+  return data.compliance.policies.map((p) => {
+    const last = [...p.reviews].filter((r) => r <= month).pop() ?? null;
+    const nextDue = last ? addMonths(last, p.cycleMonths) : null;
+    const status: PolicyStatus = !nextDue || nextDue < month ? "overdue" : nextDue <= addMonths(month, POLICY_DUE_WINDOW_MONTHS) ? "due" : "current";
+    return { name: p.name, owner: p.owner, lastReviewed: last, nextDue, status, key: p.key ?? false };
+  });
+}
+
+/** Policies reviewed in the calendar year of `month`, up to and including `month` (S01 "reviewed this year"). */
+export function policiesReviewedThisYear(data: CustomerData, month: ReportingMonth): { reviewed: number; total: number } {
+  const jan = `${month.slice(0, 4)}-01` as ReportingMonth;
+  const reviewed = data.compliance.policies.filter((p) => p.reviews.some((r) => r >= jan && r <= month)).length;
+  return { reviewed, total: data.compliance.policies.length };
 }

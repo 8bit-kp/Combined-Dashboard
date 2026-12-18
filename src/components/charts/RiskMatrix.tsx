@@ -1,6 +1,7 @@
 import { cn } from "@/lib/cn";
+import { riskLevel, type RiskLevel } from "@/lib/risk";
 
-export type RiskLevel = "low" | "medium" | "high";
+export { riskLevel, type RiskLevel };
 
 export interface RiskMatrixProps {
   /** counts[likelihood][impact], each index 0 = Low … 2 = High. */
@@ -10,12 +11,6 @@ export interface RiskMatrixProps {
 }
 
 const LEVELS = ["Low", "Medium", "High"] as const;
-
-/** Severity of a cell from likelihood + impact (0–4): 0–1 low · 2 medium · 3–4 high. */
-export function riskLevel(likelihood: number, impact: number): RiskLevel {
-  const s = likelihood + impact;
-  return s >= 3 ? "high" : s === 2 ? "medium" : "low";
-}
 
 const cellTone: Record<RiskLevel, string> = {
   low: "bg-surface-2 text-ink-2",
@@ -59,7 +54,10 @@ export function RiskMatrix({ counts, label, className }: RiskMatrixProps) {
                 return (
                   <td
                     key={ii}
-                    className={cn("h-16 rounded-md text-center font-mono text-xl font-medium tabular", n === 0 ? "border border-dashed border-line bg-transparent text-ink-3" : cellTone[level])}
+                    className={cn(
+                      "h-16 rounded-md text-center font-mono text-xl font-medium tabular",
+                      n === 0 ? "border border-dashed border-line bg-transparent text-ink-3" : cellTone[level],
+                    )}
                     aria-label={`${n} ${level} risk${n === 1 ? "" : "s"}: likelihood ${LEVELS[li]}, impact ${LEVELS[ii]}`}
                   >
                     {n === 0 ? "–" : n}

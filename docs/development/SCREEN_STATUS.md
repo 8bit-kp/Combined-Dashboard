@@ -11,7 +11,7 @@ Last updated: 2026-12-19 · Columns: Analysed → Route → Mock data → Layout
 | S05 | Human Layer | `/human-layer` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | All 5 widgets + provenance, C24–C26, T05; department and range filters (D-18, D-19) |
 | S06 | Detection & Response | `/detection-response` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | All 4 widgets + provenance, C27–C28, T06 with CSV export; range filter (D-20, D-21) |
 | S07 | Managed Services | `/managed-services` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | All 7 widgets + provenance, C29, T07; range filter (D-22, D-23) |
-| S08 | Compliance & Governance | `/compliance` | ✅ | ✅ | — | — | — | — | — | — | 5 widgets, C30–C31, T08 |
+| S08 | Compliance & Governance | `/compliance` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | All 5 widgets + provenance, C30–C31, T08 with View all and CSV; framework filter (D-24, D-25) |
 | S09 | Integrations & Data Sources | `/integrations` | ✅ | ✅ | — | — | — | — | — | — | 3 widgets + diagram, T09, Add integration |
 
 Route live = shell, nav entry, breadcrumbs and streamed customer/month context in place (Task 4); body is a placeholder until its Task 6 build.

@@ -64,8 +64,8 @@ export interface CustomerData {
     nist: MonthlySeries;
     cis: MonthlySeries;
     soc2: MonthlySeries;
-    policiesReviewed: MonthlySeries;
-    policiesTotal: number;
+    /** Policy library; "reviewed this year" (S01) and policy status (S08) both derive from it. */
+    policies: readonly PolicyFixture[];
   };
   /** S03 identity, endpoint and exception facts; S04 reuses the device groups. */
   protection: ProtectionFixture;
@@ -77,6 +77,8 @@ export interface CustomerData {
   detection: DetectionFixture;
   /** S07 managed-services facts beyond the S01 service summary. */
   managed: ManagedFixture;
+  /** S08 governance facts beyond the S01 compliance card. */
+  governance: GovernanceFixture;
   decisions: readonly DecisionFixture[];
   upcoming: readonly UpcomingFixture[];
   sources: readonly SourceSync[];
@@ -320,5 +322,48 @@ export interface ManagedFixture {
     /** Devices due for refresh in the next calendar year. */
     refreshNextYear: MonthlySeries;
     avgAgeYears: MonthlySeries;
+  };
+}
+
+export interface PolicyFixture {
+  name: string;
+  owner: string;
+  /** Review cycle in months (12 annual, 24 biennial). */
+  cycleMonths: 12 | 24;
+  /** Every review month on record, oldest first; empty = never reviewed. */
+  reviews: readonly ReportingMonth[];
+  /** Shown on the S08 summary list even when current. */
+  key?: boolean;
+}
+
+export type FrameworkKey = "nist" | "cis" | "soc2";
+
+export interface RiskFixture {
+  title: string;
+  /** 0 = low … 2 = high. */
+  likelihood: 0 | 1 | 2;
+  impact: 0 | 1 | 2;
+  opened: ReportingMonth;
+  closedIn?: ReportingMonth;
+}
+
+export interface GovernanceFixture {
+  targets: {
+    nist: { value: number; by: string };
+    /** SOC 2 Type II audit window, e.g. "Q4 2027". */
+    soc2AuditWindow: string;
+  };
+  /** Per-area offsets from the framework's overall score (each set averages ~0). */
+  breakdown: Record<FrameworkKey, readonly { key: string; label: string; offset: number }[]>;
+  risks: readonly RiskFixture[];
+  vendors: {
+    total: MonthlySeries;
+    critical: MonthlySeries;
+    criticalAssessed: MonthlySeries;
+    high: MonthlySeries;
+    highAssessed: MonthlySeries;
+    contractsWithTerms: MonthlySeries;
+    /** Critical vendors without a current SOC 2 report on file. */
+    criticalWithoutSoc2: MonthlySeries;
   };
 }
